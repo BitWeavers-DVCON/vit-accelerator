@@ -1,0 +1,12 @@
+[submodule "matrix-vector-multiplier"]
+	path = matrix-vector-multiplier
+	url = git@github.com:BitWeavers-DVCON/matrix-vector-multiplier.git
+[submodule "systolic-array-matrix-multiplier"]
+	path = systolic-array-matrix-multiplier
+	url = git@github.com:BitWeavers-DVCON/systolic-array-matrix-multiplier.git
+[submodule "quantization-modules"]
+	path = quantization-modules
+	url = git@github.com:BitWeavers-DVCON/quantization-modules.git
+[submodule "softmax"]
+	path = softmax
+	url = git@github.com:BitWeavers-DVCON/softmax.git
