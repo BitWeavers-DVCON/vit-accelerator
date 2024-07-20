@@ -1,15 +1,12 @@
-[submodule "matrix-vector-multiplier"]
-	path = ip/matrix-vector-multiplier
-	url = git@github.com:BitWeavers-DVCON/matrix-vector-multiplier.git
-[submodule "systolic-array-matrix-multiplier"]
+[submodule "ip/systolic-array-matrix-multiplier"]
 	path = ip/systolic-array-matrix-multiplier
 	url = git@github.com:BitWeavers-DVCON/systolic-array-matrix-multiplier.git
-[submodule "quantization-modules"]
+[submodule "ip/matrix-vector-multiplier"]
+	path = ip/matrix-vector-multiplier
+	url = git@github.com:BitWeavers-DVCON/matrix-vector-multiplier.git
+[submodule "ip/quantization-modules"]
 	path = ip/quantization-modules
 	url = git@github.com:BitWeavers-DVCON/quantization-modules.git
-[submodule "softmax"]
+[submodule "ip/softmax"]
 	path = ip/softmax
 	url = git@github.com:BitWeavers-DVCON/softmax.git
-[submodule "interfaces"]
-	path = interfaces
-	url = git@github.com:BitWeavers-DVCON/interfaces.git
