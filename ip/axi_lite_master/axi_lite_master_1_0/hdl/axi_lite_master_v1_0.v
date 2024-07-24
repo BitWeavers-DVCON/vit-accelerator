@@ -1,7 +1,7 @@
 
 `timescale 1 ns / 1 ps
 
-	module axi_lite_master_v1_0 #
+module axi_lite_master_v1_0 #
 	(
 		// Users to add parameters here
 
@@ -10,14 +10,15 @@
 
 
 		// Parameters of Axi Master Bus Interface M00_AXI
-		parameter  C_M00_AXI_START_DATA_VALUE	= 32'hAA000000,
-		parameter  C_M00_AXI_TARGET_SLAVE_BASE_ADDR	= 32'h40000000,
-		parameter integer C_M00_AXI_ADDR_WIDTH	= 32,
-		parameter integer C_M00_AXI_DATA_WIDTH	= 32,
-		parameter integer C_M00_AXI_TRANSACTIONS_NUM	= 4
+		parameter  C_M00_AXI_START_DATA_VALUE   = 32'hAA000000,
+		parameter  C_M00_AXI_TARGET_SLAVE_BASE_ADDR = 32'h40000000,
+		parameter integer C_M00_AXI_ADDR_WIDTH  = 32,
+		parameter integer C_M00_AXI_DATA_WIDTH  = 32,
+		parameter integer C_M00_AXI_TRANSACTIONS_NUM    = 4
 	)
 	(
 		// Users to add ports here
+		input   wire    [2:0][31:0]     data_in,
 
 		// User ports ends
 		// Do not modify the ports beyond this line
@@ -50,13 +51,14 @@
 		output wire  m00_axi_rready
 	);
 // Instantiation of Axi Bus Interface M00_AXI
-	axi_lite_master_v1_0_M00_AXI # ( 
+	axi_lite_master_v1_0_M00_AXI # (
 		.C_M_START_DATA_VALUE(C_M00_AXI_START_DATA_VALUE),
 		.C_M_TARGET_SLAVE_BASE_ADDR(C_M00_AXI_TARGET_SLAVE_BASE_ADDR),
 		.C_M_AXI_ADDR_WIDTH(C_M00_AXI_ADDR_WIDTH),
 		.C_M_AXI_DATA_WIDTH(C_M00_AXI_DATA_WIDTH),
 		.C_M_TRANSACTIONS_NUM(C_M00_AXI_TRANSACTIONS_NUM)
 	) axi_lite_master_v1_0_M00_AXI_inst (
+		.data_in(data_in),
 		.INIT_AXI_TXN(m00_axi_init_axi_txn),
 		.ERROR(m00_axi_error),
 		.TXN_DONE(m00_axi_txn_done),
@@ -87,4 +89,4 @@
 
 	// User logic ends
 
-	endmodule
+endmodule
