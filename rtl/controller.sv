@@ -1,0 +1,286 @@
+`timescale 1ns / 1ps
+
+module controller #(
+    // Data buffer
+    parameter D_BRAM_WIDTH = 64,    // in bytes
+    parameter D_BRAM_DEPTH = 256,
+    parameter D_ADDR_WIDTH = $clog2(D_BRAM_DEPTH),
+
+    // Weight buffer
+    parameter W_BRAM_WIDTH = 64,    // in bytes
+    parameter W_BRAM_DEPTH = 1024,
+    parameter W_ADDR_WIDTH = $clog2(W_BRAM_DEPTH),
+
+    // Partial output buffer
+    parameter P_BRAM_WIDTH = 1,     // in bytes
+    parameter P_BRAM_DEPTH = 2048,
+    parameter P_ADDR_WIDTH = $clog2(P_BRAM_DEPTH),
+
+    parameter CONFIG_WIDTH = 32,
+    parameter DATA_WIDTH = 8,
+    parameter INTERM_WIDTH = 32, // output of MV or MM multipliers
+    parameter EXP_WIDTH = $clog2(INTERM_WIDTH),
+
+    parameter NUM_1D_DENSE_LAYERS = 3,   
+    
+    // Dimensions of vectors for the 1D dense layers from 1st to last
+    parameter [15:0] LAYER_SIZES[NUM_1D_DENSE_LAYERS+1] = {16384, 2048, 1024, 2},
+
+    // Quantization parameters for each layer
+    // TODO: fetch these from memory
+    parameter [DATA_WIDTH-1:0]  QZ_DATA[NUM_1D_DENSE_LAYERS+1]  = {-120, -120, -120, -120}, // q_z for vector data
+    parameter [DATA_WIDTH-1:0]  QZ_WEIGHTS[NUM_1D_DENSE_LAYERS] = {10, 10, 10},
+    parameter [31:0]            QM_OUT[NUM_1D_DENSE_LAYERS]     = {32'd1350620978, 32'd1350620978, 32'd1350620978},
+    parameter [EXP_WIDTH-1:0]   QN_OUT[NUM_1D_DENSE_LAYERS]     = {5'd9, 5'd9, 5'd9}
+
+)(
+    input logic clk, rstn, start,
+
+    // Base addresses for each BRAM
+    // Data buffer needs both read and write
+    input logic [D_ADDR_WIDTH-1:0] d_rd_start_addr, 
+    input logic [D_ADDR_WIDTH-1:0] d_wr_start_addr,
+    input logic [W_ADDR_WIDTH-1:0] w_start_addr,
+    input logic [P_ADDR_WIDTH-1:0] p_start_addr,
+    
+    output logic done,  // to signal that all computations are done
+    // TODO: check how the control is given back to the CPU
+
+    // Ready-valid interface for post-quantization module
+    // TODO: check if clk, rstn has to be given from here also
+    input logic postq_c_ready,
+    output logic postq_c_valid,
+    output logic [CONFIG_WIDTH-1:0] postq_config,
+
+    // Ready-valid interface for MV multiplication module
+    input logic mv_c_ready,
+    input logic mv_comp_done,
+    output logic mv_c_valid,
+    output logic [CONFIG_WIDTH-1:0] mv_config,
+
+    output logic p_bram_rd_sel_mv   // If 1, MV can ready from BRAM otherwise postq 
+);
+
+    localparam MV_NUM_CONFIGS = 3;
+    localparam POSTQ_NUM_CONFIGS = 4;
+
+    // Log to enable bit shifting
+    localparam [7:0] D_BRAM_WIDTH_LOG = $clog2(D_BRAM_WIDTH);
+    localparam [7:0] W_BRAM_WIDTH_LOG = $clog2(W_BRAM_WIDTH);
+    localparam [7:0] P_BRAM_WIDTH_LOG = $clog2(P_BRAM_WIDTH);
+
+    // Log of layer sizes, used for finding number of weights later
+    typedef logic [7:0] _layer_sizes_type [NUM_1D_DENSE_LAYERS+1];
+    function _layer_sizes_type LOG_SIZE();
+        for (int i = 0; i <= NUM_1D_DENSE_LAYERS+1; i++) begin
+            LOG_SIZE[i] = $clog2(LAYER_SIZES[i]);
+        end
+    endfunction
+
+    localparam [7:0] LOG_LAYER_SIZES[NUM_1D_DENSE_LAYERS+1] = LOG_SIZE();
+
+
+    // Starting addresses, will be changed sequentially for each layer computation
+    logic [D_ADDR_WIDTH-1:0] d_rd_base;
+    logic [D_ADDR_WIDTH-1:0] d_wr_base;
+    logic [W_ADDR_WIDTH-1:0] w_base;
+    logic [P_ADDR_WIDTH-1:0] p_base;
+
+    // Post-quantization config buffer contents for each layer
+    logic                   [CONFIG_WIDTH-1:0]                postq_config_buffer[NUM_1D_DENSE_LAYERS][POSTQ_NUM_CONFIGS];
+
+    // Matrix-vector multiplier config buffer contents for each layer
+    logic                   [CONFIG_WIDTH-1:0]              mv_config_buffer[NUM_1D_DENSE_LAYERS][MV_NUM_CONFIGS];
+
+    // Configurations for each layer, except for addresses
+
+    /*** post-quantization ***/
+    // Configurations, given from MSB to LSB
+    // 0: address of data buffer (output), address of temp buffer (input)
+    //      [11 bit, 11 bit]
+    // 1: no. of rows to process, valid pattern (default is 11111.., only exception could be the layer with 2 outputs) - 
+    //      and relu_enable 
+    //      [11 bit, VECTOR_LEN bits, 1 bit]
+    // 2: q_m (32 bit)
+    // 3: q_z, q_n (8 bit, 5 bit)
+
+    localparam [P_BRAM_WIDTH-1:0] VALID_PATTERN = {(P_BRAM_WIDTH){1'b1}};
+
+    // Assign configurations for each layer
+    genvar i;
+    generate
+        for (i = 0; i < NUM_1D_DENSE_LAYERS; i++) begin 
+            // address configs are combinationally given, they will be changed by d_base, p_base etc sequentially
+            assign postq_config_buffer[i][0] = {{(CONFIG_WIDTH - D_ADDR_WIDTH - P_ADDR_WIDTH){1'b0}}, d_wr_base, p_base}; // out_base, in_base
+
+            assign postq_config_buffer[i][1] = {{(CONFIG_WIDTH - P_ADDR_WIDTH - P_BRAM_WIDTH - 1){1'b0}}, 
+                                                ((LAYER_SIZES[i+1] < P_BRAM_WIDTH) ? 1 : (LAYER_SIZES[i+1] >> P_BRAM_WIDTH_LOG)), // n_rows
+                                                VALID_PATTERN, 1'b1}; // valid_pattern, relu_en
+
+            assign postq_config_buffer[i][2] = QM_OUT[i];
+            assign postq_config_buffer[i][3] = {{(CONFIG_WIDTH - EXP_WIDTH - DATA_WIDTH){1'b0}}, QZ_DATA[i+1], QN_OUT[i]};   // q_z, q_n
+        end
+    endgenerate
+
+    /*** MV-quantization ***/
+    // Configurations, given from MSB to LSB
+    // 0: address of weight buffer (input), address of data buffer (input)
+    //      [No. of bits are parameterized]
+    // 1: output vector length, input vector length (of the actual dense layer)
+    //      [16 bit, 16 bit]
+    // 2: q_z, address of temp buffer (output)
+    //      [8 bit, parameterized]
+
+    // Assign configurations for each layer
+    generate
+        for (i = 0; i < NUM_1D_DENSE_LAYERS; i++) begin 
+            // address configs are combinationally given, they will be changed by d_base, p_base etc sequentially
+            assign mv_config_buffer[i][0] = {{(CONFIG_WIDTH - D_ADDR_WIDTH - W_ADDR_WIDTH){1'b0}}, w_base, d_rd_base}; // w_base, d_base
+
+            assign mv_config_buffer[i][1] = {LAYER_SIZES[i+1], LAYER_SIZES[i]}; // output_vector_len, input_vector_len
+
+            assign mv_config_buffer[i][2] = {{(CONFIG_WIDTH - P_ADDR_WIDTH - DATA_WIDTH){1'b0}}, QZ_DATA[i], p_base};   // q_z, o_base
+        end
+    endgenerate
+
+    logic [15:0] in_counter;
+    logic [4:0] dense_idx;  // which dense layer are we in currently
+
+    // States
+    enum logic [2:0] {
+        IDLE,
+        SET_ADDR,
+        MV_WAIT_READY,
+        MV_CONFIG,
+        MV_WAIT_DONE,
+        POSTQ_WAIT_READY,
+        POSTQ_CONFIG,
+        POSTQ_WAIT_DONE
+    } state, next_state;
+
+    // Computation for all layers done
+    assign done = (state == POSTQ_WAIT_DONE) && (next_state == IDLE);
+
+    // Give P-BRAM read access to MV multiplier 
+    assign p_bram_rd_sel_mv = (state == MV_WAIT_READY) || (state == MV_CONFIG) || (state == MV_WAIT_DONE);
+    // (Otherwise, access is given to post quant module)
+
+    // IDLE: wait for next layer 
+
+    // State machine
+    always_comb begin : stateMachine
+        case (state)
+            IDLE:               next_state = (start) ? SET_ADDR : IDLE;
+            SET_ADDR:           next_state = MV_WAIT_READY;
+            MV_WAIT_READY:      next_state = (mv_c_ready) ? MV_CONFIG : MV_WAIT_READY;
+            MV_CONFIG:          next_state = (in_counter == MV_NUM_CONFIGS - 1) ? MV_WAIT_DONE : MV_CONFIG;
+            MV_WAIT_DONE:       next_state = (mv_comp_done) ? POSTQ_WAIT_READY : MV_WAIT_DONE;  
+            POSTQ_WAIT_READY:   next_state = (postq_c_ready) ? POSTQ_CONFIG : POSTQ_WAIT_READY;
+            POSTQ_CONFIG:       next_state = (in_counter == POSTQ_NUM_CONFIGS - 1) ? POSTQ_WAIT_DONE : POSTQ_CONFIG;
+            POSTQ_WAIT_DONE:    next_state = (postq_c_ready) ? ((dense_idx == NUM_1D_DENSE_LAYERS-1) ? IDLE : SET_ADDR) : POSTQ_WAIT_DONE;
+            default:        next_state = IDLE;
+        endcase
+    end
+
+    // State assignment
+    always_ff @(posedge clk) begin
+        state <= (!rstn) ? IDLE : next_state;
+    end
+
+    always_ff @( posedge clk ) begin : stateAction
+        if (!rstn) begin
+            in_counter <= 'b0;
+            dense_idx <= 'b0;
+
+            mv_c_valid <= 0;
+            postq_c_valid <= 0;
+            mv_config <= 'b0;
+            postq_config <= 'b0;
+
+            d_rd_base <= 'b0;
+            d_wr_base <= 'b0;
+            w_base <= 'b0;
+            p_base <= 'b0;
+        end
+        else begin
+            case (state)
+                IDLE : begin
+                    in_counter <= 'b0;
+                    dense_idx <= 'b0;
+                end
+
+                SET_ADDR : begin
+                    // Set the starting addresses
+                    if (dense_idx == 0) begin   // data are at starting addresses
+                        d_rd_base <= d_rd_start_addr;
+                        d_wr_base <= d_wr_start_addr;
+                        w_base <= w_start_addr;
+                        p_base <= p_start_addr;
+                    end
+                    else begin
+                        // Increment the addresses based on the layer sizes of the previous dense layer
+                        d_rd_base <= d_wr_base;     // Previous written output is the input for the next layer
+                        d_wr_base <= d_wr_base + (LAYER_SIZES[dense_idx] >> D_BRAM_WIDTH_LOG);
+                        w_base <= w_base + ((LAYER_SIZES[dense_idx-1] >> W_BRAM_WIDTH_LOG) << LOG_LAYER_SIZES[dense_idx]);
+                        p_base <= p_base + postq_config_buffer[dense_idx-1][1][(P_BRAM_WIDTH+1)+:P_ADDR_WIDTH];   // no. of output rows
+                    end
+                end
+
+                MV_WAIT_READY : begin
+                    // Wait until mv multiplier is ready
+                    in_counter <= 'b0;
+                end
+
+                MV_CONFIG : begin
+                    // Send configs and increment config counter
+                    mv_c_valid <= 1;
+                    mv_config <= mv_config_buffer[dense_idx][in_counter];
+                    in_counter <= in_counter + 1;
+                end
+
+                MV_WAIT_DONE : begin
+                    // Wait until multiplier done
+                    mv_c_valid <= 0;
+                end
+
+                POSTQ_WAIT_READY : begin
+                    // Wait until post quantization module is ready
+                    in_counter <= 'b0;
+                end
+
+                POSTQ_CONFIG : begin
+                    // Send configs and increment config counter
+                    postq_c_valid <= 1;
+                    postq_config <= postq_config_buffer[dense_idx][in_counter];
+                    in_counter <= in_counter + 1;
+                end
+
+                POSTQ_WAIT_DONE : begin
+                    // Wait until post quantization done
+                    postq_c_valid <= 0;
+                    if (postq_c_ready) begin
+                        dense_idx <= dense_idx + 1;
+                    end else begin
+                        dense_idx <= dense_idx;
+                    end
+                end
+
+                default : begin
+                    in_counter <= in_counter;
+                    dense_idx <= dense_idx;
+
+                    mv_c_valid <= mv_c_valid;
+                    postq_c_valid <= postq_c_valid;
+                    mv_config <= mv_config;
+                    postq_config <= postq_config;
+
+                    d_rd_base <= d_rd_base;
+                    d_wr_base <= d_wr_base;
+                    w_base <= w_base;
+                    p_base <= p_base;
+                end 
+            endcase
+        end
+    end
+
+endmodule
