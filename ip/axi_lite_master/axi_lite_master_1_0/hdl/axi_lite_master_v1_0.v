@@ -19,7 +19,7 @@ module axi_lite_master_v1_0 #
 	(
 		// Users to add ports here
 		input   wire    [2:0][31:0]     data_in,
-
+		input   wire                    cdma_introut,
 		// User ports ends
 		// Do not modify the ports beyond this line
 
@@ -59,6 +59,7 @@ module axi_lite_master_v1_0 #
 		.C_M_TRANSACTIONS_NUM(C_M00_AXI_TRANSACTIONS_NUM)
 	) axi_lite_master_v1_0_M00_AXI_inst (
 		.data_in(data_in),
+		.cdma_introut(cdma_introut),
 		.INIT_AXI_TXN(m00_axi_init_axi_txn),
 		.ERROR(m00_axi_error),
 		.TXN_DONE(m00_axi_txn_done),

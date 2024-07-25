@@ -26,6 +26,7 @@ module axi_lite_master_v1_0_M00_AXI #
 	(
 		// Users to add ports here
 		input   wire    [2:0][31:0]     data_in,
+		input   wire                    cdma_introut,
 		// User ports ends
 		// Do not modify the ports beyond this line
 
@@ -112,19 +113,20 @@ module axi_lite_master_v1_0_M00_AXI #
 	// Example State machine to initialize counter, initialize write transactions,
 	// initialize read transactions and comparison of read data with the
 	// written data words.
-	parameter [1:0] IDLE = 2'b00, // This state initiates AXI4Lite transaction
+	parameter [2:0] IDLE = 3'b000, // This state initiates AXI4Lite transaction
 	// after the state machine changes state to INIT_WRITE
 	// when there is 0 to 1 transition on INIT_AXI_TXN
-	INIT_WRITE   = 2'b01, // This state initializes write transaction,
+	INIT_WRITE   = 3'b001, // This state initializes write transaction,
 	// once writes are done, the state machine
 	// changes state to INIT_READ
-	INIT_READ = 2'b10, // This state initializes read transaction
+	INIT_READ = 3'b010, // This state initializes read transaction
 	// once reads are done, the state machine
 	// changes state to INIT_COMPARE
-	INIT_COMPARE = 2'b11; // This state issues the status of comparison
+	INIT_COMPARE = 3'b011, // This state issues the status of comparison
 	// of the written data with the read data
+	WAIT_INTR = 3'b100; // This state waits for the interrupt to be asserted
 
-	reg [1:0] mst_exec_state;
+	reg [2:0] mst_exec_state;
 
 	// AXI4LITE signals
 	//write address valid
@@ -528,7 +530,7 @@ module axi_lite_master_v1_0_M00_AXI #
 
 				IDLE:
 					// This state is responsible to initiate
-					// AXI transaction when init_txn_pulse is asserted
+					// AXI transaction when init_txn_pulse is asserted`
 					if ( init_txn_pulse == 1'b1 )
 					begin
 						mst_exec_state  <= INIT_WRITE;
@@ -547,7 +549,7 @@ module axi_lite_master_v1_0_M00_AXI #
 					// write controller
 					if (writes_done)
 					begin
-						mst_exec_state <= INIT_READ;//
+						mst_exec_state <= WAIT_INTR;//
 					end
 					else
 					begin
@@ -566,6 +568,17 @@ module axi_lite_master_v1_0_M00_AXI #
 						begin
 							start_single_write <= 1'b0; //Negate to generate a pulse
 						end
+					end
+
+				WAIT_INTR:
+					// This state is responsible to wait for the interrupt to be asserted
+					if (cdma_introut)
+					begin
+						mst_exec_state <= INIT_READ;
+					end
+					else
+					begin
+						mst_exec_state <= WAIT_INTR;
 					end
 
 				INIT_READ:
