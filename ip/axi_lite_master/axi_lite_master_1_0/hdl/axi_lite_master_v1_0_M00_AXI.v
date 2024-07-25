@@ -104,7 +104,10 @@ module axi_lite_master_v1_0_M00_AXI #
 	// TRANS_NUM_BITS is the width of the index counter for
 	// number of write or read transaction.
 	localparam integer TRANS_NUM_BITS = clogb2(C_M_TRANSACTIONS_NUM-1);
-	localparam CDMA_SA_OFFSET = 32'h00000018;
+	wire        [31:0]         addr_offset[0:2];
+	assign addr_offset[0] = 32'h00000018;
+	assign addr_offset[1] = 32'h00000008;
+	assign addr_offset[2] = 32'h00000008;
 
 	// Example State machine to initialize counter, initialize write transactions,
 	// initialize read transactions and comparison of read data with the
@@ -181,7 +184,7 @@ module axi_lite_master_v1_0_M00_AXI #
 	// I/O Connections assignments
 
 	//Adding the offset address to the base addr of the slave
-	assign M_AXI_AWADDR = C_M_TARGET_SLAVE_BASE_ADDR + CDMA_SA_OFFSET + axi_awaddr;
+	assign M_AXI_AWADDR = C_M_TARGET_SLAVE_BASE_ADDR + axi_awaddr;
 	//AXI 4 write data
 	assign M_AXI_WDATA  = axi_wdata;
 	assign M_AXI_AWPROT = 3'b000;
@@ -454,8 +457,7 @@ module axi_lite_master_v1_0_M00_AXI #
 		// available by user logic
 		else if (M_AXI_AWREADY && axi_awvalid)
 		begin
-			axi_awaddr <= axi_awaddr + 32'h00000008;
-
+			axi_awaddr <= axi_awaddr + addr_offset[write_index-1];
 		end
 	end
 
@@ -464,13 +466,13 @@ module axi_lite_master_v1_0_M00_AXI #
 	begin
 		if (M_AXI_ARESETN == 0 || init_txn_pulse == 1'b1 )
 		begin
-			axi_wdata <= data_in[0];
+			axi_wdata <= 32'h0000_1000;
 		end
 		// Signals a new write address/ write data is
 		// available by user logic
 		else if (M_AXI_WREADY && axi_wvalid)
 		begin
-			axi_wdata <= data_in[write_index];
+			axi_wdata <= data_in[write_index-1];
 		end
 	end
 
@@ -655,7 +657,7 @@ module axi_lite_master_v1_0_M00_AXI #
 			last_read <= 1'b0;
 
 		//The last read should be associated with a read address ready response
-		else if ((read_index == C_M_TRANSACTIONS_NUM) && (M_AXI_ARREADY) )
+		else if ((M_AXI_RDATA[1] == 1'b1) && (M_AXI_ARREADY) )
 			last_read <= 1'b1;
 		else
 			last_read <= last_read;
