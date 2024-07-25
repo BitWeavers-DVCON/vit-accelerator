@@ -124,7 +124,8 @@ module axi_lite_master_v1_0_M00_AXI #
 	// changes state to INIT_COMPARE
 	INIT_COMPARE = 3'b011, // This state issues the status of comparison
 	// of the written data with the read data
-	WAIT_INTR = 3'b100; // This state waits for the interrupt to be asserted
+	WAIT_INTR = 3'b100, // This state waits for the interrupt to be asserted
+	RESET = 3'b101; // This state is the reset state
 
 	reg [2:0] mst_exec_state;
 
@@ -205,7 +206,7 @@ module axi_lite_master_v1_0_M00_AXI #
 	assign M_AXI_RREADY = axi_rready;
 	//Example design I/O
 	assign TXN_DONE = compare_done;
-	assign init_txn_pulse   = (!init_txn_ff2) && init_txn_ff;
+	assign init_txn_pulse   = ((!init_txn_ff2) && init_txn_ff) || ((mst_exec_state == WAIT_INTR) && cdma_introut);
 
 
 	//Generate a pulse to initiate AXI transaction.
@@ -574,11 +575,35 @@ module axi_lite_master_v1_0_M00_AXI #
 					// This state is responsible to wait for the interrupt to be asserted
 					if (cdma_introut)
 					begin
-						mst_exec_state <= INIT_READ;
+						mst_exec_state <= RESET;
 					end
 					else
 					begin
 						mst_exec_state <= WAIT_INTR;
+					end
+
+				RESET:
+					if (writes_done)
+					begin
+						mst_exec_state <= INIT_COMPARE;//
+					end
+					else
+					begin
+						mst_exec_state  <= RESET;
+
+						if (~axi_awvalid && ~axi_wvalid && ~M_AXI_BVALID && ~last_write && ~start_single_write && ~write_issued)
+						begin
+							start_single_write <= 1'b1;
+							write_issued  <= 1'b1;
+						end
+						else if (axi_bready)
+						begin
+							write_issued  <= 1'b0;
+						end
+						else
+						begin
+							start_single_write <= 1'b0; //Negate to generate a pulse
+						end
 					end
 
 				INIT_READ:
@@ -634,7 +659,7 @@ module axi_lite_master_v1_0_M00_AXI #
 			last_write <= 1'b0;
 
 		//The last write should be associated with a write address ready response
-		else if ((write_index == C_M_TRANSACTIONS_NUM) && M_AXI_AWREADY)
+		else if (((write_index == C_M_TRANSACTIONS_NUM) || (mst_exec_state == RESET)) && M_AXI_AWREADY)
 			last_write <= 1'b1;
 		else
 			last_write <= last_write;
