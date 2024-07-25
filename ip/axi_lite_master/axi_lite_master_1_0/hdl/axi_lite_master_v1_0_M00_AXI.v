@@ -196,7 +196,7 @@ module axi_lite_master_v1_0_M00_AXI #
 	assign M_AXI_RREADY = axi_rready;
 	//Example design I/O
 	assign init_txn_pulse   = ((!init_txn_ff2) && init_txn_ff) || ((mst_exec_state == WAIT_INTR) && cdma_introut);
-	assign slave_ready = mst_exec_state == IDLE;
+	assign slave_ready = (mst_exec_state == IDLE) && (M_AXI_ARESETN == 1);
 
 
 	//Generate a pulse to initiate AXI transaction.
@@ -453,7 +453,7 @@ module axi_lite_master_v1_0_M00_AXI #
 	begin
 		if (M_AXI_ARESETN == 0 || init_txn_pulse == 1'b1 )
 		begin
-			axi_wdata <= 32'h0000_1000;
+			axi_wdata <= cdma_introut ? 32'h0000_0004 : 32'h0000_1000;
 		end
 		// Signals a new write address/ write data is
 		// available by user logic
