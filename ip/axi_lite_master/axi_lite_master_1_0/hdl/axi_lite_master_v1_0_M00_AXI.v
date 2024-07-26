@@ -27,15 +27,12 @@ module axi_lite_master_v1_0_M00_AXI #
 		// Users to add ports here
 		input   wire    [2:0][31:0]     data_in,
 		input   wire                    cdma_introut,
+		output  wire                    slave_ready,
 		// User ports ends
 		// Do not modify the ports beyond this line
 
 		// Initiate AXI transactions
 		input wire  INIT_AXI_TXN,
-		// Asserts when ERROR is detected
-		output reg  ERROR,
-		// Asserts when AXI transactions is complete
-		output wire  TXN_DONE,
 		// AXI clock signal
 		input wire  M_AXI_ACLK,
 		// AXI active low reset signal
@@ -110,6 +107,7 @@ module axi_lite_master_v1_0_M00_AXI #
 	assign addr_offset[1] = 32'h00000008;
 	assign addr_offset[2] = 32'h00000008;
 
+
 	// Example State machine to initialize counter, initialize write transactions,
 	// initialize read transactions and comparison of read data with the
 	// written data words.
@@ -124,7 +122,8 @@ module axi_lite_master_v1_0_M00_AXI #
 	// changes state to INIT_COMPARE
 	INIT_COMPARE = 3'b011, // This state issues the status of comparison
 	// of the written data with the read data
-	WAIT_INTR = 3'b100; // This state waits for the interrupt to be asserted
+	WAIT_INTR = 3'b100, // This state waits for the interrupt to be asserted
+	RESET = 3'b101; // This state is the reset state
 
 	reg [2:0] mst_exec_state;
 
@@ -145,10 +144,6 @@ module axi_lite_master_v1_0_M00_AXI #
 	reg [C_M_AXI_DATA_WIDTH-1 : 0]  axi_wdata;
 	//read addresss
 	reg [C_M_AXI_ADDR_WIDTH-1 : 0]  axi_araddr;
-	//Asserts when there is a write response error
-	wire    write_resp_error;
-	//Asserts when there is a read response error
-	wire    read_resp_error;
 	//A pulse to initiate a write transaction
 	reg     start_single_write;
 	//A pulse to initiate a read transaction
@@ -161,16 +156,12 @@ module axi_lite_master_v1_0_M00_AXI #
 	reg     writes_done;
 	//flag that marks the completion of read trasactions. The number of read transaction is user selected by the parameter C_M_TRANSACTIONS_NUM
 	reg     reads_done;
-	//The error register is asserted when any of the write response error, read response error or the data mismatch flags are asserted.
-	reg     error_reg;
 	//index counter to track the number of write transaction issued
 	reg [TRANS_NUM_BITS : 0]    write_index;
 	//index counter to track the number of read transaction issued
 	reg [TRANS_NUM_BITS : 0]    read_index;
 	//Expected read data used to compare with the read data.
 	reg [C_M_AXI_DATA_WIDTH-1 : 0]  expected_rdata;
-	//Flag marks the completion of comparison of the read data with the expected read data
-	reg     compare_done;
 	//This flag is asserted when there is a mismatch of the read data with the expected read data.
 	reg     read_mismatch;
 	//Flag is asserted when the write index reaches the last write transction number
@@ -204,8 +195,8 @@ module axi_lite_master_v1_0_M00_AXI #
 	//Read and Read Response (R)
 	assign M_AXI_RREADY = axi_rready;
 	//Example design I/O
-	assign TXN_DONE = compare_done;
-	assign init_txn_pulse   = (!init_txn_ff2) && init_txn_ff;
+	assign init_txn_pulse   = ((!init_txn_ff2) && init_txn_ff) || ((mst_exec_state == WAIT_INTR) && cdma_introut);
+	assign slave_ready = (mst_exec_state == IDLE) && (M_AXI_ARESETN == 1);
 
 
 	//Generate a pulse to initiate AXI transaction.
@@ -356,9 +347,6 @@ module axi_lite_master_v1_0_M00_AXI #
 			axi_bready <= axi_bready;
 	end
 
-	//Flag write errors
-	assign write_resp_error = (axi_bready & M_AXI_BVALID & M_AXI_BRESP[1]);
-
 
 	//----------------------------
 	//Read Address Channel
@@ -434,9 +422,6 @@ module axi_lite_master_v1_0_M00_AXI #
 		// retain the previous value
 	end
 
-	//Flag write errors
-	assign read_resp_error = (axi_rready & M_AXI_RVALID & M_AXI_RRESP[1]);
-
 
 	//--------------------------------
 	//User Logic
@@ -468,7 +453,7 @@ module axi_lite_master_v1_0_M00_AXI #
 	begin
 		if (M_AXI_ARESETN == 0 || init_txn_pulse == 1'b1 )
 		begin
-			axi_wdata <= 32'h0000_1000;
+			axi_wdata <= cdma_introut ? 32'h0000_0004 : 32'h0000_1000;
 		end
 		// Signals a new write address/ write data is
 		// available by user logic
@@ -520,8 +505,6 @@ module axi_lite_master_v1_0_M00_AXI #
 			write_issued  <= 1'b0;
 			start_single_read  <= 1'b0;
 			read_issued   <= 1'b0;
-			compare_done  <= 1'b0;
-			ERROR <= 1'b0;
 		end
 		else
 		begin
@@ -534,8 +517,6 @@ module axi_lite_master_v1_0_M00_AXI #
 					if ( init_txn_pulse == 1'b1 )
 					begin
 						mst_exec_state  <= INIT_WRITE;
-						ERROR <= 1'b0;
-						compare_done <= 1'b0;
 					end
 					else
 					begin
@@ -574,11 +555,35 @@ module axi_lite_master_v1_0_M00_AXI #
 					// This state is responsible to wait for the interrupt to be asserted
 					if (cdma_introut)
 					begin
-						mst_exec_state <= INIT_READ;
+						mst_exec_state <= RESET;
 					end
 					else
 					begin
 						mst_exec_state <= WAIT_INTR;
+					end
+
+				RESET:
+					if (writes_done)
+					begin
+						mst_exec_state <= INIT_COMPARE;//
+					end
+					else
+					begin
+						mst_exec_state  <= RESET;
+
+						if (~axi_awvalid && ~axi_wvalid && ~M_AXI_BVALID && ~last_write && ~start_single_write && ~write_issued)
+						begin
+							start_single_write <= 1'b1;
+							write_issued  <= 1'b1;
+						end
+						else if (axi_bready)
+						begin
+							write_issued  <= 1'b0;
+						end
+						else
+						begin
+							start_single_write <= 1'b0; //Negate to generate a pulse
+						end
 					end
 
 				INIT_READ:
@@ -614,9 +619,7 @@ module axi_lite_master_v1_0_M00_AXI #
 					// This state is responsible to issue the state of comparison
 					// of written data with the read data. If no error flags are set,
 					// compare_done signal will be asseted to indicate success.
-					ERROR <= error_reg;
 					mst_exec_state <= IDLE;
-					compare_done <= 1'b1;
 				end
 				default :
 				begin
@@ -634,7 +637,7 @@ module axi_lite_master_v1_0_M00_AXI #
 			last_write <= 1'b0;
 
 		//The last write should be associated with a write address ready response
-		else if ((write_index == C_M_TRANSACTIONS_NUM) && M_AXI_AWREADY)
+		else if (((write_index == C_M_TRANSACTIONS_NUM) || (mst_exec_state == RESET)) && M_AXI_AWREADY)
 			last_write <= 1'b1;
 		else
 			last_write <= last_write;
@@ -694,35 +697,6 @@ module axi_lite_master_v1_0_M00_AXI #
 			reads_done <= reads_done;
 	end
 
-	//-----------------------------
-	//Example design error register
-	//-----------------------------
-
-	//Data Comparison
-	always @(posedge M_AXI_ACLK)
-	begin
-		if (M_AXI_ARESETN == 0  || init_txn_pulse == 1'b1)
-			read_mismatch <= 1'b0;
-
-		//The read data when available (on axi_rready) is compared with the expected data
-		else if ((M_AXI_RVALID && axi_rready) && (M_AXI_RDATA != expected_rdata))
-			read_mismatch <= 1'b1;
-		else
-			read_mismatch <= read_mismatch;
-	end
-
-	// Register and hold any data mismatches, or read/write interface errors
-	always @(posedge M_AXI_ACLK)
-	begin
-		if (M_AXI_ARESETN == 0  || init_txn_pulse == 1'b1)
-			error_reg <= 1'b0;
-
-		//Capture any error types
-		else if (read_mismatch || write_resp_error || read_resp_error)
-			error_reg <= 1'b1;
-		else
-			error_reg <= error_reg;
-	end
 	// Add user logic here
 
 	// User logic ends
