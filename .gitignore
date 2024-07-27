@@ -10,7 +10,6 @@ hw/
 tb/work/
 tb/transcript
 tb/vsim.wlf
-tb/wave.do
 tb/modelsim.ini
 *.version
 *.ini

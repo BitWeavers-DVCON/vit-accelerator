@@ -1,4 +1,4 @@
-XILINX_GLBL_PATH = /home/dakshina/Tools/Xilinx/Vivado/2023.2/data/verilog/src/glbl.v
+XILINX_GLBL_PATH=/home/dakshina/Tools/Xilinx/Vivado/2023.2/data/verilog/src/glbl.v
 
 LIB_FILE="libraries.txt"
 
@@ -8,7 +8,6 @@ while IFS= read -r lib; do
 done < "$LIB_FILE"
 
 build_rtl_vhdl(){
-    echo "Building RTL VHDL"
     vcom -f rtl_vhdl.f >> build.log
     if [ $? -eq 0 ]; then
         echo "RTL VHDL build successful"
@@ -18,7 +17,6 @@ build_rtl_vhdl(){
 }
 
 build_rtl_verilog(){
-    echo "Building RTL Verilog"
     vlog -incr $XILINX_GLBL_PATH -f rtl_verilog.f > build.log
     if [ $? -eq 0 ]; then
         echo "RTL Verilog build successful"
@@ -28,7 +26,6 @@ build_rtl_verilog(){
 }
 
 build_sim(){
-    echo "Building simulation"
     vlog -f sim.f >> build.log
     if [ $? -eq 0 ]; then
         echo "Simulation build successful"
@@ -39,6 +36,9 @@ build_sim(){
 
 if [ "$1" == "d" ]; then
     echo "Debugging"
+
+    yes | cp ../hw/hw.cache/compile_simlib/questa/modelsim.ini .
+
     build_rtl_vhdl
     build_rtl_verilog
     build_sim
