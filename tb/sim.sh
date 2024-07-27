@@ -1,5 +1,12 @@
 XILINX_GLBL_PATH = /home/dakshina/Tools/Xilinx/Vivado/2023.2/data/verilog/src/glbl.v
 
+LIB_FILE="libraries.txt"
+
+LIBS=""
+while IFS= read -r lib; do
+  LIBS+=" -L $lib"
+done < "$LIB_FILE"
+
 build_rtl_vhdl(){
     echo "Building RTL VHDL"
     vcom -f rtl_vhdl.f >> build.log
@@ -36,10 +43,7 @@ if [ "$1" == "d" ]; then
     build_rtl_verilog
     build_sim
 
-    vsim -voptargs="+acc" -c\
-        -L unisims_ver\
-        -L unimacro_ver\
-        -L xpm\
+    vsim -voptargs="+acc" -c $LIBS\
         -lib work work.top work.glbl\
         -do "view wave"\
         -do "view structure"\
