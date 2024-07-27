@@ -1,0 +1,58 @@
+XILINX_GLBL_PATH = /home/dakshina/Tools/Xilinx/Vivado/2023.2/data/verilog/src/glbl.v
+
+build_rtl_vhdl(){
+    echo "Building RTL VHDL"
+    vcom -f rtl_vhdl.f >> build.log
+    if [ $? -eq 0 ]; then
+        echo "RTL VHDL build successful"
+    else
+        echo "RTL VHDL build failed"
+    fi
+}
+
+build_rtl_verilog(){
+    echo "Building RTL Verilog"
+    vlog -incr $XILINX_GLBL_PATH -f rtl_verilog.f > build.log
+    if [ $? -eq 0 ]; then
+        echo "RTL Verilog build successful"
+    else
+        echo "RTL Verilog build failed"
+    fi
+}
+
+build_sim(){
+    echo "Building simulation"
+    vlog -f sim.f >> build.log
+    if [ $? -eq 0 ]; then
+        echo "Simulation build successful"
+    else
+        echo "Simulation build failed"
+    fi
+}
+
+if [ "$1" == "d" ]; then
+    echo "Debugging"
+    build_rtl_vhdl
+    build_rtl_verilog
+    build_sim
+
+    vsim -voptargs="+acc" -c\
+        -L unisims_ver\
+        -L unimacro_ver\
+        -L xpm\
+        -lib work work.top work.glbl\
+        -do "view wave"\
+        -do "view structure"\
+        -do "view signals"\
+        -do "log -r /*"\
+        -do "run -all"
+elif [ "$1" == "v" ]; then
+    echo "Viewing"
+    vsim -view vsim.wlf -do wave.do
+elif [ "$1" == "c" ]; then
+    echo "Cleaning"
+    rm -rf work
+else
+    echo "Invalid option"
+    exit 1
+fi

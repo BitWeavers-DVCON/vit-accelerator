@@ -1,0 +1,2 @@
+../hw/hw.ip_user_files/bd/accelerator/ip/accelerator_axi_cdma_0_0/sim/accelerator_axi_cdma_0_0.vhd
+../hw/hw.ip_user_files/bd/accelerator/ip/accelerator_rst_clk_wiz_100M_0/sim/accelerator_rst_clk_wiz_100M_0.vhd
