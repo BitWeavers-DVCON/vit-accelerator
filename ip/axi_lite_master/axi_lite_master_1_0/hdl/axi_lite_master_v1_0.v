@@ -19,15 +19,14 @@ module axi_lite_master_v1_0 #
 	(
 		// Users to add ports here
 		input   wire    [2:0][31:0]     data_in,
-
+		input   wire                    cdma_introut,
+		output  wire                    slave_ready,
 		// User ports ends
 		// Do not modify the ports beyond this line
 
 
 		// Ports of Axi Master Bus Interface M00_AXI
 		input wire  m00_axi_init_axi_txn,
-		output wire  m00_axi_error,
-		output wire  m00_axi_txn_done,
 		input wire  m00_axi_aclk,
 		input wire  m00_axi_aresetn,
 		output wire [C_M00_AXI_ADDR_WIDTH-1 : 0] m00_axi_awaddr,
@@ -59,9 +58,9 @@ module axi_lite_master_v1_0 #
 		.C_M_TRANSACTIONS_NUM(C_M00_AXI_TRANSACTIONS_NUM)
 	) axi_lite_master_v1_0_M00_AXI_inst (
 		.data_in(data_in),
+		.cdma_introut(cdma_introut),
+		.slave_ready(slave_ready),
 		.INIT_AXI_TXN(m00_axi_init_axi_txn),
-		.ERROR(m00_axi_error),
-		.TXN_DONE(m00_axi_txn_done),
 		.M_AXI_ACLK(m00_axi_aclk),
 		.M_AXI_ARESETN(m00_axi_aresetn),
 		.M_AXI_AWADDR(m00_axi_awaddr),

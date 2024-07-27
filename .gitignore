@@ -2,6 +2,8 @@ vit-accelerator.*/
 
 *.xpr
 .dvt/
+.Xil/
 vivado/
+hw/
 *.log
 *.str
