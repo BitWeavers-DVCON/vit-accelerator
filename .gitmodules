@@ -10,3 +10,6 @@
 [submodule "ip/softmax"]
 	path = ip/softmax
 	url = git@github.com:BitWeavers-DVCON/softmax.git
+[submodule "interfaces"]
+	path = interfaces
+	url = git@github.com:BitWeavers-DVCON/interfaces.git

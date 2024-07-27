@@ -1,4 +1,3 @@
-`timescale 1ns / 1ps
 
 module controller #(
     // Data buffer
@@ -12,7 +11,7 @@ module controller #(
     parameter W_ADDR_WIDTH = $clog2(W_BRAM_DEPTH),
 
     // Partial output buffer
-    parameter P_BRAM_WIDTH = 1,     // in bytes
+    parameter P_BRAM_WIDTH = 1,     // in words (32-bit)
     parameter P_BRAM_DEPTH = 2048,
     parameter P_ADDR_WIDTH = $clog2(P_BRAM_DEPTH),
 
@@ -79,7 +78,6 @@ module controller #(
 
     localparam [7:0] LOG_LAYER_SIZES[NUM_1D_DENSE_LAYERS+1] = LOG_SIZE();
 
-
     // Starting addresses, will be changed sequentially for each layer computation
     logic [D_ADDR_WIDTH-1:0] d_rd_base;
     logic [D_ADDR_WIDTH-1:0] d_wr_base;
@@ -139,7 +137,7 @@ module controller #(
 
             assign mv_config_buffer[i][1] = {LAYER_SIZES[i+1], LAYER_SIZES[i]}; // output_vector_len, input_vector_len
 
-            assign mv_config_buffer[i][2] = {{(CONFIG_WIDTH - P_ADDR_WIDTH - DATA_WIDTH){1'b0}}, QZ_DATA[i], p_base};   // q_z, o_base
+            assign mv_config_buffer[i][2] = {{(CONFIG_WIDTH - P_ADDR_WIDTH - 2*DATA_WIDTH){1'b0}}, QZ_WEIGHTS[i], QZ_DATA[i], p_base};   // q_z, o_base
         end
     endgenerate
 
