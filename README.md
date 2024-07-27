@@ -27,6 +27,7 @@ Goes to `Tools -> Compile Simulation Libraries`. Select the following:
 - `Compile library location`: let it be the default
 - `Simulator executable path`: point to the `vsim` executable
 - `GCC executable path`: point to the `gcc` executable (/usr/bin)
+
 Select the `Compile AMD IP` checkbox and click `Compile`.
 
 ## Running the simulation
