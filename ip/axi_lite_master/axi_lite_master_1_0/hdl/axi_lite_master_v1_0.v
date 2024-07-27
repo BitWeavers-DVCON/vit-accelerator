@@ -18,7 +18,7 @@ module axi_lite_master_v1_0 #
 	)
 	(
 		// Users to add ports here
-		input   wire    [2:0][31:0]     data_in,
+		input   wire    [95:0]          data_in,
 		input   wire                    cdma_introut,
 		output  wire                    slave_ready,
 		// User ports ends

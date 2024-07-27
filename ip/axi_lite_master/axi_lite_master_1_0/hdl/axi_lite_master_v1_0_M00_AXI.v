@@ -25,7 +25,7 @@ module axi_lite_master_v1_0_M00_AXI #
 	)
 	(
 		// Users to add ports here
-		input   wire    [2:0][31:0]     data_in,
+		input   wire    [95:0]          data_in,
 		input   wire                    cdma_introut,
 		output  wire                    slave_ready,
 		// User ports ends
@@ -106,7 +106,10 @@ module axi_lite_master_v1_0_M00_AXI #
 	assign addr_offset[0] = 32'h00000018;
 	assign addr_offset[1] = 32'h00000008;
 	assign addr_offset[2] = 32'h00000008;
-
+	wire        [31:0]         data_offset[0:2];
+	assign data_offset[0] = data_in[31:0];
+	assign data_offset[1] = data_in[63:32];
+	assign data_offset[2] = data_in[95:64];
 
 	// Example State machine to initialize counter, initialize write transactions,
 	// initialize read transactions and comparison of read data with the
@@ -459,7 +462,7 @@ module axi_lite_master_v1_0_M00_AXI #
 		// available by user logic
 		else if (M_AXI_WREADY && axi_wvalid)
 		begin
-			axi_wdata <= data_in[write_index-1];
+			axi_wdata <= data_offset[write_index-1];
 		end
 	end
 
