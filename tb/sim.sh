@@ -43,6 +43,8 @@ if [ "$1" == "d" ]; then
     build_rtl_verilog
     build_sim
 
+    yes | cp ../hw/hw.ip_user_files/mem_init_files/accelerator_axi_bram_ctrl_1_bram_0.mif .
+
     vsim -voptargs="+acc" -c $LIBS\
         -lib work work.top work.glbl\
         -do "view wave"\
@@ -56,6 +58,7 @@ elif [ "$1" == "v" ]; then
 elif [ "$1" == "c" ]; then
     echo "Cleaning"
     rm -rf work
+    rm -rf *.mif
 else
     echo "Invalid option"
     exit 1
