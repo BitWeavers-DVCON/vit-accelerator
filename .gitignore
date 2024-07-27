@@ -7,3 +7,11 @@ vivado/
 hw/
 *.log
 *.str
+tb/work/
+tb/transcript
+tb/vsim.wlf
+tb/modelsim.ini
+*.version
+*.ini
+*.mif
+*.tmp
