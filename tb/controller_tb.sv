@@ -110,7 +110,126 @@ module controller_tb;
         .QN_OUT(QN_OUT)
     ) main_controller (.*);
 
-    // 
+    // Matrix-vector multiplier
+    Mv_Multiplier #(
+        .INPUT_WIDTH(DATA_WIDTH),
+        .VECTOR_LEN(D_BRAM_WIDTH),  // Should be = W_BRAM_WIDTH
+        .OUTPUT_WIDTH(INTERM_WIDTH),
+        .TMP_BRAM_ADDR_WIDTH(P_ADDR_WIDTH),
+        .TMP_BRAM_DATA_WIDTH(INTERM_WIDTH),
+        .DATA_BRAM_ADDR_WIDTH(D_ADDR_WIDTH),
+        .WEIGHT_BRAM_ADDR_WIDTH(W_ADDR_WIDTH),
+        .CONFIG_LEN(CONFIG_WIDTH)
+    ) multiplier (
+        .i_clk(clk),
+        .i_rstn(rstn),
+        .i_config_valid(mv_c_valid),
+        .i_config(mv_config),
+        .i_input_data(d_doutb), // Data read from data BRAM
+        .i_weights_data(w_doutb),   // Data read from weight BRAM
+        .o_data_valid(mv_comp_done),
+        .o_ready(mv_c_ready),
+        .o_output_bram_addra(p_addra),
+        .o_output_bram_dina(p_dina),
+        .o_output_bram_ena(p_ena),
+        .o_output_bram_wea(p_wea),
+        .o_output_bram_addrb(p_addrb_mv),
+        .i_output_bram_doutb(p_doutb),
+        .o_output_bram_enb(p_enb_mv),
+        .o_data_bram_rd_addr(d_addrb),
+        .o_data_bram_en(d_enb),
+        .o_weights_bram_rd_addr(w_addrb),
+        .o_weights_bram_en(w_enb)
+    );
 
+    // Post-quantization module
+    multiplier_post_quant_top #(
+        .INPUT_WIDTH(INTERM_WIDTH), 
+        .OUTPUT_WIDTH(DATA_WIDTH),
+        .D_BRAM_WIDTH(P_BRAM_WIDTH),    // P is the input for this module
+        .D_BRAM_DEPTH(P_BRAM_DEPTH),
+        .O_BRAM_WIDTH(D_BRAM_WIDTH),
+        .O_BRAM_DEPTH(D_BRAM_DEPTH),
+        .CONFIG_WIDTH(CONFIG_WIDTH)) 
+    dut (
+        .clk(clk),
+        .rstn(rstn),
+        .d_addr(p_addrb_postq),
+        .d_din(p_doutb),
+        .d_en(p_enb_postq),
+        .o_addr(d_addra),
+        .o_dout(d_dina),
+        .o_we(d_wea),
+        .o_en(d_ena),
+        .ready_out(postq_c_ready),
+        .valid_in(postq_c_valid),
+        .config_in(postq_config)
+    );
+
+    // Partial output buffer mux, 1 means mv
+    bram_read_port_mux #(.ADDR_WIDTH(P_ADDR_WIDTH)) p_rd_mux (
+        .addr1(p_addrb_postq),
+        .addr2(p_addrb_mv),
+        .addr_out(p_addrb),
+        .en1(p_enb_postq),
+        .en2(p_enb_mv),
+        .en_out(p_enb),
+        .sel(p_bram_rd_sel_mv)
+    );
+
+    // Define BRAMs
+    temp_buffer_w32_d2048 partial_buffer (   //Temp_Buffer
+        .clka(clk), 
+        .ena(p_ena), 
+        .wea(p_wea), 
+        .addra(p_addra), 
+        .dina(p_dina), 
+        .clkb(clk), 
+        .enb(p_enb), 
+        .addrb(p_addrb), 
+        .doutb(p_doutb));
+
+    data_buffer_w512_d256 data_buffer (
+        .clka(clk), 
+        .ena(d_ena), 
+        .wea(d_wea), 
+        .addra(d_addra), 
+        .dina(d_dina), 
+        .clkb(clk), 
+        .enb(d_enb), 
+        .addrb(d_addrb), 
+        .doutb(d_doutb));
+
+    weight_buffer_w512_d1024 weight_buffer (
+        .clka(clk), 
+        .ena(w_ena), 
+        .wea(w_wea), 
+        .addra(w_addra), 
+        .dina(w_dina), 
+        .clkb(clk), 
+        .enb(w_enb), 
+        .addrb(w_addrb), 
+        .doutb(w_doutb));
+
+    // starting the clock
+    initial begin
+        clk = 0;
+        forever #5 clk = ~clk;
+    end
+
+    // stimulating the dut
+    initial begin
+        #1 rstn = 0;
+        start = 0;
+        
+        #100 rstn = 1;
+
+        d_rd_start_addr = 0;
+        d_wr_start_addr = (LAYER_SIZES[0] >> $clog2(D_BRAM_WIDTH));
+        w_start_addr = 0;
+        p_start_addr = 0;
+
+        $finish;
+    end
 
 endmodule
