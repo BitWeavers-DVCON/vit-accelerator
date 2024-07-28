@@ -38,7 +38,7 @@ module controller_tb;
     // Base addresses for each BRAM
     // Data buffer needs both read and write
     logic [D_ADDR_WIDTH-1:0] d_rd_start_addr; 
-    logic [D_ADDR_WIDTH-1:0] d_wr_start_addr;
+    logic [D_ADDR_WIDTH-1:0] d_wr_start_addr, d_wr_end_addr;
     logic [W_ADDR_WIDTH-1:0] w_start_addr;
     logic [P_ADDR_WIDTH-1:0] p_start_addr;
     
@@ -221,7 +221,7 @@ module controller_tb;
     initial begin
         #1 rstn = 0;
         start = 0;
-        
+
         #100 rstn = 1;
 
         d_rd_start_addr = 0;

@@ -57,7 +57,10 @@ module controller #(
     output logic mv_c_valid,
     output logic [CONFIG_WIDTH-1:0] mv_config,
 
-    output logic p_bram_rd_sel_mv   // If 1, MV can ready from BRAM otherwise postq 
+    output logic p_bram_rd_sel_mv,   // If 1, MV can ready from BRAM otherwise postq 
+
+    // For testing only
+    output logic [D_ADDR_WIDTH-1:0] d_wr_end_addr
 );
 
     localparam MV_NUM_CONFIGS = 3;
@@ -162,6 +165,8 @@ module controller #(
     // Give P-BRAM read access to MV multiplier 
     assign p_bram_rd_sel_mv = (state == MV_WAIT_READY) || (state == MV_CONFIG) || (state == MV_WAIT_DONE);
     // (Otherwise, access is given to post quant module)
+
+    assign d_wr_end_addr = d_wr_base;
 
     // IDLE: wait for next layer 
 
