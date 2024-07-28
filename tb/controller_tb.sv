@@ -2,13 +2,15 @@
 
 module controller_tb;
 
+    localparam VECTOR_LEN = 16;     // Amount of parallelism for MV multiplier
+
     // Data buffer
-    localparam D_BRAM_WIDTH = 64;    // in bytes
+    localparam D_BRAM_WIDTH = VECTOR_LEN;    // in bytes
     localparam D_BRAM_DEPTH = 256;
     localparam D_ADDR_WIDTH = $clog2(D_BRAM_DEPTH);
 
     // Weight buffer
-    localparam W_BRAM_WIDTH = 64;    // in bytes
+    localparam W_BRAM_WIDTH = VECTOR_LEN;    // in bytes
     localparam W_BRAM_DEPTH = 1024;
     localparam W_ADDR_WIDTH = $clog2(W_BRAM_DEPTH);
 
@@ -22,16 +24,16 @@ module controller_tb;
     localparam INTERM_WIDTH = 32; // of MV or MM multipliers
     localparam EXP_WIDTH = $clog2(INTERM_WIDTH);
 
-    localparam NUM_1D_DENSE_LAYERS = 3;   
+    localparam NUM_1D_DENSE_LAYERS = 1;   
     
     // Dimensions of vectors for the 1D dense layers from 1st to last
-    localparam [15:0] LAYER_SIZES[NUM_1D_DENSE_LAYERS+1] = {16384, 2048, 1024, 2};
+    localparam [15:0] LAYER_SIZES[NUM_1D_DENSE_LAYERS+1] = {32, 2};
 
     // Quantization localparams for each layer
-    localparam [DATA_WIDTH-1:0]  QZ_DATA[NUM_1D_DENSE_LAYERS+1]  = {-120, -120, -120, -120}; // q_z for vector data
-    localparam [DATA_WIDTH-1:0]  QZ_WEIGHTS[NUM_1D_DENSE_LAYERS] = {10, 10, 10};
-    localparam [31:0]            QM_OUT[NUM_1D_DENSE_LAYERS]     = {32'd1350620978, 32'd1350620978, 32'd1350620978};
-    localparam [EXP_WIDTH-1:0]   QN_OUT[NUM_1D_DENSE_LAYERS]     = {5'd9, 5'd9, 5'd9};
+    localparam [DATA_WIDTH-1:0]  QZ_DATA[NUM_1D_DENSE_LAYERS+1]  = {-128, -128}; // q_z for vector data
+    localparam [DATA_WIDTH-1:0]  QZ_WEIGHTS[NUM_1D_DENSE_LAYERS] = {0};
+    localparam [31:0]            QM_OUT[NUM_1D_DENSE_LAYERS]     = {32'd1200914518};
+    localparam [EXP_WIDTH-1:0]   QN_OUT[NUM_1D_DENSE_LAYERS]     = {5'd6};
 
     logic clk, rstn, start;
 
@@ -228,6 +230,13 @@ module controller_tb;
         d_wr_start_addr = (LAYER_SIZES[0] >> $clog2(D_BRAM_WIDTH));
         w_start_addr = 0;
         p_start_addr = 0;
+
+        start = 1;
+        #20 start = 0;
+
+        wait (done == 1);
+
+        #20;
 
         $finish;
     end
