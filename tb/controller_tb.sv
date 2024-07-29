@@ -221,6 +221,11 @@ module controller_tb;
         forever #5 clk = ~clk;
     end
 
+    int fd;
+    string txt;
+    string result[50];
+    int i = 0;
+
     // stimulating the dut
     initial begin
         #1 rstn = 0;
@@ -239,6 +244,18 @@ module controller_tb;
         wait (done == 1);
 
         #20;
+
+        fd = $fopen("results.txt", "r");
+
+        while(!$feof(fd)) begin
+            $fgets(txt, fd);
+            result[i] = txt;
+            i = i+1;
+        end
+
+        for (int j=0; j<i; j++) begin
+            $display("%d", result[j].atoi());
+        end
 
         $finish;
     end
