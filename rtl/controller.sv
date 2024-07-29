@@ -30,7 +30,8 @@ module controller #(
     parameter [DATA_WIDTH-1:0]  QZ_DATA[NUM_1D_DENSE_LAYERS+1]  = {-120, -120, -120, -120}, // q_z for vector data
     parameter [DATA_WIDTH-1:0]  QZ_WEIGHTS[NUM_1D_DENSE_LAYERS] = {10, 10, 10},
     parameter [31:0]            QM_OUT[NUM_1D_DENSE_LAYERS]     = {32'd1350620978, 32'd1350620978, 32'd1350620978},
-    parameter [EXP_WIDTH-1:0]   QN_OUT[NUM_1D_DENSE_LAYERS]     = {5'd9, 5'd9, 5'd9}
+    parameter [EXP_WIDTH-1:0]   QN_OUT[NUM_1D_DENSE_LAYERS]     = {5'd9, 5'd9, 5'd9},
+    parameter [0:NUM_1D_DENSE_LAYERS-1]               RELU      = {1'b1, 1'b1, 1'b1}
 
 )(
     input logic clk, rstn, start,
@@ -116,7 +117,7 @@ module controller #(
 
             assign postq_config_buffer[i][1] = {{(CONFIG_WIDTH - P_ADDR_WIDTH - P_BRAM_WIDTH - 1){1'b0}}, 
                                                 ((LAYER_SIZES[i+1] < P_BRAM_WIDTH) ? 1 : (LAYER_SIZES[i+1] >> P_BRAM_WIDTH_LOG)), // n_rows
-                                                VALID_PATTERN, 1'b1}; // valid_pattern, relu_en
+                                                VALID_PATTERN, RELU[i]}; // valid_pattern, relu_en
 
             assign postq_config_buffer[i][2] = QM_OUT[i];
             assign postq_config_buffer[i][3] = {{(CONFIG_WIDTH - EXP_WIDTH - DATA_WIDTH){1'b0}}, QZ_DATA[i+1], QN_OUT[i]};   // q_z, q_n
@@ -249,6 +250,9 @@ module controller #(
                 POSTQ_WAIT_READY : begin
                     // Wait until post quantization module is ready
                     in_counter <= 'b0;
+                    // Keep the first config given
+                    postq_c_valid <= 1;
+                    postq_config <= postq_config_buffer[dense_idx][0];
                 end
 
                 POSTQ_CONFIG : begin

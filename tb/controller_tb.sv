@@ -34,6 +34,7 @@ module controller_tb;
     localparam [DATA_WIDTH-1:0]  QZ_WEIGHTS[NUM_1D_DENSE_LAYERS] = {0};
     localparam [31:0]            QM_OUT[NUM_1D_DENSE_LAYERS]     = {32'd1200914518};
     localparam [EXP_WIDTH-1:0]   QN_OUT[NUM_1D_DENSE_LAYERS]     = {5'd6};
+    localparam [0:NUM_1D_DENSE_LAYERS-1]              RELU       = {1'b0};
 
     logic clk, rstn, start;
 
@@ -109,7 +110,8 @@ module controller_tb;
         .QZ_DATA(QZ_DATA),
         .QZ_WEIGHTS(QZ_WEIGHTS),
         .QM_OUT(QM_OUT),
-        .QN_OUT(QN_OUT)
+        .QN_OUT(QN_OUT),
+        .RELU(RELU)
     ) main_controller (.*);
 
     // Matrix-vector multiplier
