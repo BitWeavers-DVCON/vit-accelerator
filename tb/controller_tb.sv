@@ -221,10 +221,15 @@ module controller_tb;
         forever #5 clk = ~clk;
     end
 
+    // Variables needed for verification
+    localparam LAST_LAYER_SIZE = LAYER_SIZES[NUM_1D_DENSE_LAYERS];
+    localparam int OUT_N_ROWS = (LAST_LAYER_SIZE < D_BRAM_WIDTH) ? 1 : LAST_LAYER_SIZE/D_BRAM_WIDTH;
     int fd;
     string txt;
-    string result[50];
-    int i = 0;
+    int exp_res_i = 0;
+    int res_i;
+    logic [LAST_LAYER_SIZE-1:0][DATA_WIDTH-1:0] expected_result, result;
+    logic [D_BRAM_WIDTH-1:0][DATA_WIDTH-1:0] result_data_line;
 
     // stimulating the dut
     initial begin
@@ -245,17 +250,33 @@ module controller_tb;
 
         #20;
 
+        // Read result
+        res_i = 0;
+        for (int i=0; i<OUT_N_ROWS; i++) begin
+            result_data_line = data_buffer.inst.native_mem_module.blk_mem_gen_v8_4_8_inst.memory[d_wr_end_addr + i];
+
+            read_out: for (int j = 0; j < D_BRAM_WIDTH; j++) begin
+                result[res_i] = result_data_line[j];
+                res_i = res_i + 1;
+                if (res_i == LAST_LAYER_SIZE) disable read_out;
+            end
+        end
+
+        // Read expected result
         fd = $fopen("results.txt", "r");
 
-        while(!$feof(fd)) begin
+        read_file: while(!$feof(fd)) begin
             $fgets(txt, fd);
-            result[i] = txt;
-            i = i+1;
+            expected_result[exp_res_i] = txt.atoi();
+            exp_res_i = exp_res_i+1;
+            if (exp_res_i == LAST_LAYER_SIZE) disable read_file;
         end
 
-        for (int j=0; j<i; j++) begin
-            $display("%d", result[j].atoi());
-        end
+        // comparing the expected result with the actual result
+        assert (expected_result == result)
+            $display("Test passed");
+        else
+            $error("Outputs does not match: result = %p, expected = %p", result, expected_result);
 
         $finish;
     end
