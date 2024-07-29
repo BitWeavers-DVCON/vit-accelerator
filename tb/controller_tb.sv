@@ -32,7 +32,7 @@ module controller_tb;
     // Quantization localparams for each layer
     localparam [DATA_WIDTH-1:0]  QZ_DATA[NUM_1D_DENSE_LAYERS+1]  = {-128, -128, -128, -128}; // q_z for vector data
     localparam [DATA_WIDTH-1:0]  QZ_WEIGHTS[NUM_1D_DENSE_LAYERS] = {0, 0, 0};
-    localparam [31:0]            QM_OUT[NUM_1D_DENSE_LAYERS]     = {32'd2103822502, 32'd1733204841, 32'd1200914518};
+    localparam [31:0]            QM_OUT[NUM_1D_DENSE_LAYERS]     = {32'd1741966150, 32'd1592878093, 32'd1626456533};
     localparam [EXP_WIDTH-1:0]   QN_OUT[NUM_1D_DENSE_LAYERS]     = {5'd11, 5'd8, 5'd6};
     localparam [NUM_1D_DENSE_LAYERS-1:0]              RELU       = 3'b011;
 
