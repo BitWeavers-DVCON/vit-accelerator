@@ -172,11 +172,11 @@ module controller_tb;
 
     // Partial output buffer mux, 1 means mv
     bram_read_port_mux #(.ADDR_WIDTH(P_ADDR_WIDTH)) p_rd_mux (
-        .addr1(p_addrb_postq),
-        .addr2(p_addrb_mv),
+        .addr0(p_addrb_postq),
+        .addr1(p_addrb_mv),
         .addr_out(p_addrb),
-        .en1(p_enb_postq),
-        .en2(p_enb_mv),
+        .en0(p_enb_postq),
+        .en1(p_enb_mv),
         .en_out(p_enb),
         .sel(p_bram_rd_sel_mv)
     );
