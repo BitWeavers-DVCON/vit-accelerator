@@ -20,6 +20,12 @@ module controller #(
     parameter INTERM_WIDTH = 32, // output of MV or MM multipliers
     parameter EXP_WIDTH = $clog2(INTERM_WIDTH),
 
+    // BRAM  base addresses for CDMA 
+    parameter MEM_ADDR_WIDTH = 32,
+    parameter [MEM_ADDR_WIDTH-1:0] MEM_BASE_ADDR = 32'hC2000000,
+    parameter [MEM_ADDR_WIDTH-1:0] DATA_BASE_ADDR = 32'hC0000000,
+    parameter [MEM_ADDR_WIDTH-1:0] WEIGHT_BASE_ADDR = 32'hC4000000,
+
     parameter NUM_1D_DENSE_LAYERS = 3,   
     
     // Dimensions of vectors for the 1D dense layers from 1st to last
@@ -35,19 +41,16 @@ module controller #(
 
 )(
     input logic clk, rstn, start,
-
-    // Base addresses for each BRAM
-    // Data buffer needs both read and write
-    input logic [D_ADDR_WIDTH-1:0] d_rd_start_addr, 
-    input logic [D_ADDR_WIDTH-1:0] d_wr_start_addr,
-    input logic [W_ADDR_WIDTH-1:0] w_start_addr,
-    input logic [P_ADDR_WIDTH-1:0] p_start_addr,
     
     output logic done,  // to signal that all computations are done
     // TODO: check how the control is given back to the CPU
 
+    input logic [MEM_ADDR_WIDTH-1:0] mem_d_rd_start_addr,   // data read start
+    input logic [MEM_ADDR_WIDTH-1:0] mem_d_wr_start_addr,   // data write start
+    input logic [MEM_ADDR_WIDTH-1:0] mem_w_start_addr,      // weights read start
+    input logic [MEM_ADDR_WIDTH-1:0] mem_b_start_addr,      // biases read start
+
     // Ready-valid interface for post-quantization module
-    // TODO: check if clk, rstn has to be given from here also
     input logic postq_c_ready,
     output logic postq_c_valid,
     output logic [CONFIG_WIDTH-1:0] postq_config,
@@ -57,6 +60,11 @@ module controller #(
     input logic mv_comp_done,
     output logic mv_c_valid,
     output logic [CONFIG_WIDTH-1:0] mv_config,
+
+    // Ready valid interface for memory fetch
+    input logic fetch_c_ready,
+    output logic fetch_c_valid,
+    output logic [2:0][MEM_ADDR_WIDTH-1:0] fetch_config,      // Data about what to fetch
 
     output logic p_bram_rd_sel_mv,   // If 1, MV can ready from BRAM otherwise postq 
 
@@ -82,11 +90,31 @@ module controller #(
 
     localparam [7:0] LOG_LAYER_SIZES[NUM_1D_DENSE_LAYERS+1] = LOG_SIZE();
 
-    // Starting addresses, will be changed sequentially for each layer computation
+    // Total number of weights in bytes
+    function [31:0] TOTAL_1D_WEIGHT_SIZE();
+        for (int i = 0; i <= NUM_1D_DENSE_LAYERS; i++) begin
+            TOTAL_1D_WEIGHT_SIZE = TOTAL_1D_WEIGHT_SIZE + (LAYER_SIZES[i] * LAYER_SIZES[i+1]);
+        end
+    endfunction
+
+    localparam [31:0] TOTAL_1D_WEIGHT_BYTES = TOTAL_1D_WEIGHT_SIZE();
+    localparam [31:0] TOTAL_1D_BIAS_BYTES = 4 * LAYER_SIZES[1:NUM_1D_DENSE_LAYERS].sum();
+
+    // Base addresses for each BRAM
+    // Data buffer needs both read and write
+    logic [D_ADDR_WIDTH-1:0] d_rd_start_addr = 0; 
+    logic [D_ADDR_WIDTH-1:0] d_wr_start_addr = (LAYER_SIZES[0] >> $clog2(D_BRAM_WIDTH));
+    logic [W_ADDR_WIDTH-1:0] w_start_addr = 0;
+    logic [P_ADDR_WIDTH-1:0] p_start_addr = 0;
+
+    // Starting BRAM addresses, will be changed sequentially for each layer computation
     logic [D_ADDR_WIDTH-1:0] d_rd_base;
     logic [D_ADDR_WIDTH-1:0] d_wr_base;
     logic [W_ADDR_WIDTH-1:0] w_base;
     logic [P_ADDR_WIDTH-1:0] p_base;
+
+    // Starting memory addresses for data, biases and weights in a given layer
+    logic [MEM_ADDR_WIDTH-1:0] mem_d_rd_base, mem_d_wr_base, mem_w_base, mem_b_base;
 
     // Post-quantization config buffer contents for each layer
     logic                   [CONFIG_WIDTH-1:0]                postq_config_buffer[NUM_1D_DENSE_LAYERS][POSTQ_NUM_CONFIGS];
@@ -147,17 +175,23 @@ module controller #(
 
     logic [15:0] in_counter;
     logic [4:0] dense_idx;  // which dense layer are we in currently
+    logic [31:0] weight_left_counter, fetch_weight_bytes;
+    logic is_new_config;    // For fetch stages
 
     // States
-    enum logic [2:0] {
+    enum logic [3:0] {
         IDLE,
+        FETCH_D,
+        FETCH_B,
+        FETCH_W,
         SET_ADDR,
         MV_WAIT_READY,
         MV_CONFIG,
         MV_WAIT_DONE,
         POSTQ_WAIT_READY,
         POSTQ_CONFIG,
-        POSTQ_WAIT_DONE
+        POSTQ_WAIT_DONE,
+        WRITE_D
     } state, next_state;
 
     // Computation for all layers done
@@ -167,6 +201,8 @@ module controller #(
     assign p_bram_rd_sel_mv = (state == MV_WAIT_READY) || (state == MV_CONFIG) || (state == MV_WAIT_DONE);
     // (Otherwise, access is given to post quant module)
 
+    assign fetch_weight_bytes = (weight_left_counter > W_BRAM_WIDTH * W_BRAM_DEPTH) ? (W_BRAM_WIDTH * W_BRAM_DEPTH) : weight_left_counter;
+
     assign d_wr_end_addr = d_wr_base;
 
     // IDLE: wait for next layer 
@@ -174,7 +210,10 @@ module controller #(
     // State machine
     always_comb begin : stateMachine
         case (state)
-            IDLE:               next_state = (start) ? SET_ADDR : IDLE;
+            IDLE:               next_state = (start) ? FETCH_D : IDLE;
+            FETCH_D:            next_state = (fetch_c_ready) ? FETCH_B : FETCH_D;
+            FETCH_B:            next_state = (is_new_config && fetch_c_ready) ? FETCH_W : FETCH_B;
+            FETCH_W:            next_state = (fetch_c_ready) ? IDLE : FETCH_W;      // Change
             SET_ADDR:           next_state = MV_WAIT_READY;
             MV_WAIT_READY:      next_state = (mv_c_ready) ? MV_CONFIG : MV_WAIT_READY;
             MV_CONFIG:          next_state = (in_counter == MV_NUM_CONFIGS - 1) ? MV_WAIT_DONE : MV_CONFIG;
@@ -195,22 +234,79 @@ module controller #(
         if (!rstn) begin
             in_counter <= 'b0;
             dense_idx <= 'b0;
+            is_new_config <= 0;
+            weight_left_counter <= TOTAL_1D_WEIGHT_BYTES;
 
             mv_c_valid <= 0;
             postq_c_valid <= 0;
             mv_config <= 'b0;
             postq_config <= 'b0;
+            fetch_c_valid <= 0;
+            fetch_config <= 'b0;
 
             d_rd_base <= 'b0;
             d_wr_base <= 'b0;
             w_base <= 'b0;
             p_base <= 'b0;
+
+            mem_d_rd_base <= 'b0;
+            mem_d_wr_base <= 'b0;
+            mem_w_base <= 'b0;
+            mem_b_base <= 'b0;
         end
         else begin
             case (state)
                 IDLE : begin
                     in_counter <= 'b0;
                     dense_idx <= 'b0;
+                    is_new_config <= 0;
+                    weight_left_counter <= TOTAL_1D_WEIGHT_BYTES;
+                end
+
+                FETCH_D : begin
+                    // Fetch the data, one time process
+                    // Format: {num bytes, dest address, source address}
+                    fetch_c_valid <= 1;
+                    fetch_config <= {LAYER_SIZES[0], DATA_BASE_ADDR + d_rd_start_addr, MEM_BASE_ADDR + mem_d_rd_start_addr};
+                end
+
+                FETCH_B : begin
+                    // Fetch the biases, one time process
+                    if (!fetch_c_ready) begin   // Ready is deasserted, previous value is read
+                        // Fetch the bias values into weight buffer
+                        fetch_c_valid <= 1;
+                        fetch_config <= {TOTAL_1D_BIAS_BYTES, WEIGHT_BASE_ADDR + w_start_addr, MEM_BASE_ADDR + mem_b_start_addr};
+                        is_new_config <= 1;
+                    end 
+                    else begin
+                        // Ready is asserted, either prev value not read yet or current value is being read
+                        fetch_c_valid <= 1;
+                        fetch_config <= fetch_config;   // Keep previous
+                        is_new_config <= 0;
+                    end
+                end
+
+                FETCH_W : begin
+                    // Fetch the weights, one time
+                    if (!fetch_c_ready) begin   // Ready is deasserted, previous value is read
+                        // Fetch the weight values into weight buffer
+                        // Fetch all if there is space, otherwise fetch until full
+                        fetch_c_valid <= 1;
+                        fetch_config <= {fetch_weight_bytes, 
+                                        WEIGHT_BASE_ADDR + w_start_addr, 
+                                        MEM_BASE_ADDR + mem_w_start_addr};
+                        is_new_config <= 1;
+                        weight_left_counter <= weight_left_counter;
+                    end 
+                    else begin
+                        // Ready is asserted, either prev value not read yet or current value is being read
+                        fetch_c_valid <= 1;
+                        fetch_config <= fetch_config;   // Keep previous
+                        is_new_config <= 0;
+                        weight_left_counter <= (is_new_config) ? (weight_left_counter - fetch_weight_bytes) : weight_left_counter;
+
+                        // TODO: start moving biases to temp buffer here
+                    end
                 end
 
                 SET_ADDR : begin
