@@ -39,6 +39,11 @@ module controller_top #(
     output logic fetch_c_valid,
     output logic [2:0][31:0] fetch_config,      // Data about what to fetch
 
+    input logic [MEM_ADDR_WIDTH-1:0] mem_d_rd_start_addr,   // data read start
+    input logic [MEM_ADDR_WIDTH-1:0] mem_d_wr_start_addr,   // data write start
+    input logic [MEM_ADDR_WIDTH-1:0] mem_w_start_addr,      // weights read start
+    input logic [MEM_ADDR_WIDTH-1:0] mem_b_start_addr,      // biases read start
+
     output logic p_bram_rd_sel_mv   // If 1, MV can ready from BRAM otherwise postq 
 );
 
