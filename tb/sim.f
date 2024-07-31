@@ -1,1 +1,1 @@
-test/top.sv
+top/top.sv
