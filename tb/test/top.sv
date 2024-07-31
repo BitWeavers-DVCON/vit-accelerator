@@ -28,7 +28,29 @@ module top();
         #100 reset_rtl_0 = 0;
         #500;
 
-        ready_valid_if_0_data = {32'h0000000F, 32'hC0000000, 32'hC2000000};
+        ready_valid_if_0_data = {32'h00000040, 32'hC0000000, 32'hC2000000};
+        ready_valid_if_0_master_valid = 1;
+
+        wait (ready_valid_if_0_slave_ready == 1);
+        #50;
+        wait (ready_valid_if_0_slave_ready == 0);
+
+        ready_valid_if_0_master_valid = 0;
+
+        wait (ready_valid_if_0_slave_ready == 1);
+
+        ready_valid_if_0_data = {32'h00000010, 32'hC4000000, 32'hC2000000};
+        ready_valid_if_0_master_valid = 1;
+
+        wait (ready_valid_if_0_slave_ready == 1);
+        #50;
+        wait (ready_valid_if_0_slave_ready == 0);
+
+        ready_valid_if_0_master_valid = 0;
+
+        #2000;
+
+        ready_valid_if_0_data = {32'h00000010, 32'hC4000010, 32'hC2000000};
         ready_valid_if_0_master_valid = 1;
 
         #2000;
