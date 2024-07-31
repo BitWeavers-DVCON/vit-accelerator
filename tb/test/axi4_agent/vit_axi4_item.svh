@@ -1,7 +1,7 @@
 `ifndef IFNDEF_GUARD_vit_axi4_item
 `define IFNDEF_GUARD_vit_axi4_item
 
-class  vit_axi4_item extends uvm_sequence_item;
+class vit_axi4_item extends uvm_sequence_item;
 
     `uvm_object_utils(vit_axi4_item)
 

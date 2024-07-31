@@ -37,6 +37,8 @@ class vit_axi4_driver extends uvm_driver #(vit_axi4_item);
             $cast(rsp, req.clone());
             rsp.set_id_info(req);
 
+            drive_item(req);
+            `uvm_info("DRV", "Got an item", UVM_LOW)
 
             // Send item_done and a response to the sequencer
             seq_item_port.item_done();

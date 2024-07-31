@@ -19,8 +19,11 @@ class vit_test extends vit_base_test;
 
         // Start the test
         begin
+            vit_axi4_sequence seq;
+            seq = vit_axi4_sequence::type_id::create("seq");
             phase.raise_objection(this);
             `uvm_info(get_type_name(), "Starting test", UVM_LOW)
+            seq.start(m_env.m_vit_agent.m_sequencer);
             phase.drop_objection(this);
         end
     endtask

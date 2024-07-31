@@ -72,7 +72,7 @@ module top();
 
     initial begin
         uvm_config_db#(virtual vit_axi4_if)::set(uvm_root::get(), "*", "m_vit_axi4_vif", u_vit_axi4_if);
-        run_test("vit_base_test");
+        run_test("vit_test");
     end
 
 endmodule

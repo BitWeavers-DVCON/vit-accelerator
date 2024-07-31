@@ -1,4 +1,5 @@
 XILINX_GLBL_PATH=/home/dakshina/Tools/Xilinx/Vivado/2023.2/data/verilog/src/glbl.v
+TESTNAME="vit_test"
 
 LIB_FILE="libraries.txt"
 
@@ -45,7 +46,7 @@ if [ "$1" == "d" ]; then
 
     yes | cp ../hw/hw.ip_user_files/mem_init_files/accelerator_axi_bram_ctrl_1_bram_0.mif .
 
-    vsim -voptargs="+acc" -c $LIBS\
+    vsim -voptargs="+acc" -c +UVM_TESTNAME="$TESTNAME" $LIBS\
         -lib work work.top work.glbl\
         -do "view wave"\
         -do "view structure"\
