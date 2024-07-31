@@ -175,6 +175,7 @@ module axi_lite_master_v1_0_M00_AXI #
 	reg     init_txn_ff2;
 	reg     init_txn_edge;
 	wire    init_txn_pulse;
+	reg     [3:0] wait_count;
 
 
 	// I/O Connections assignments
@@ -508,6 +509,7 @@ module axi_lite_master_v1_0_M00_AXI #
 			write_issued  <= 1'b0;
 			start_single_read  <= 1'b0;
 			read_issued   <= 1'b0;
+			wait_count      <= 4'b0000;
 		end
 		else
 		begin
@@ -568,7 +570,8 @@ module axi_lite_master_v1_0_M00_AXI #
 				RESET:
 					if (writes_done)
 					begin
-						mst_exec_state <= INIT_COMPARE;//
+						mst_exec_state <= INIT_COMPARE;
+						wait_count <= 4'b0000;
 					end
 					else
 					begin
@@ -618,12 +621,13 @@ module axi_lite_master_v1_0_M00_AXI #
 					end
 
 				INIT_COMPARE:
-				begin
-					// This state is responsible to issue the state of comparison
-					// of written data with the read data. If no error flags are set,
-					// compare_done signal will be asseted to indicate success.
-					mst_exec_state <= IDLE;
-				end
+					if (wait_count == 4'b1111) begin
+						mst_exec_state <= IDLE;
+					end
+					else begin
+						mst_exec_state <= INIT_COMPARE;
+						wait_count <= wait_count + 1;
+					end
 				default :
 				begin
 					mst_exec_state  <= IDLE;

@@ -24,6 +24,7 @@ module top();
 
     initial begin
         reset_rtl_0 = 0;
+        ready_valid_if_0_master_valid = 0;
         #100 reset_rtl_0 = 1;
         #100 reset_rtl_0 = 0;
         #500;
@@ -52,6 +53,8 @@ module top();
 
         ready_valid_if_0_data = {32'h00000010, 32'hC4000010, 32'hC2000000};
         ready_valid_if_0_master_valid = 1;
+        @(negedge clk_100MHz);
+        ready_valid_if_0_master_valid = 0;
 
         #2000;
 
