@@ -1,4 +1,4 @@
-Module Weight_to_Temp_Buffer #(
+module Weight_to_Temp_Buffer #(
     parameter int WEIGHT_BUF_WIDTH = 512, // in bits
     parameter int WEIGHT_BUF_DEPTH = 2048,
     parameter int TMP_BUF_WIDTH = 128, // in bits
