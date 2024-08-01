@@ -54,7 +54,7 @@ always_comb begin
         IDLE:           next_state = (i_start_signal) ? WFETCH_1 : IDLE;
         WFETCH_1:       next_state = WFETCH_2;
         WFETCH_2:       next_state = TWRITE;
-        TWRITE:         next_state = (sub_counter == SUB_CNT_LIMIT - 1) ? ((counter == i_num_transfers) ? IDLE : (WFETCH_1)) : TWRITE;
+        TWRITE:         next_state = (sub_counter == SUB_CNT_LIMIT) ? ((counter == i_num_transfers) ? IDLE : (WFETCH_1)) : TWRITE;
         default:        next_state = IDLE;
     endcase
 end
