@@ -4,7 +4,7 @@ module Weight_to_Temp_Buffer #(
     parameter int TMP_BUF_WIDTH = 128, // in bits
     parameter int TMP_BUF_DEPTH = 2048
 )(
-    input logic i_clk, i_rst,
+    input logic i_clk, i_rstn,
 
     // ports for weight buffer interfacing
     output logic [$clog2(WEIGHT_BUF_DEPTH)-1:0] o_waddr,
@@ -61,7 +61,7 @@ end
 
 // state sequencer
 always_ff@(posedge i_clk) begin
-    if (i_rst == 0) begin
+    if (i_rstn == 0) begin
         state <= IDLE;
         counter <= 0;
         sub_counter <= 0;
