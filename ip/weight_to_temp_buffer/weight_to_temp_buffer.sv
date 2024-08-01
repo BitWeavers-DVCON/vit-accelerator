@@ -82,7 +82,7 @@ always_ff@(posedge i_clk) begin
                 o_tdata <= i_wdata[i*TMP_BUF_WIDTH+:TMP_BUF_WIDTH];
         end
 
-        o_taddr <= i_tbuf_start_addr + sub_counter + counter*SUB_CNT_LIMIT;
+        o_taddr <= i_tbuf_start_addr + sub_counter + (counter-1)*SUB_CNT_LIMIT;
         sub_counter <= sub_counter + 1;
     end
 
