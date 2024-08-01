@@ -66,7 +66,16 @@ module controller #(
     output logic fetch_c_valid,
     output logic [2:0][MEM_ADDR_WIDTH-1:0] fetch_config,      // Data about what to fetch
 
-    output logic p_bram_rd_sel_mv,   // If 1, MV can ready from BRAM otherwise postq 
+    // Interface to connect with weight-to-temp copying module
+    input logic copy_done,
+    output logic copy_start,
+    output logic [W_ADDR_WIDTH-1:0] copy_w_start_addr,
+    output logic [P_ADDR_WIDTH-1:0] copy_p_start_addr,
+    output logic [W_ADDR_WIDTH-1:0] copy_num_rows,
+
+    output logic p_bram_rd_sel_mv,   // If 1, MV can read from BRAM otherwise postq 
+    output logic p_bram_wr_sel_mv,   // If 1, MV can write to BRAM otherwise copying module 
+    output logic w_bram_rd_sel_mv,   // If 1, MV can read otherwise copying module
 
     // For testing only
     output logic [D_ADDR_WIDTH-1:0] d_wr_end_addr
@@ -190,6 +199,7 @@ module controller #(
     logic [4:0] dense_idx;  // which dense layer are we in currently
     logic [31:0] weight_left_counter, fetch_weight_bytes;
     logic fetch_prev_valid;
+    logic copy_bias_done;
 
     // States
     enum logic [3:0] {
@@ -209,11 +219,18 @@ module controller #(
     } state, next_state;
 
     // Computation for all layers done
-    assign done = (state == FETCH_WAIT_DONE) && (next_state == IDLE); //(state == POSTQ_WAIT_DONE) && (next_state == IDLE);
+    assign done = (state == POSTQ_WAIT_DONE) && (next_state == IDLE);
 
     // Give P-BRAM read access to MV multiplier 
-    assign p_bram_rd_sel_mv = (state == MV_WAIT_READY) || (state == MV_CONFIG) || (state == MV_WAIT_DONE);
-    // (Otherwise, access is given to post quant module)
+    assign p_bram_rd_sel_mv = (state == MV_WAIT_READY) || (state == MV_CONFIG) || (state == MV_WAIT_DONE);  // otherwise postq
+    assign p_bram_wr_sel_mv = (state == MV_WAIT_READY) || (state == MV_CONFIG) || (state == MV_WAIT_DONE);  // otherwise weight to temp
+    assign w_bram_rd_sel_mv = (state == MV_WAIT_READY) || (state == MV_CONFIG) || (state == MV_WAIT_DONE);  // otherwise weight to temp
+
+    // Copy data to temp buffer when waiting for weights to be fetched and biases have not been copied yet
+    assign copy_start = (state == FETCH_WAIT_DONE) && (!copy_bias_done);
+    assign copy_w_start_addr = w_start_addr;
+    assign copy_p_start_addr = p_start_addr;
+    assign copy_num_rows = (TOTAL_1D_BIAS_BYTES >> $clog2(W_BRAM_WIDTH)) + 1;
 
     assign fetch_weight_bytes = (weight_left_counter > W_BRAM_WIDTH * W_BRAM_DEPTH) ? (W_BRAM_WIDTH * W_BRAM_DEPTH) : weight_left_counter;
 
@@ -228,7 +245,7 @@ module controller #(
             FETCH_D:            next_state = (fetch_c_ready && fetch_prev_valid) ? FETCH_B : FETCH_D;
             FETCH_B:            next_state = (fetch_c_ready && fetch_prev_valid) ? FETCH_W : FETCH_B;
             FETCH_W:            next_state = (|fetch_weight_bytes) ? ((fetch_c_ready && fetch_prev_valid) ? FETCH_WAIT_DONE : FETCH_W) : IDLE;  
-            FETCH_WAIT_DONE:    next_state = (fetch_c_ready) ? IDLE : FETCH_WAIT_DONE;
+            FETCH_WAIT_DONE:    next_state = (fetch_c_ready) ? SET_ADDR : FETCH_WAIT_DONE;
             SET_ADDR:           next_state = MV_WAIT_READY;
             MV_WAIT_READY:      next_state = (mv_c_ready) ? MV_CONFIG : MV_WAIT_READY;
             MV_CONFIG:          next_state = (in_counter == MV_NUM_CONFIGS - 1) ? MV_WAIT_DONE : MV_CONFIG;
@@ -245,9 +262,16 @@ module controller #(
         state <= (!rstn) ? IDLE : next_state;
     end
 
-    // fetch_valid ff assignment
+    // Other sequential assignments (saved variables)
     always_ff @(posedge clk) begin
-        fetch_prev_valid <= (!rstn) ? 0 : fetch_c_valid;
+        if (!rstn || (state == IDLE)) begin
+            fetch_prev_valid <= 0;
+            copy_bias_done <= 0;
+        end
+        else begin
+            fetch_prev_valid <= fetch_c_valid;    // Previous value of fetch_c_valid
+            copy_bias_done <= (copy_done) ? 1 : copy_bias_done;     // update value to 1 only if done is given
+        end
     end
 
     always_ff @( posedge clk ) begin : stateAction
@@ -318,7 +342,7 @@ module controller #(
                         // Fetch all if there is space, otherwise fetch until full
                         fetch_c_valid <= (fetch_prev_valid) ? 0 : 1;
                         fetch_config <= {fetch_weight_bytes, 
-                                        WEIGHT_BASE_ADDR + (w_start_addr << 2) + TOTAL_1D_BIAS_BYTES, 
+                                        WEIGHT_BASE_ADDR + ((w_start_addr + (TOTAL_1D_BIAS_BYTES >> $clog2(W_BRAM_WIDTH)) + 1) << $clog2(W_BRAM_WIDTH)), 
                                         MEM_BASE_ADDR + (mem_w_start_addr << 2)};
                         weight_left_counter <= (fetch_prev_valid) ? (weight_left_counter - fetch_weight_bytes) : weight_left_counter;
                     end 
@@ -326,8 +350,6 @@ module controller #(
                         fetch_c_valid <= 0;
                         fetch_config <= fetch_config;   // Keep previous
                         weight_left_counter <= weight_left_counter;
-
-                        // TODO: start moving biases to temp buffer here
                     end
                 end
 
