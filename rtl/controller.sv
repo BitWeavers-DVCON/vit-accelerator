@@ -58,8 +58,10 @@ module controller #(
     // Ready-valid interface for MV multiplication module
     input logic mv_c_ready,
     input logic mv_comp_done,
+    input logic mv_vector_done,
     output logic mv_c_valid,
     output logic [CONFIG_WIDTH-1:0] mv_config,
+    output logic mv_stall,
 
     // Ready valid interface for memory fetch
     input logic fetch_c_ready,
@@ -76,6 +78,7 @@ module controller #(
     output logic p_bram_rd_sel_mv,   // If 1, MV can read from BRAM otherwise postq 
     output logic p_bram_wr_sel_mv,   // If 1, MV can write to BRAM otherwise copying module 
     output logic w_bram_rd_sel_mv,   // If 1, MV can read otherwise copying module
+    output logic d_bram_sel_mv,   // If 1, MV can read otherwise postq can write
 
     // For testing only
     output logic [D_ADDR_WIDTH-1:0] d_wr_end_addr
@@ -215,16 +218,18 @@ module controller #(
         POSTQ_WAIT_READY,
         POSTQ_CONFIG,
         POSTQ_WAIT_DONE,
-        WRITE_D
+        WRITE_D,
+        WRITE_WAIT_DONE
     } state, next_state;
 
     // Computation for all layers done
-    assign done = (state == POSTQ_WAIT_DONE) && (next_state == IDLE);
+    assign done = (state == WRITE_WAIT_DONE) && (next_state == IDLE);
 
     // Give P-BRAM read access to MV multiplier 
     assign p_bram_rd_sel_mv = (state == MV_WAIT_READY) || (state == MV_CONFIG) || (state == MV_WAIT_DONE);  // otherwise postq
     assign p_bram_wr_sel_mv = (state == MV_WAIT_READY) || (state == MV_CONFIG) || (state == MV_WAIT_DONE);  // otherwise weight to temp
     assign w_bram_rd_sel_mv = (state == MV_WAIT_READY) || (state == MV_CONFIG) || (state == MV_WAIT_DONE);  // otherwise weight to temp
+    assign d_bram_sel_mv    = (state == MV_WAIT_READY) || (state == MV_CONFIG) || (state == MV_WAIT_DONE); // otherwise postq can write
 
     // Copy data to temp buffer when waiting for weights to be fetched and biases have not been copied yet
     assign copy_start = (state == FETCH_WAIT_DONE) && (!copy_bias_done);
@@ -236,6 +241,8 @@ module controller #(
 
     assign d_wr_end_addr = d_wr_base;
 
+    assign mv_stall = 0;
+
     // IDLE: wait for next layer 
 
     // State machine
@@ -244,7 +251,7 @@ module controller #(
             IDLE:               next_state = (start) ? FETCH_D : IDLE;
             FETCH_D:            next_state = (fetch_c_ready && fetch_prev_valid) ? FETCH_B : FETCH_D;
             FETCH_B:            next_state = (fetch_c_ready && fetch_prev_valid) ? FETCH_W : FETCH_B;
-            FETCH_W:            next_state = (|fetch_weight_bytes) ? ((fetch_c_ready && fetch_prev_valid) ? FETCH_WAIT_DONE : FETCH_W) : IDLE;  
+            FETCH_W:            next_state = (|fetch_weight_bytes) ? ((fetch_c_ready && fetch_prev_valid) ? FETCH_WAIT_DONE : FETCH_W) : SET_ADDR;  
             FETCH_WAIT_DONE:    next_state = (fetch_c_ready) ? SET_ADDR : FETCH_WAIT_DONE;
             SET_ADDR:           next_state = MV_WAIT_READY;
             MV_WAIT_READY:      next_state = (mv_c_ready) ? MV_CONFIG : MV_WAIT_READY;
@@ -252,7 +259,9 @@ module controller #(
             MV_WAIT_DONE:       next_state = (mv_comp_done) ? POSTQ_WAIT_READY : MV_WAIT_DONE;  
             POSTQ_WAIT_READY:   next_state = (postq_c_ready) ? POSTQ_CONFIG : POSTQ_WAIT_READY;
             POSTQ_CONFIG:       next_state = (in_counter == POSTQ_NUM_CONFIGS - 1) ? POSTQ_WAIT_DONE : POSTQ_CONFIG;
-            POSTQ_WAIT_DONE:    next_state = (postq_c_ready) ? ((dense_idx == NUM_1D_DENSE_LAYERS-1) ? IDLE : SET_ADDR) : POSTQ_WAIT_DONE;
+            POSTQ_WAIT_DONE:    next_state = (postq_c_ready) ? ((dense_idx == NUM_1D_DENSE_LAYERS-1) ? WRITE_D : SET_ADDR) : POSTQ_WAIT_DONE;
+            WRITE_D:            next_state = (fetch_c_ready && fetch_prev_valid) ? WRITE_WAIT_DONE : WRITE_D;
+            WRITE_WAIT_DONE:    next_state = (fetch_c_ready) ? IDLE : WRITE_WAIT_DONE;
             default:            next_state = IDLE;
         endcase
     end
@@ -416,6 +425,24 @@ module controller #(
                     end
                 end
 
+                WRITE_D : begin
+                    // Write output back to memory
+                    if (fetch_c_ready) begin
+                        fetch_c_valid <= (fetch_prev_valid) ? 0 : 1;
+                        fetch_config <= {LAYER_SIZES[NUM_1D_DENSE_LAYERS], 
+                                        MEM_BASE_ADDR + (mem_d_wr_start_addr << 2),
+                                        DATA_BASE_ADDR + (d_wr_base << D_BRAM_WIDTH_LOG)};    // Convert to byte address
+                    end 
+                    else begin
+                        fetch_c_valid <= 0;
+                        fetch_config <= fetch_config;
+                    end
+                end
+
+                WRITE_WAIT_DONE : begin
+                    
+                end
+
                 default : begin
                     in_counter <= in_counter;
                     dense_idx <= dense_idx;
@@ -429,6 +456,10 @@ module controller #(
                     d_wr_base <= d_wr_base;
                     w_base <= w_base;
                     p_base <= p_base;
+
+                    fetch_c_valid <= fetch_c_valid;
+                    fetch_config <= fetch_config;
+                    weight_left_counter <= weight_left_counter;
                 end 
             endcase
         end

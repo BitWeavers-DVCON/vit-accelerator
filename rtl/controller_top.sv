@@ -32,8 +32,10 @@ module controller_top #(
     // Ready-valid interface for MV multiplication module
     input logic mv_c_ready,
     input logic mv_comp_done,
+    input logic mv_vector_done,
     output logic mv_c_valid,
     output logic [CONFIG_WIDTH-1:0] mv_config,
+    output logic mv_stall,
 
     // Ready valid interface for memory fetch
     input logic fetch_c_ready,
@@ -54,8 +56,10 @@ module controller_top #(
 
     output logic p_bram_rd_sel_mv,   // If 1, MV can ready from BRAM otherwise postq 
     output logic p_bram_wr_sel_mv,   // If 1, MV can write to BRAM otherwise copying module 
-    output logic w_bram_rd_sel_mv   // If 1, MV can read otherwise copying module
+    output logic w_bram_rd_sel_mv,   // If 1, MV can read otherwise copying module
+    output logic d_bram_sel_mv   // If 1, MV can read otherwise postq can write
 );
+
     localparam D_ADDR_WIDTH = $clog2(D_BRAM_DEPTH);
     localparam W_ADDR_WIDTH = $clog2(W_BRAM_DEPTH);
     localparam P_ADDR_WIDTH = $clog2(P_BRAM_DEPTH);
