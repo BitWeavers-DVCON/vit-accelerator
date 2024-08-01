@@ -32,7 +32,7 @@ localparam int SUB_CNT_WIDTH = $clog2(SUB_CNT_LIMIT);
 
 // internal registers
 logic [WEIGHT_BUF_ADDR_WIDTH-1:0] counter;
-logic [SUB_CNT_WIDTH-1:0] sub_counter;
+logic [SUB_CNT_WIDTH:0] sub_counter;
 
 // states
 enum logic [2:0] {

@@ -8,6 +8,7 @@ module weight_to_temp_buffer_tb;
     localparam int TMP_BUF_WIDTH = 128; // in bits
     localparam int TMP_BUF_DEPTH = 2048;
     localparam CLK_PERIOD = 10; // 100 MHz clock
+    localparam int SUB_CNT_LIMIT = WEIGHT_BUF_WIDTH / TMP_BUF_WIDTH;
 
     // Signals
     logic i_clk, i_rstn;
@@ -22,6 +23,8 @@ module weight_to_temp_buffer_tb;
     logic [$clog2(WEIGHT_BUF_DEPTH)-1:0] i_num_transfers;
     logic i_start_signal;
     logic o_finish_signal;
+
+    logic [SUB_CNT_LIMIT-1:0][TMP_BUF_WIDTH-1:0]
 
     // Instantiate the DUT (Device Under Test)
     Weight_to_Temp_Buffer #(
@@ -79,6 +82,10 @@ module weight_to_temp_buffer_tb;
         wait(o_finish_signal);
 
         #20;
+
+        for (int i = 0; i < i_num_transfers; i++) begin
+            
+        end
 
         // Finish simulation
         $finish;
