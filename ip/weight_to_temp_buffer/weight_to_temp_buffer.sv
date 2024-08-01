@@ -39,11 +39,12 @@ enum logic [2:0] {
     IDLE, 
     WFETCH_1,
     WFETCH_2,
+    WFETCH_3,
     TWRITE
 } state, next_state;
 
 // combinational assignments
-assign o_wen = (state == WFETCH_1) || (state == WFETCH_2);
+assign o_wen = (state == WFETCH_1) || (state == WFETCH_2) || (state == WFETCH_3);
 assign o_ten = (state == TWRITE);
 assign o_twea = (state == TWRITE);
 assign o_finish_signal = (state == TWRITE) && (next_state == IDLE);
@@ -53,7 +54,8 @@ always_comb begin
     case (state)
         IDLE:           next_state = (i_start_signal) ? WFETCH_1 : IDLE;
         WFETCH_1:       next_state = WFETCH_2;
-        WFETCH_2:       next_state = TWRITE;
+        WFETCH_2:       next_state = WFETCH_3;
+        WFETCH_3:       next_state = TWRITE;
         TWRITE:         next_state = (sub_counter == SUB_CNT_LIMIT) ? ((counter == i_num_transfers) ? IDLE : (WFETCH_1)) : TWRITE;
         default:        next_state = IDLE;
     endcase
