@@ -21,12 +21,15 @@ module fetch_controller_tb();
         #100 reset_rtl_0 = 1;
         #100 reset_rtl_0 = 0;
 
+        #1000;
+
         mem_d_rd_start_addr = 0;
         mem_d_wr_start_addr = 0;
         mem_b_start_addr = 32'd64;
         mem_w_start_addr = 32'd162;
         
         #10 start = 1;
+        #20 start = 0;
 
         wait (done == 1);
 

@@ -189,7 +189,8 @@ module controller #(
     logic [15:0] in_counter;
     logic [4:0] dense_idx;  // which dense layer are we in currently
     logic [31:0] weight_left_counter, fetch_weight_bytes;
-    
+    logic fetch_prev_valid;
+
     // States
     enum logic [3:0] {
         IDLE,
@@ -224,9 +225,9 @@ module controller #(
     always_comb begin : stateMachine
         case (state)
             IDLE:               next_state = (start) ? FETCH_D : IDLE;
-            FETCH_D:            next_state = (fetch_c_ready && fetch_c_valid) ? FETCH_B : FETCH_D;
-            FETCH_B:            next_state = (fetch_c_ready && fetch_c_valid) ? FETCH_W : FETCH_B;
-            FETCH_W:            next_state = (|fetch_weight_bytes) ? IDLE : ((fetch_c_ready && fetch_c_valid) ? FETCH_WAIT_DONE : FETCH_W);  
+            FETCH_D:            next_state = (fetch_c_ready && fetch_prev_valid) ? FETCH_B : FETCH_D;
+            FETCH_B:            next_state = (fetch_c_ready && fetch_prev_valid) ? FETCH_W : FETCH_B;
+            FETCH_W:            next_state = (|fetch_weight_bytes) ? ((fetch_c_ready && fetch_prev_valid) ? FETCH_WAIT_DONE : FETCH_W) : IDLE;  
             FETCH_WAIT_DONE:    next_state = (fetch_c_ready) ? IDLE : FETCH_WAIT_DONE;
             SET_ADDR:           next_state = MV_WAIT_READY;
             MV_WAIT_READY:      next_state = (mv_c_ready) ? MV_CONFIG : MV_WAIT_READY;
@@ -242,6 +243,11 @@ module controller #(
     // State assignment
     always_ff @(posedge clk) begin
         state <= (!rstn) ? IDLE : next_state;
+    end
+
+    // fetch_valid ff assignment
+    always_ff @(posedge clk) begin
+        fetch_prev_valid <= (!rstn) ? 0 : fetch_c_valid;
     end
 
     always_ff @( posedge clk ) begin : stateAction
@@ -279,7 +285,7 @@ module controller #(
                     // Fetch the data, one time process
                     // Format: {num bytes, dest address, source address}
                     if (fetch_c_ready) begin
-                        fetch_c_valid <= (fetch_c_valid) ? 0 : 1;
+                        fetch_c_valid <= (fetch_prev_valid) ? 0 : 1;
                         fetch_config <= {LAYER_SIZES[0], 
                                         DATA_BASE_ADDR + (d_rd_start_addr << 2),    // Convert to byte address
                                         MEM_BASE_ADDR + (mem_d_rd_start_addr << 2)};
@@ -294,7 +300,7 @@ module controller #(
                     // Fetch the biases, one time process
                     if (fetch_c_ready) begin   
                         // Fetch the bias values into weight buffer
-                        fetch_c_valid <= (fetch_c_valid) ? 0 : 1;
+                        fetch_c_valid <= (fetch_prev_valid) ? 0 : 1;
                         fetch_config <= {TOTAL_1D_BIAS_BYTES, 
                                         WEIGHT_BASE_ADDR + (w_start_addr << 2), 
                                         MEM_BASE_ADDR + (mem_b_start_addr << 2)};
@@ -310,11 +316,11 @@ module controller #(
                     if ((|fetch_weight_bytes) && fetch_c_ready) begin   // Ready is asserted
                         // Fetch the weight values into weight buffer
                         // Fetch all if there is space, otherwise fetch until full
-                        fetch_c_valid <= (fetch_c_valid) ? 0 : 1;
+                        fetch_c_valid <= (fetch_prev_valid) ? 0 : 1;
                         fetch_config <= {fetch_weight_bytes, 
-                                        WEIGHT_BASE_ADDR + (w_start_addr << 2), 
+                                        WEIGHT_BASE_ADDR + (w_start_addr << 2) + TOTAL_1D_BIAS_BYTES, 
                                         MEM_BASE_ADDR + (mem_w_start_addr << 2)};
-                        weight_left_counter <= (fetch_c_valid) ? (weight_left_counter - fetch_weight_bytes) : weight_left_counter;
+                        weight_left_counter <= (fetch_prev_valid) ? (weight_left_counter - fetch_weight_bytes) : weight_left_counter;
                     end 
                     else begin
                         fetch_c_valid <= 0;
@@ -334,7 +340,7 @@ module controller #(
                     if (dense_idx == 0) begin   // data are at starting addresses
                         d_rd_base <= d_rd_start_addr;
                         d_wr_base <= d_wr_start_addr;
-                        w_base <= w_start_addr;
+                        w_base <= (w_start_addr + (TOTAL_1D_BIAS_BYTES >> $clog2(W_BRAM_WIDTH)) + 1);
                         p_base <= p_start_addr;
                     end
                     else begin

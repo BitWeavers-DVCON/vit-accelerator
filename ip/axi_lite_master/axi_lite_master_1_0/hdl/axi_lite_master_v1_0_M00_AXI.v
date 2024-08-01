@@ -99,6 +99,8 @@ module axi_lite_master_v1_0_M00_AXI #
 		end
 	endfunction
 
+	reg [95:0] data_in_saved;
+
 	// TRANS_NUM_BITS is the width of the index counter for
 	// number of write or read transaction.
 	localparam integer TRANS_NUM_BITS = clogb2(C_M_TRANSACTIONS_NUM-1);
@@ -107,9 +109,9 @@ module axi_lite_master_v1_0_M00_AXI #
 	assign addr_offset[1] = 32'h00000008;
 	assign addr_offset[2] = 32'h00000008;
 	wire        [31:0]         data_offset[0:2];
-	assign data_offset[0] = data_in[31:0];
-	assign data_offset[1] = data_in[63:32];
-	assign data_offset[2] = data_in[95:64];
+	assign data_offset[0] = data_in_saved[31:0];
+	assign data_offset[1] = data_in_saved[63:32];
+	assign data_offset[2] = data_in_saved[95:64];
 
 	// Example State machine to initialize counter, initialize write transactions,
 	// initialize read transactions and comparison of read data with the
@@ -211,11 +213,13 @@ module axi_lite_master_v1_0_M00_AXI #
 		begin
 			init_txn_ff <= 1'b0;
 			init_txn_ff2 <= 1'b0;
+			data_in_saved <= 'b0;
 		end
 		else
 		begin
 			init_txn_ff <= INIT_AXI_TXN;
 			init_txn_ff2 <= init_txn_ff;
+			data_in_saved <= (INIT_AXI_TXN) ? data_in : data_in_saved;
 		end
 	end
 
