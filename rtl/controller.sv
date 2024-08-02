@@ -140,7 +140,7 @@ module controller #(
     logic [P_ADDR_WIDTH-1:0] p_base;
 
     // Starting memory addresses for data, biases and weights in a given layer
-    logic [MEM_ADDR_WIDTH-1:0] mem_d_rd_base, mem_d_wr_base, mem_w_base, mem_b_base;
+    logic [MEM_ADDR_WIDTH-1:0] mem_w_base;
 
     // Post-quantization config buffer contents for each layer
     logic                   [CONFIG_WIDTH-1:0]                postq_config_buffer[NUM_1D_DENSE_LAYERS][POSTQ_NUM_CONFIGS];
