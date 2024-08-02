@@ -34,8 +34,6 @@ class vit_axi4_driver extends uvm_driver #(vit_axi4_item);
 
             // Get the next item from the sequencer
             seq_item_port.get_next_item(req);
-            $cast(rsp, req.clone());
-            rsp.set_id_info(req);
 
             m_vit_axi4_vif.drive_axi4_signals(req);
 

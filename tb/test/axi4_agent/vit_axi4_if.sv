@@ -77,17 +77,18 @@ interface vit_axi4_if(
 
         // Send the data
         @(posedge clk);
-        for(int i=0; i<16; i++) begin
+        while (item.m_data.size()) begin
             #1;
             wvalid          = 1;
-            wdata           = item.m_data[i];
+            wdata           = item.m_data.pop_front();
             wstrb           = 15;
-            wlast           = (i == 15);
+            wlast           = item.m_data.size() == 0;
             wait(wready);
             @(posedge clk);
         end
         @(posedge clk);
         wvalid          = 0;
+        wlast           = 0;
 
         // Wait for the response
         @(posedge clk);

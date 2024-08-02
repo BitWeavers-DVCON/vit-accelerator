@@ -5,12 +5,20 @@ class vit_axi4_item extends uvm_sequence_item;
 
     `uvm_object_utils(vit_axi4_item)
 
-    rand    bit     [31:0]                  m_addr;
-    rand    bit     [15:0][31:0]            m_data;
+    bit             [31:0]                  m_addr;
+    bit             [31:0]                  m_data[$];
 
     function new (string name = "vit_axi4_item");
         super.new(name);
     endfunction : new
+
+    function void push_address(bit [31:0] addr = 32'h0);
+        m_addr = addr;
+    endfunction : push_address
+
+    function void push_data(bit [31:0] data);
+        m_data.push_back(data);
+    endfunction : push_data
 
     // HINT UVM field macros don't work with unions and structs, you may have to override vit_axi4_item.do_copy().
     virtual function void do_copy(uvm_object rhs);
