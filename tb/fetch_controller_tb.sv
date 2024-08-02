@@ -24,8 +24,8 @@ module fetch_controller_tb();
     string txt;
     int exp_res_i = 0;
     int res_i;
-    logic [LAST_LAYER_SIZE-1:0][DATA_WIDTH-1:0] expected_result, result;
-    logic [MEM_WIDTH-1:0][DATA_WIDTH-1:0] result_data_line;
+    logic signed [LAST_LAYER_SIZE-1:0][DATA_WIDTH-1:0] expected_result, result;
+    logic signed [MEM_WIDTH-1:0][DATA_WIDTH-1:0] result_data_line;
 
     initial begin
         reset_rtl_0 = 0;

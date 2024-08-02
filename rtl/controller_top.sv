@@ -57,7 +57,11 @@ module controller_top #(
     output logic p_bram_rd_sel_mv,   // If 1, MV can ready from BRAM otherwise postq 
     output logic p_bram_wr_sel_mv,   // If 1, MV can write to BRAM otherwise copying module 
     output logic w_bram_rd_sel_mv,   // If 1, MV can read otherwise copying module
-    output logic d_bram_sel_mv   // If 1, MV can read otherwise postq can write
+    output logic d_bram_sel_mv,   // If 1, MV can read otherwise postq can write
+
+    // Last weight buffer write byte address, for multiple weight fetching logic
+    input logic [$clog2(W_BRAM_WIDTH * W_BRAM_DEPTH) - 1:0] w_byte_addra,
+    input logic w_byte_ena
 );
 
     localparam D_ADDR_WIDTH = $clog2(D_BRAM_DEPTH);
@@ -79,9 +83,6 @@ module controller_top #(
     localparam [31:0]            QM_OUT[NUM_1D_DENSE_LAYERS]     = {32'd1741966150, 32'd1592878093, 32'd1626456533};
     localparam [EXP_WIDTH-1:0]   QN_OUT[NUM_1D_DENSE_LAYERS]     = {5'd11, 5'd8, 5'd6};
     localparam [NUM_1D_DENSE_LAYERS-1:0]              RELU       = 3'b011;
-
-    // Final write address
-    logic [D_ADDR_WIDTH-1:0] d_wr_end_addr;
 
     // Controller
     controller #(
