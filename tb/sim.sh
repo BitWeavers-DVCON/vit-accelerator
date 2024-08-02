@@ -9,29 +9,32 @@ while IFS= read -r lib; do
 done < "$LIB_FILE"
 
 build_rtl_vhdl(){
-    vcom -f rtl_vhdl.f >> build.log
+    vcom -f rtl_vhdl.f > build.log
     if [ $? -eq 0 ]; then
         echo "RTL VHDL build successful"
     else
         echo "RTL VHDL build failed"
+        exit 1
     fi
 }
 
 build_rtl_verilog(){
-    vlog -incr $XILINX_GLBL_PATH -f rtl_verilog.f > build.log
+    vlog -incr $XILINX_GLBL_PATH -f rtl_verilog.f >> build.log
     if [ $? -eq 0 ]; then
         echo "RTL Verilog build successful"
     else
         echo "RTL Verilog build failed"
+        exit 1
     fi
 }
 
 build_sim(){
-    vlog -f sim.f >> build.log
+    vlog -incr -f sim.f >> build.log
     if [ $? -eq 0 ]; then
         echo "Simulation build successful"
     else
         echo "Simulation build failed"
+        exit 1
     fi
 }
 

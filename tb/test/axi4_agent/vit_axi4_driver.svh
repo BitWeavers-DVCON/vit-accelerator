@@ -37,20 +37,12 @@ class vit_axi4_driver extends uvm_driver #(vit_axi4_item);
             $cast(rsp, req.clone());
             rsp.set_id_info(req);
 
-            drive_item(req);
-            `uvm_info("DRV", "Got an item", UVM_LOW)
+            m_vit_axi4_vif.drive_axi4_signals(req);
 
             // Send item_done and a response to the sequencer
             seq_item_port.item_done();
-            // TODO If the current transaction was interrupted by a reset you should set a field in the rsp item to indicate this to the sequence
-            seq_item_port.put_response(rsp);
         end
     endtask : get_and_drive
-
-    virtual protected task drive_item(vit_axi4_item item);
-        // TODO Drive the item
-
-    endtask : drive_item
 
 endclass : vit_axi4_driver
 

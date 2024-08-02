@@ -1,7 +1,12 @@
+`timescale 1ns / 1ps
+
 interface vit_axi4_if(
     clk,
     reset
 );
+    import vit_test_pkg::*;
+    import uvm_pkg::*;
+    `include "uvm_macros.svh"
 
     input                                   clk;
     input                                   reset;
@@ -50,4 +55,51 @@ interface vit_axi4_if(
     logic           [3:0]                   wstrb;
     logic           [0:0]                   wuser;
     logic                                   wvalid;
+
+    task drive_axi4_signals(vit_axi4_item item);
+        `uvm_info("DRV", "Driving AXI4 signals", UVM_LOW)
+        `uvm_info("DRV", item.convert2string(), UVM_LOW)
+        // Send the address
+        @(posedge clk);
+        #1;
+        awvalid         = 1;
+        awaddr          = item.m_addr;
+        awlen           = 15;
+        awsize          = 2;
+        awburst         = 1;
+        awcache         = 3;
+        awprot          = 0;
+
+        // Wait for the ready signal
+        wait(awready);
+        @(posedge clk);
+        awvalid         = 0;
+
+        // Send the data
+        @(posedge clk);
+        for(int i=0; i<16; i++) begin
+            #1;
+            wvalid          = 1;
+            wdata           = item.m_data[i];
+            wstrb           = 15;
+            wlast           = (i == 15);
+            wait(wready);
+            @(posedge clk);
+        end
+        @(posedge clk);
+        wvalid          = 0;
+
+        // Wait for the response
+        @(posedge clk);
+        #1;
+        bready          = 1;
+        wait(bvalid);
+        if(bresp != 0) begin
+            `uvm_error("AXI4", "Error response from slave")
+        end
+        @(posedge clk);
+        bready          = 0;
+        @(posedge clk);
+    endtask
+
 endinterface
