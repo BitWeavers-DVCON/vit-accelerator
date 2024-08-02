@@ -64,7 +64,7 @@ interface vit_axi4_if(
         #1;
         awvalid         = 1;
         awaddr          = item.m_addr;
-        awlen           = 15;
+        awlen           = item.m_data.size() - 1;
         awsize          = 2;
         awburst         = 1;
         awcache         = 3;
