@@ -28,6 +28,7 @@ module axi_slave_v1_0_S00_AXI #
 	(
 		// Users to add ports here
 		output reg [15:0][C_S_AXI_DATA_WIDTH-1:0] config_out,
+		input wire done,
 		// User ports ends
 		// Do not modify the ports beyond this line
 
@@ -623,7 +624,10 @@ module axi_slave_v1_0_S00_AXI #
 
 	always @( posedge S_AXI_ACLK )
 	begin
-		if (mem_wren)
+		if (done) begin
+			config_out[0] <= 32'h00000000;
+		end
+		else if (mem_wren)
 		begin
 			config_out[mem_address] <= data_in;
 		end
