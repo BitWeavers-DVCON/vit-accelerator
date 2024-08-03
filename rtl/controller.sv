@@ -40,15 +40,18 @@ module controller #(
     parameter [0:NUM_1D_DENSE_LAYERS-1]               RELU      = {1'b1, 1'b1, 1'b1}
 
 )(
-    input logic clk, rstn, start,
+    input logic clk, rstn,
     
     output logic done,  // to signal that all computations are done
     // TODO: check how the control is given back to the CPU
 
-    input logic [MEM_ADDR_WIDTH-1:0] mem_d_rd_start_addr,   // data read start
-    input logic [MEM_ADDR_WIDTH-1:0] mem_d_wr_start_addr,   // data write start
-    input logic [MEM_ADDR_WIDTH-1:0] mem_w_start_addr,      // weights read start
-    input logic [MEM_ADDR_WIDTH-1:0] mem_b_start_addr,      // biases read start
+    // External configurations given by CPU
+    // [0] : start
+    // [1] : starting memory address for data
+    // [2] : starting memory address to write data
+    // [3] : starting memory address for biases
+    // [4] : starting memory address for weights
+    input logic [15:0][MEM_ADDR_WIDTH-1:0] ext_config,
 
     // Ready-valid interface for post-quantization module
     input logic postq_c_ready,
@@ -142,6 +145,12 @@ module controller #(
     // Starting memory addresses for data, biases and weights in a given layer
     logic [MEM_ADDR_WIDTH-1:0] mem_w_base;
 
+    // External signals
+    logic start;    // Start signal
+    logic [MEM_ADDR_WIDTH-1:0] mem_d_rd_start_addr;   // data read start
+    logic [MEM_ADDR_WIDTH-1:0] mem_d_wr_start_addr;   // data write start
+    logic [MEM_ADDR_WIDTH-1:0] mem_b_start_addr;      // biases read start
+
     // Post-quantization config buffer contents for each layer
     logic                   [CONFIG_WIDTH-1:0]                postq_config_buffer[NUM_1D_DENSE_LAYERS][POSTQ_NUM_CONFIGS];
 
@@ -226,6 +235,9 @@ module controller #(
         WRITE_D,
         WRITE_WAIT_DONE
     } state, next_state;
+
+    // Start signal
+    assign start = ext_config[0][0];
 
     // Computation for all layers done
     assign done = (state == WRITE_WAIT_DONE) && (next_state == IDLE);
@@ -435,6 +447,10 @@ module controller #(
             fetch_config <= 'b0;
             weight_left_counter <= TOTAL_1D_WEIGHT_BYTES;
             fetch_weight_start <= 0;
+
+            mem_d_rd_start_addr <= 'b0;
+            mem_d_wr_start_addr <= 'b0;
+            mem_b_start_addr <= 'b0;
             mem_w_base <= 'b0;
         end
         else begin
@@ -442,7 +458,18 @@ module controller #(
                 IDLE : begin
                     weight_left_counter <= TOTAL_1D_WEIGHT_BYTES;
                     fetch_weight_start <= 0;
-                    mem_w_base <= (start) ? mem_w_start_addr : mem_w_base;
+                    
+                    if (start) begin
+                        mem_d_rd_start_addr <= ext_config[1];
+                        mem_d_wr_start_addr <= ext_config[2];
+                        mem_b_start_addr <= ext_config[3];
+                        mem_w_base <= ext_config[4];
+                    end else begin
+                        mem_d_rd_start_addr <= mem_d_rd_start_addr;
+                        mem_d_wr_start_addr <= mem_d_wr_start_addr;
+                        mem_b_start_addr <= mem_b_start_addr;
+                        mem_w_base <= mem_w_base;
+                    end
                 end
 
                 FETCH_D : begin

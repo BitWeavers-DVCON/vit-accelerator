@@ -43,11 +43,6 @@ module fetch_controller_tb();
         end
     end
 
-    // Loading memory
-    initial begin
-        $readmemh("mem_data.mem", ddr_memory.mem);
-    end
-
     // Variables needed for verification
     localparam LAST_LAYER_SIZE = 2;
     localparam int OUT_N_ROWS = (LAST_LAYER_SIZE < MEM_WIDTH) ? 1 : LAST_LAYER_SIZE/MEM_WIDTH;
@@ -65,7 +60,7 @@ module fetch_controller_tb();
         #100 reset_rtl_0 = 0;
 
         #1000;
-
+        $readmemh("mem_data.mem", ddr_memory.mem);
         mem_d_rd_start_addr = 0;
         mem_d_wr_start_addr = 32'd4786;
         mem_b_start_addr = 32'd64;
