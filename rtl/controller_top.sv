@@ -21,8 +21,18 @@ module controller_top #(
     parameter [MEM_ADDR_WIDTH-1:0] WEIGHT_BASE_ADDR = 32'hC4000000
 
 )(
-    input logic clk, rstn, start,
-    output logic done,
+    input logic clk, rstn,
+    
+    output logic done,  // to signal that all computations are done
+    // TODO: check how the control is given back to the CPU
+
+    // External configurations given by CPU
+    // [0] : start
+    // [1] : starting memory address for data
+    // [2] : starting memory address to write data
+    // [3] : starting memory address for biases
+    // [4] : starting memory address for weights
+    input logic [15:0][MEM_ADDR_WIDTH-1:0] ext_config,
 
     // Ready-valid interface for post-quantization module
     input logic postq_c_ready,
@@ -48,11 +58,6 @@ module controller_top #(
     output logic [$clog2(W_BRAM_DEPTH)-1:0] copy_w_start_addr,
     output logic [$clog2(P_BRAM_DEPTH)-1:0] copy_p_start_addr,
     output logic [$clog2(W_BRAM_DEPTH)-1:0] copy_num_rows,
-
-    input logic [MEM_ADDR_WIDTH-1:0] mem_d_rd_start_addr,   // data read start
-    input logic [MEM_ADDR_WIDTH-1:0] mem_d_wr_start_addr,   // data write start
-    input logic [MEM_ADDR_WIDTH-1:0] mem_w_start_addr,      // weights read start
-    input logic [MEM_ADDR_WIDTH-1:0] mem_b_start_addr,      // biases read start
 
     output logic p_bram_rd_sel_mv,   // If 1, MV can ready from BRAM otherwise postq 
     output logic p_bram_wr_sel_mv,   // If 1, MV can write to BRAM otherwise copying module 
