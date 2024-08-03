@@ -624,7 +624,11 @@ module axi_slave_v1_0_S00_AXI #
 
 	always @( posedge S_AXI_ACLK )
 	begin
-		if (done) begin
+		if ( S_AXI_ARESETN == 1'b0 )
+		begin
+			config_out <= 0;
+		end
+		else if (done) begin
 			config_out[0] <= 32'h00000000;
 		end
 		else if (mem_wren)
