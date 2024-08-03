@@ -18,13 +18,13 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="1,338.043 ns"></ZoomStartTime>
-      <ZoomEndTime time="2,352.044 ns"></ZoomEndTime>
-      <Cursor1Time time="40,425.000 ns"></Cursor1Time>
+      <ZoomStartTime time="734.200 ns"></ZoomStartTime>
+      <ZoomEndTime time="1,753.201 ns"></ZoomEndTime>
+      <Cursor1Time time="1,125.100 ns"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
       <NameColumnWidth column_width="294"></NameColumnWidth>
-      <ValueColumnWidth column_width="228"></ValueColumnWidth>
+      <ValueColumnWidth column_width="223"></ValueColumnWidth>
    </column_width_setting>
    <WVObjectSize size="125" />
    <wvobject fp_name="/top_tb/clk_100MHz" type="logic">
@@ -94,7 +94,6 @@
    <wvobject fp_name="/top_tb/data" type="array">
       <obj_property name="ElementShortName">data[15:0][31:0]</obj_property>
       <obj_property name="ObjectShortName">data[15:0][31:0]</obj_property>
-      <obj_property name="isExpanded"></obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/fd" type="array">
       <obj_property name="ElementShortName">fd[31:0]</obj_property>
@@ -247,14 +246,17 @@
    <wvobject fp_name="/top_tb/dut/main_controller_0/inst/main_controller/copy_w_start_addr" type="array">
       <obj_property name="ElementShortName">copy_w_start_addr[8:0]</obj_property>
       <obj_property name="ObjectShortName">copy_w_start_addr[8:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/main_controller_0/inst/main_controller/copy_p_start_addr" type="array">
-      <obj_property name="ElementShortName">copy_p_start_addr[10:0]</obj_property>
-      <obj_property name="ObjectShortName">copy_p_start_addr[10:0]</obj_property>
+      <obj_property name="ElementShortName">copy_p_start_addr[9:0]</obj_property>
+      <obj_property name="ObjectShortName">copy_p_start_addr[9:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/main_controller_0/inst/main_controller/copy_num_rows" type="array">
       <obj_property name="ElementShortName">copy_num_rows[8:0]</obj_property>
       <obj_property name="ObjectShortName">copy_num_rows[8:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/main_controller_0/inst/main_controller/p_bram_rd_sel_mv" type="logic">
       <obj_property name="ElementShortName">p_bram_rd_sel_mv</obj_property>
@@ -293,8 +295,8 @@
       <obj_property name="ObjectShortName">w_start_addr[8:0]</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/main_controller_0/inst/main_controller/p_start_addr" type="array">
-      <obj_property name="ElementShortName">p_start_addr[10:0]</obj_property>
-      <obj_property name="ObjectShortName">p_start_addr[10:0]</obj_property>
+      <obj_property name="ElementShortName">p_start_addr[9:0]</obj_property>
+      <obj_property name="ObjectShortName">p_start_addr[9:0]</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/main_controller_0/inst/main_controller/d_rd_base" type="array">
       <obj_property name="ElementShortName">d_rd_base[8:0]</obj_property>
@@ -309,8 +311,8 @@
       <obj_property name="ObjectShortName">w_base[8:0]</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/main_controller_0/inst/main_controller/p_base" type="array">
-      <obj_property name="ElementShortName">p_base[10:0]</obj_property>
-      <obj_property name="ObjectShortName">p_base[10:0]</obj_property>
+      <obj_property name="ElementShortName">p_base[9:0]</obj_property>
+      <obj_property name="ObjectShortName">p_base[9:0]</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/main_controller_0/inst/main_controller/mem_w_base" type="array">
       <obj_property name="ElementShortName">mem_w_base[31:0]</obj_property>
@@ -427,6 +429,7 @@
    <wvobject fp_name="/top_tb/dut/main_controller_0/inst/main_controller/P_BRAM_DEPTH" type="array">
       <obj_property name="ElementShortName">P_BRAM_DEPTH[31:0]</obj_property>
       <obj_property name="ObjectShortName">P_BRAM_DEPTH[31:0]</obj_property>
+      <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/main_controller_0/inst/main_controller/P_ADDR_WIDTH" type="array">
       <obj_property name="ElementShortName">P_ADDR_WIDTH[31:0]</obj_property>
@@ -483,6 +486,7 @@
    <wvobject fp_name="/top_tb/dut/main_controller_0/inst/main_controller/QM_OUT" type="array">
       <obj_property name="ElementShortName">QM_OUT[0:2][31:0]</obj_property>
       <obj_property name="ObjectShortName">QM_OUT[0:2][31:0]</obj_property>
+      <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/main_controller_0/inst/main_controller/QN_OUT" type="array">
       <obj_property name="ElementShortName">QN_OUT[0:2][4:0]</obj_property>
@@ -525,7 +529,7 @@
       <obj_property name="ObjectShortName">TOTAL_1D_BIAS_BYTES[31:0]</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/main_controller_0/inst/main_controller/VALID_PATTERN" type="array">
-      <obj_property name="ElementShortName">VALID_PATTERN[1:0]</obj_property>
-      <obj_property name="ObjectShortName">VALID_PATTERN[1:0]</obj_property>
+      <obj_property name="ElementShortName">VALID_PATTERN[3:0]</obj_property>
+      <obj_property name="ObjectShortName">VALID_PATTERN[3:0]</obj_property>
    </wvobject>
 </wave_config>

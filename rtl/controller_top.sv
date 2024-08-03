@@ -77,7 +77,7 @@ module controller_top #(
     localparam INTERM_WIDTH = 32; // of MV or MM multipliers
     localparam EXP_WIDTH = $clog2(INTERM_WIDTH);
 
-    localparam NUM_1D_DENSE_LAYERS = 2;   
+    /*localparam NUM_1D_DENSE_LAYERS = 2;   
     
     // Dimensions of vectors for the 1D dense layers from 1st to last
     localparam [15:0] LAYER_SIZES[NUM_1D_DENSE_LAYERS+1] = {2048, 1024, 2};
@@ -87,9 +87,9 @@ module controller_top #(
     localparam [DATA_WIDTH-1:0]  QZ_WEIGHTS[NUM_1D_DENSE_LAYERS] = {0, 0};
     localparam [31:0]            QM_OUT[NUM_1D_DENSE_LAYERS]     = {32'd1350620978, 32'd1934030384};
     localparam [EXP_WIDTH-1:0]   QN_OUT[NUM_1D_DENSE_LAYERS]     = {5'd9, 5'd9};
-    localparam [NUM_1D_DENSE_LAYERS-1:0]              RELU       = 3'b01; 
+    localparam [NUM_1D_DENSE_LAYERS-1:0]              RELU       = 3'b01; */
 
-    /*localparam NUM_1D_DENSE_LAYERS = 3;   
+    localparam NUM_1D_DENSE_LAYERS = 3;   
     
     // Dimensions of vectors for the 1D dense layers from 1st to last
     localparam [15:0] LAYER_SIZES[NUM_1D_DENSE_LAYERS+1] = {256, 64, 32, 2};
@@ -98,7 +98,7 @@ module controller_top #(
     localparam [DATA_WIDTH-1:0]  QZ_WEIGHTS[NUM_1D_DENSE_LAYERS] = {0, 0, 0};
     localparam [31:0]            QM_OUT[NUM_1D_DENSE_LAYERS]     = {32'd1741966150, 32'd1592878093, 32'd1626456533};
     localparam [EXP_WIDTH-1:0]   QN_OUT[NUM_1D_DENSE_LAYERS]     = {5'd11, 5'd8, 5'd6};
-    localparam [NUM_1D_DENSE_LAYERS-1:0]              RELU       = 3'b011;*/
+    localparam [NUM_1D_DENSE_LAYERS-1:0]              RELU       = 3'b011;
 
     // Controller
     controller #(
