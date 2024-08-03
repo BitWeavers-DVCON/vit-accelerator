@@ -1,0 +1,778 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="fetch_controller_tb_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="axi_bram_ctrl_funcs" />
+            <top_module name="axi_cdma_pkg" />
+            <top_module name="fetch_controller_tb" />
+            <top_module name="glbl" />
+            <top_module name="lib_pkg" />
+            <top_module name="vcomponents" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="4,925.000 ns"></ZoomStartTime>
+      <ZoomEndTime time="5,015.001 ns"></ZoomEndTime>
+      <Cursor1Time time="5,000.000 ns"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="294"></NameColumnWidth>
+      <ValueColumnWidth column_width="238"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="186" />
+   <wvobject fp_name="/fetch_controller_tb/clk_100MHz" type="logic">
+      <obj_property name="ElementShortName">clk_100MHz</obj_property>
+      <obj_property name="ObjectShortName">clk_100MHz</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/reset_rtl_0" type="logic">
+      <obj_property name="ElementShortName">reset_rtl_0</obj_property>
+      <obj_property name="ObjectShortName">reset_rtl_0</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/start" type="logic">
+      <obj_property name="ElementShortName">start</obj_property>
+      <obj_property name="ObjectShortName">start</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/done" type="logic">
+      <obj_property name="ElementShortName">done</obj_property>
+      <obj_property name="ObjectShortName">done</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/mem_d_rd_start_addr" type="array">
+      <obj_property name="ElementShortName">mem_d_rd_start_addr[31:0]</obj_property>
+      <obj_property name="ObjectShortName">mem_d_rd_start_addr[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/mem_d_wr_start_addr" type="array">
+      <obj_property name="ElementShortName">mem_d_wr_start_addr[31:0]</obj_property>
+      <obj_property name="ObjectShortName">mem_d_wr_start_addr[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/mem_w_start_addr" type="array">
+      <obj_property name="ElementShortName">mem_w_start_addr[31:0]</obj_property>
+      <obj_property name="ObjectShortName">mem_w_start_addr[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/mem_b_start_addr" type="array">
+      <obj_property name="ElementShortName">mem_b_start_addr[31:0]</obj_property>
+      <obj_property name="ObjectShortName">mem_b_start_addr[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/fd" type="array">
+      <obj_property name="ElementShortName">fd[31:0]</obj_property>
+      <obj_property name="ObjectShortName">fd[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/exp_res_i" type="array">
+      <obj_property name="ElementShortName">exp_res_i[31:0]</obj_property>
+      <obj_property name="ObjectShortName">exp_res_i[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/res_i" type="array">
+      <obj_property name="ElementShortName">res_i[31:0]</obj_property>
+      <obj_property name="ObjectShortName">res_i[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/expected_result" type="array">
+      <obj_property name="ElementShortName">expected_result[1:0][7:0]</obj_property>
+      <obj_property name="ObjectShortName">expected_result[1:0][7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/result" type="array">
+      <obj_property name="ElementShortName">result[1:0][7:0]</obj_property>
+      <obj_property name="ObjectShortName">result[1:0][7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/result_data_line" type="array">
+      <obj_property name="ElementShortName">result_data_line[3:0][7:0]</obj_property>
+      <obj_property name="ObjectShortName">result_data_line[3:0][7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/MEM_WIDTH" type="array">
+      <obj_property name="ElementShortName">MEM_WIDTH[31:0]</obj_property>
+      <obj_property name="ObjectShortName">MEM_WIDTH[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/DATA_WIDTH" type="array">
+      <obj_property name="ElementShortName">DATA_WIDTH[31:0]</obj_property>
+      <obj_property name="ObjectShortName">DATA_WIDTH[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/LAST_LAYER_SIZE" type="array">
+      <obj_property name="ElementShortName">LAST_LAYER_SIZE[31:0]</obj_property>
+      <obj_property name="ObjectShortName">LAST_LAYER_SIZE[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/OUT_N_ROWS" type="array">
+      <obj_property name="ElementShortName">OUT_N_ROWS[31:0]</obj_property>
+      <obj_property name="ObjectShortName">OUT_N_ROWS[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/clk" type="logic">
+      <obj_property name="ElementShortName">clk</obj_property>
+      <obj_property name="ObjectShortName">clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/rstn" type="logic">
+      <obj_property name="ElementShortName">rstn</obj_property>
+      <obj_property name="ObjectShortName">rstn</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/start" type="logic">
+      <obj_property name="ElementShortName">start</obj_property>
+      <obj_property name="ObjectShortName">start</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/done" type="logic">
+      <obj_property name="ElementShortName">done</obj_property>
+      <obj_property name="ObjectShortName">done</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/mem_d_rd_start_addr" type="array">
+      <obj_property name="ElementShortName">mem_d_rd_start_addr[31:0]</obj_property>
+      <obj_property name="ObjectShortName">mem_d_rd_start_addr[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/mem_d_wr_start_addr" type="array">
+      <obj_property name="ElementShortName">mem_d_wr_start_addr[31:0]</obj_property>
+      <obj_property name="ObjectShortName">mem_d_wr_start_addr[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/mem_w_start_addr" type="array">
+      <obj_property name="ElementShortName">mem_w_start_addr[31:0]</obj_property>
+      <obj_property name="ObjectShortName">mem_w_start_addr[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/mem_b_start_addr" type="array">
+      <obj_property name="ElementShortName">mem_b_start_addr[31:0]</obj_property>
+      <obj_property name="ObjectShortName">mem_b_start_addr[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/postq_c_ready" type="logic">
+      <obj_property name="ElementShortName">postq_c_ready</obj_property>
+      <obj_property name="ObjectShortName">postq_c_ready</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/postq_c_valid" type="logic">
+      <obj_property name="ElementShortName">postq_c_valid</obj_property>
+      <obj_property name="ObjectShortName">postq_c_valid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/postq_config" type="array">
+      <obj_property name="ElementShortName">postq_config[31:0]</obj_property>
+      <obj_property name="ObjectShortName">postq_config[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/mv_c_ready" type="logic">
+      <obj_property name="ElementShortName">mv_c_ready</obj_property>
+      <obj_property name="ObjectShortName">mv_c_ready</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/mv_comp_done" type="logic">
+      <obj_property name="ElementShortName">mv_comp_done</obj_property>
+      <obj_property name="ObjectShortName">mv_comp_done</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/mv_c_valid" type="logic">
+      <obj_property name="ElementShortName">mv_c_valid</obj_property>
+      <obj_property name="ObjectShortName">mv_c_valid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/mv_config" type="array">
+      <obj_property name="ElementShortName">mv_config[31:0]</obj_property>
+      <obj_property name="ObjectShortName">mv_config[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/fetch_c_ready" type="logic">
+      <obj_property name="ElementShortName">fetch_c_ready</obj_property>
+      <obj_property name="ObjectShortName">fetch_c_ready</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/fetch_c_valid" type="logic">
+      <obj_property name="ElementShortName">fetch_c_valid</obj_property>
+      <obj_property name="ObjectShortName">fetch_c_valid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/fetch_config" type="array">
+      <obj_property name="ElementShortName">fetch_config[2:0][31:0]</obj_property>
+      <obj_property name="ObjectShortName">fetch_config[2:0][31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/copy_done" type="logic">
+      <obj_property name="ElementShortName">copy_done</obj_property>
+      <obj_property name="ObjectShortName">copy_done</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/copy_start" type="logic">
+      <obj_property name="ElementShortName">copy_start</obj_property>
+      <obj_property name="ObjectShortName">copy_start</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/copy_w_start_addr" type="array">
+      <obj_property name="ElementShortName">copy_w_start_addr[8:0]</obj_property>
+      <obj_property name="ObjectShortName">copy_w_start_addr[8:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/copy_p_start_addr" type="array">
+      <obj_property name="ElementShortName">copy_p_start_addr[10:0]</obj_property>
+      <obj_property name="ObjectShortName">copy_p_start_addr[10:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/copy_num_rows" type="array">
+      <obj_property name="ElementShortName">copy_num_rows[8:0]</obj_property>
+      <obj_property name="ObjectShortName">copy_num_rows[8:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/p_bram_rd_sel_mv" type="logic">
+      <obj_property name="ElementShortName">p_bram_rd_sel_mv</obj_property>
+      <obj_property name="ObjectShortName">p_bram_rd_sel_mv</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/p_bram_wr_sel_mv" type="logic">
+      <obj_property name="ElementShortName">p_bram_wr_sel_mv</obj_property>
+      <obj_property name="ObjectShortName">p_bram_wr_sel_mv</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/w_bram_rd_sel_mv" type="logic">
+      <obj_property name="ElementShortName">w_bram_rd_sel_mv</obj_property>
+      <obj_property name="ObjectShortName">w_bram_rd_sel_mv</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/d_bram_sel_mv" type="logic">
+      <obj_property name="ElementShortName">d_bram_sel_mv</obj_property>
+      <obj_property name="ObjectShortName">d_bram_sel_mv</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/w_byte_addra" type="array">
+      <obj_property name="ElementShortName">w_byte_addra[12:0]</obj_property>
+      <obj_property name="ObjectShortName">w_byte_addra[12:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/w_byte_ena" type="logic">
+      <obj_property name="ElementShortName">w_byte_ena</obj_property>
+      <obj_property name="ObjectShortName">w_byte_ena</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/d_rd_start_addr" type="array">
+      <obj_property name="ElementShortName">d_rd_start_addr[8:0]</obj_property>
+      <obj_property name="ObjectShortName">d_rd_start_addr[8:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/d_wr_start_addr" type="array">
+      <obj_property name="ElementShortName">d_wr_start_addr[8:0]</obj_property>
+      <obj_property name="ObjectShortName">d_wr_start_addr[8:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/w_start_addr" type="array">
+      <obj_property name="ElementShortName">w_start_addr[8:0]</obj_property>
+      <obj_property name="ObjectShortName">w_start_addr[8:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/p_start_addr" type="array">
+      <obj_property name="ElementShortName">p_start_addr[10:0]</obj_property>
+      <obj_property name="ObjectShortName">p_start_addr[10:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/d_rd_base" type="array">
+      <obj_property name="ElementShortName">d_rd_base[8:0]</obj_property>
+      <obj_property name="ObjectShortName">d_rd_base[8:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/d_wr_base" type="array">
+      <obj_property name="ElementShortName">d_wr_base[8:0]</obj_property>
+      <obj_property name="ObjectShortName">d_wr_base[8:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/w_base" type="array">
+      <obj_property name="ElementShortName">w_base[8:0]</obj_property>
+      <obj_property name="ObjectShortName">w_base[8:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/p_base" type="array">
+      <obj_property name="ElementShortName">p_base[10:0]</obj_property>
+      <obj_property name="ObjectShortName">p_base[10:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/mem_w_base" type="array">
+      <obj_property name="ElementShortName">mem_w_base[31:0]</obj_property>
+      <obj_property name="ObjectShortName">mem_w_base[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/postq_config_buffer" type="array">
+      <obj_property name="ElementShortName">postq_config_buffer[0:2][0:3][31:0]</obj_property>
+      <obj_property name="ObjectShortName">postq_config_buffer[0:2][0:3][31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/mv_config_buffer" type="array">
+      <obj_property name="ElementShortName">mv_config_buffer[0:2][0:2][31:0]</obj_property>
+      <obj_property name="ObjectShortName">mv_config_buffer[0:2][0:2][31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/in_counter" type="array">
+      <obj_property name="ElementShortName">in_counter[15:0]</obj_property>
+      <obj_property name="ObjectShortName">in_counter[15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/dense_idx" type="array">
+      <obj_property name="ElementShortName">dense_idx[2:0]</obj_property>
+      <obj_property name="ObjectShortName">dense_idx[2:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/weight_left_counter" type="array">
+      <obj_property name="ElementShortName">weight_left_counter[31:0]</obj_property>
+      <obj_property name="ObjectShortName">weight_left_counter[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/fetch_weight_bytes" type="array">
+      <obj_property name="ElementShortName">fetch_weight_bytes[31:0]</obj_property>
+      <obj_property name="ObjectShortName">fetch_weight_bytes[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/fetch_prev_valid" type="logic">
+      <obj_property name="ElementShortName">fetch_prev_valid</obj_property>
+      <obj_property name="ObjectShortName">fetch_prev_valid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/copy_bias_done" type="logic">
+      <obj_property name="ElementShortName">copy_bias_done</obj_property>
+      <obj_property name="ObjectShortName">copy_bias_done</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/w_read_pointer" type="array">
+      <obj_property name="ElementShortName">w_read_pointer[8:0]</obj_property>
+      <obj_property name="ObjectShortName">w_read_pointer[8:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/w_write_pointer" type="array">
+      <obj_property name="ElementShortName">w_write_pointer[8:0]</obj_property>
+      <obj_property name="ObjectShortName">w_write_pointer[8:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/mv_stall" type="logic">
+      <obj_property name="ElementShortName">mv_stall</obj_property>
+      <obj_property name="ObjectShortName">mv_stall</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/mv_vector_done" type="logic">
+      <obj_property name="ElementShortName">mv_vector_done</obj_property>
+      <obj_property name="ObjectShortName">mv_vector_done</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/w_block_size_log" type="array">
+      <obj_property name="ElementShortName">w_block_size_log[7:0]</obj_property>
+      <obj_property name="ObjectShortName">w_block_size_log[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/state" type="array">
+      <obj_property name="ElementShortName">state[3:0]</obj_property>
+      <obj_property name="ObjectShortName">state[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/main_controller_0/inst/main_controller/next_state" type="array">
+      <obj_property name="ElementShortName">next_state[3:0]</obj_property>
+      <obj_property name="ObjectShortName">next_state[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/weight_buffer/ena" type="logic">
+      <obj_property name="ElementShortName">ena</obj_property>
+      <obj_property name="ObjectShortName">ena</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/weight_buffer/wea" type="array">
+      <obj_property name="ElementShortName">wea[0:0]</obj_property>
+      <obj_property name="ObjectShortName">wea[0:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/weight_buffer/addra" type="array">
+      <obj_property name="ElementShortName">addra[10:0]</obj_property>
+      <obj_property name="ObjectShortName">addra[10:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/weight_buffer/dina" type="array">
+      <obj_property name="ElementShortName">dina[31:0]</obj_property>
+      <obj_property name="ObjectShortName">dina[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/weight_buffer/douta" type="array">
+      <obj_property name="ElementShortName">douta[31:0]</obj_property>
+      <obj_property name="ObjectShortName">douta[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/weight_buffer/clka" type="logic">
+      <obj_property name="ElementShortName">clka</obj_property>
+      <obj_property name="ObjectShortName">clka</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/weight_buffer/enb" type="logic">
+      <obj_property name="ElementShortName">enb</obj_property>
+      <obj_property name="ObjectShortName">enb</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/weight_buffer/web" type="array">
+      <obj_property name="ElementShortName">web[0:0]</obj_property>
+      <obj_property name="ObjectShortName">web[0:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/weight_buffer/addrb" type="array">
+      <obj_property name="ElementShortName">addrb[8:0]</obj_property>
+      <obj_property name="ObjectShortName">addrb[8:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/weight_buffer/dinb" type="array">
+      <obj_property name="ElementShortName">dinb[127:0]</obj_property>
+      <obj_property name="ObjectShortName">dinb[127:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/weight_buffer/doutb" type="array">
+      <obj_property name="ElementShortName">doutb[127:0]</obj_property>
+      <obj_property name="ObjectShortName">doutb[127:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/i_rstn" type="logic">
+      <obj_property name="ElementShortName">i_rstn</obj_property>
+      <obj_property name="ObjectShortName">i_rstn</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/i_stall" type="logic">
+      <obj_property name="ElementShortName">i_stall</obj_property>
+      <obj_property name="ObjectShortName">i_stall</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/i_config_valid" type="logic">
+      <obj_property name="ElementShortName">i_config_valid</obj_property>
+      <obj_property name="ObjectShortName">i_config_valid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/i_config" type="array">
+      <obj_property name="ElementShortName">i_config[31:0]</obj_property>
+      <obj_property name="ObjectShortName">i_config[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/i_input_data" type="array">
+      <obj_property name="ElementShortName">i_input_data[15:0][7:0]</obj_property>
+      <obj_property name="ObjectShortName">i_input_data[15:0][7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/i_weights_data" type="array">
+      <obj_property name="ElementShortName">i_weights_data[15:0][7:0]</obj_property>
+      <obj_property name="ObjectShortName">i_weights_data[15:0][7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/o_new_in_vector" type="logic">
+      <obj_property name="ElementShortName">o_new_in_vector</obj_property>
+      <obj_property name="ObjectShortName">o_new_in_vector</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/o_data_valid" type="logic">
+      <obj_property name="ElementShortName">o_data_valid</obj_property>
+      <obj_property name="ObjectShortName">o_data_valid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/o_ready" type="logic">
+      <obj_property name="ElementShortName">o_ready</obj_property>
+      <obj_property name="ObjectShortName">o_ready</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/o_output_bram_addra" type="array">
+      <obj_property name="ElementShortName">o_output_bram_addra[10:0]</obj_property>
+      <obj_property name="ObjectShortName">o_output_bram_addra[10:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/o_output_bram_dina" type="array">
+      <obj_property name="ElementShortName">o_output_bram_dina[63:0]</obj_property>
+      <obj_property name="ObjectShortName">o_output_bram_dina[63:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/o_output_bram_ena" type="logic">
+      <obj_property name="ElementShortName">o_output_bram_ena</obj_property>
+      <obj_property name="ObjectShortName">o_output_bram_ena</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/o_output_bram_wea" type="logic">
+      <obj_property name="ElementShortName">o_output_bram_wea</obj_property>
+      <obj_property name="ObjectShortName">o_output_bram_wea</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/o_output_bram_addrb" type="array">
+      <obj_property name="ElementShortName">o_output_bram_addrb[10:0]</obj_property>
+      <obj_property name="ObjectShortName">o_output_bram_addrb[10:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/i_output_bram_doutb" type="array">
+      <obj_property name="ElementShortName">i_output_bram_doutb[63:0]</obj_property>
+      <obj_property name="ObjectShortName">i_output_bram_doutb[63:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/o_output_bram_enb" type="logic">
+      <obj_property name="ElementShortName">o_output_bram_enb</obj_property>
+      <obj_property name="ObjectShortName">o_output_bram_enb</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/o_data_bram_rd_addr" type="array">
+      <obj_property name="ElementShortName">o_data_bram_rd_addr[8:0]</obj_property>
+      <obj_property name="ObjectShortName">o_data_bram_rd_addr[8:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/o_data_bram_en" type="logic">
+      <obj_property name="ElementShortName">o_data_bram_en</obj_property>
+      <obj_property name="ObjectShortName">o_data_bram_en</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/o_weights_bram_rd_addr" type="array">
+      <obj_property name="ElementShortName">o_weights_bram_rd_addr[8:0]</obj_property>
+      <obj_property name="ObjectShortName">o_weights_bram_rd_addr[8:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/o_weights_bram_en" type="logic">
+      <obj_property name="ElementShortName">o_weights_bram_en</obj_property>
+      <obj_property name="ObjectShortName">o_weights_bram_en</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/i_clk" type="logic">
+      <obj_property name="ElementShortName">i_clk</obj_property>
+      <obj_property name="ObjectShortName">i_clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/vector_mult_res" type="array">
+      <obj_property name="ElementShortName">vector_mult_res[31:0]</obj_property>
+      <obj_property name="ObjectShortName">vector_mult_res[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/vector_mult_res_valid" type="logic">
+      <obj_property name="ElementShortName">vector_mult_res_valid</obj_property>
+      <obj_property name="ObjectShortName">vector_mult_res_valid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/vector_data_valid" type="logic">
+      <obj_property name="ElementShortName">vector_data_valid</obj_property>
+      <obj_property name="ObjectShortName">vector_data_valid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/load_vector" type="logic">
+      <obj_property name="ElementShortName">load_vector</obj_property>
+      <obj_property name="ObjectShortName">load_vector</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/data" type="array">
+      <obj_property name="ElementShortName">data[15:0][7:0]</obj_property>
+      <obj_property name="ObjectShortName">data[15:0][7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/tmp_base_addr" type="array">
+      <obj_property name="ElementShortName">tmp_base_addr[10:0]</obj_property>
+      <obj_property name="ObjectShortName">tmp_base_addr[10:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/tmp_output_bram_addra" type="array">
+      <obj_property name="ElementShortName">tmp_output_bram_addra[10:0]</obj_property>
+      <obj_property name="ObjectShortName">tmp_output_bram_addra[10:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/tmp_output_bram_addrb" type="array">
+      <obj_property name="ElementShortName">tmp_output_bram_addrb[10:0]</obj_property>
+      <obj_property name="ObjectShortName">tmp_output_bram_addrb[10:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/num_in_vector_blocks" type="array">
+      <obj_property name="ElementShortName">num_in_vector_blocks[7:0]</obj_property>
+      <obj_property name="ObjectShortName">num_in_vector_blocks[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/output_vector_len" type="array">
+      <obj_property name="ElementShortName">output_vector_len[15:0]</obj_property>
+      <obj_property name="ObjectShortName">output_vector_len[15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/q_z_data" type="array">
+      <obj_property name="ElementShortName">q_z_data[7:0]</obj_property>
+      <obj_property name="ObjectShortName">q_z_data[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/q_z_weight" type="array">
+      <obj_property name="ElementShortName">q_z_weight[7:0]</obj_property>
+      <obj_property name="ObjectShortName">q_z_weight[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/vector_data_valid_qout" type="logic">
+      <obj_property name="ElementShortName">vector_data_valid_qout</obj_property>
+      <obj_property name="ObjectShortName">vector_data_valid_qout</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/load_vector_qout" type="logic">
+      <obj_property name="ElementShortName">load_vector_qout</obj_property>
+      <obj_property name="ObjectShortName">load_vector_qout</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/data_qout" type="array">
+      <obj_property name="ElementShortName">data_qout[15:0][8:0]</obj_property>
+      <obj_property name="ObjectShortName">data_qout[15:0][8:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/controller/i_clk" type="logic">
+      <obj_property name="ElementShortName">i_clk</obj_property>
+      <obj_property name="ObjectShortName">i_clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/controller/i_rstn" type="logic">
+      <obj_property name="ElementShortName">i_rstn</obj_property>
+      <obj_property name="ObjectShortName">i_rstn</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/controller/i_stall" type="logic">
+      <obj_property name="ElementShortName">i_stall</obj_property>
+      <obj_property name="ObjectShortName">i_stall</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/controller/i_config_valid" type="logic">
+      <obj_property name="ElementShortName">i_config_valid</obj_property>
+      <obj_property name="ObjectShortName">i_config_valid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/controller/i_config" type="array">
+      <obj_property name="ElementShortName">i_config[31:0]</obj_property>
+      <obj_property name="ObjectShortName">i_config[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/controller/o_ready" type="logic">
+      <obj_property name="ElementShortName">o_ready</obj_property>
+      <obj_property name="ObjectShortName">o_ready</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/controller/i_comp_finish" type="logic">
+      <obj_property name="ElementShortName">i_comp_finish</obj_property>
+      <obj_property name="ObjectShortName">i_comp_finish</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/controller/o_new_in_vector" type="logic">
+      <obj_property name="ElementShortName">o_new_in_vector</obj_property>
+      <obj_property name="ObjectShortName">o_new_in_vector</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/controller/o_data_bram_rd_addr" type="array">
+      <obj_property name="ElementShortName">o_data_bram_rd_addr[8:0]</obj_property>
+      <obj_property name="ObjectShortName">o_data_bram_rd_addr[8:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/controller/o_data_bram_en" type="logic">
+      <obj_property name="ElementShortName">o_data_bram_en</obj_property>
+      <obj_property name="ObjectShortName">o_data_bram_en</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/controller/o_weights_bram_rd_addr" type="array">
+      <obj_property name="ElementShortName">o_weights_bram_rd_addr[8:0]</obj_property>
+      <obj_property name="ObjectShortName">o_weights_bram_rd_addr[8:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/controller/o_weights_bram_en" type="logic">
+      <obj_property name="ElementShortName">o_weights_bram_en</obj_property>
+      <obj_property name="ObjectShortName">o_weights_bram_en</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/controller/o_load_vector" type="logic">
+      <obj_property name="ElementShortName">o_load_vector</obj_property>
+      <obj_property name="ObjectShortName">o_load_vector</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/controller/o_vector_data_valid" type="logic">
+      <obj_property name="ElementShortName">o_vector_data_valid</obj_property>
+      <obj_property name="ObjectShortName">o_vector_data_valid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/controller/o_tmp_bram_base_addr" type="array">
+      <obj_property name="ElementShortName">o_tmp_bram_base_addr[10:0]</obj_property>
+      <obj_property name="ObjectShortName">o_tmp_bram_base_addr[10:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/controller/o_num_in_vector_blocks" type="array">
+      <obj_property name="ElementShortName">o_num_in_vector_blocks[7:0]</obj_property>
+      <obj_property name="ObjectShortName">o_num_in_vector_blocks[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/controller/o_output_vector_len" type="array">
+      <obj_property name="ElementShortName">o_output_vector_len[15:0]</obj_property>
+      <obj_property name="ObjectShortName">o_output_vector_len[15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/controller/o_q_z_data" type="array">
+      <obj_property name="ElementShortName">o_q_z_data[7:0]</obj_property>
+      <obj_property name="ObjectShortName">o_q_z_data[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/controller/o_q_z_weight" type="array">
+      <obj_property name="ElementShortName">o_q_z_weight[7:0]</obj_property>
+      <obj_property name="ObjectShortName">o_q_z_weight[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/controller/state" type="array">
+      <obj_property name="ElementShortName">state[1:0]</obj_property>
+      <obj_property name="ObjectShortName">state[1:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/controller/next_state" type="array">
+      <obj_property name="ElementShortName">next_state[1:0]</obj_property>
+      <obj_property name="ObjectShortName">next_state[1:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/controller/data_fetch_state" type="array">
+      <obj_property name="ElementShortName">data_fetch_state[1:0]</obj_property>
+      <obj_property name="ObjectShortName">data_fetch_state[1:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/controller/input_data_addr" type="array">
+      <obj_property name="ElementShortName">input_data_addr[8:0]</obj_property>
+      <obj_property name="ObjectShortName">input_data_addr[8:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/controller/input_vector_len" type="array">
+      <obj_property name="ElementShortName">input_vector_len[15:0]</obj_property>
+      <obj_property name="ObjectShortName">input_vector_len[15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/controller/weight_data_addr" type="array">
+      <obj_property name="ElementShortName">weight_data_addr[8:0]</obj_property>
+      <obj_property name="ObjectShortName">weight_data_addr[8:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/controller/tmp_bram_base_addr" type="array">
+      <obj_property name="ElementShortName">tmp_bram_base_addr[10:0]</obj_property>
+      <obj_property name="ObjectShortName">tmp_bram_base_addr[10:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/controller/config_count" type="array">
+      <obj_property name="ElementShortName">config_count[1:0]</obj_property>
+      <obj_property name="ObjectShortName">config_count[1:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/controller/out_pos_index" type="array">
+      <obj_property name="ElementShortName">out_pos_index[10:0]</obj_property>
+      <obj_property name="ObjectShortName">out_pos_index[10:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/controller/in_vector_block_index" type="array">
+      <obj_property name="ElementShortName">in_vector_block_index[7:0]</obj_property>
+      <obj_property name="ObjectShortName">in_vector_block_index[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/mv_multiplier_0/inst/controller/out_pos_cycles" type="array">
+      <obj_property name="ElementShortName">out_pos_cycles[7:0]</obj_property>
+      <obj_property name="ObjectShortName">out_pos_cycles[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/post_quantization_0/inst/quant_relu_module/clk" type="logic">
+      <obj_property name="ElementShortName">clk</obj_property>
+      <obj_property name="ObjectShortName">clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/post_quantization_0/inst/quant_relu_module/rstn" type="logic">
+      <obj_property name="ElementShortName">rstn</obj_property>
+      <obj_property name="ObjectShortName">rstn</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/post_quantization_0/inst/quant_relu_module/relu_en" type="logic">
+      <obj_property name="ElementShortName">relu_en</obj_property>
+      <obj_property name="ObjectShortName">relu_en</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/post_quantization_0/inst/quant_relu_module/valid_in" type="array">
+      <obj_property name="ElementShortName">valid_in[1:0]</obj_property>
+      <obj_property name="ObjectShortName">valid_in[1:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/post_quantization_0/inst/quant_relu_module/i_data" type="array">
+      <obj_property name="ElementShortName">i_data[1:0][31:0]</obj_property>
+      <obj_property name="ObjectShortName">i_data[1:0][31:0]</obj_property>
+      <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/post_quantization_0/inst/quant_relu_module/q_m" type="array">
+      <obj_property name="ElementShortName">q_m[31:0]</obj_property>
+      <obj_property name="ObjectShortName">q_m[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/post_quantization_0/inst/quant_relu_module/q_n" type="array">
+      <obj_property name="ElementShortName">q_n[4:0]</obj_property>
+      <obj_property name="ObjectShortName">q_n[4:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/post_quantization_0/inst/quant_relu_module/q_z" type="array">
+      <obj_property name="ElementShortName">q_z[7:0]</obj_property>
+      <obj_property name="ObjectShortName">q_z[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/post_quantization_0/inst/quant_relu_module/o_data" type="array">
+      <obj_property name="ElementShortName">o_data[1:0][7:0]</obj_property>
+      <obj_property name="ObjectShortName">o_data[1:0][7:0]</obj_property>
+      <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/post_quantization_0/inst/quant_relu_module/valid_out" type="array">
+      <obj_property name="ElementShortName">valid_out[1:0]</obj_property>
+      <obj_property name="ObjectShortName">valid_out[1:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/post_quantization_0/inst/quant_relu_module/INPUT_WIDTH" type="array">
+      <obj_property name="ElementShortName">INPUT_WIDTH[31:0]</obj_property>
+      <obj_property name="ObjectShortName">INPUT_WIDTH[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/post_quantization_0/inst/quant_relu_module/VECTOR_LEN" type="array">
+      <obj_property name="ElementShortName">VECTOR_LEN[31:0]</obj_property>
+      <obj_property name="ObjectShortName">VECTOR_LEN[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/post_quantization_0/inst/quant_relu_module/OUTPUT_WIDTH" type="array">
+      <obj_property name="ElementShortName">OUTPUT_WIDTH[31:0]</obj_property>
+      <obj_property name="ObjectShortName">OUTPUT_WIDTH[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/post_quantization_0/inst/quant_relu_module/EXP_WIDTH" type="array">
+      <obj_property name="ElementShortName">EXP_WIDTH[31:0]</obj_property>
+      <obj_property name="ObjectShortName">EXP_WIDTH[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/weight_buffer/inst/\native_mem_module.blk_mem_gen_v8_4_8_inst /DOUTB" type="array">
+      <obj_property name="ElementShortName">DOUTB[127:0]</obj_property>
+      <obj_property name="ObjectShortName">DOUTB[127:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/ddr_memory/byte_addr" type="array">
+      <obj_property name="ElementShortName">byte_addr[15:0]</obj_property>
+      <obj_property name="ObjectShortName">byte_addr[15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/ddr_memory/clk" type="logic">
+      <obj_property name="ElementShortName">clk</obj_property>
+      <obj_property name="ObjectShortName">clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/ddr_memory/en" type="logic">
+      <obj_property name="ElementShortName">en</obj_property>
+      <obj_property name="ObjectShortName">en</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/ddr_memory/we" type="logic">
+      <obj_property name="ElementShortName">we</obj_property>
+      <obj_property name="ObjectShortName">we</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/ddr_memory/din" type="array">
+      <obj_property name="ElementShortName">din[31:0]</obj_property>
+      <obj_property name="ObjectShortName">din[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/ddr_memory/dout" type="array">
+      <obj_property name="ElementShortName">dout[31:0]</obj_property>
+      <obj_property name="ObjectShortName">dout[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/ddr_memory/addr" type="array">
+      <obj_property name="ElementShortName">addr[13:0]</obj_property>
+      <obj_property name="ObjectShortName">addr[13:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/ddr_memory/DATA_WIDTH" type="array">
+      <obj_property name="ElementShortName">DATA_WIDTH[31:0]</obj_property>
+      <obj_property name="ObjectShortName">DATA_WIDTH[31:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/ddr_memory/DEPTH" type="array">
+      <obj_property name="ElementShortName">DEPTH[31:0]</obj_property>
+      <obj_property name="ObjectShortName">DEPTH[31:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/ddr_memory/ADDR_WIDTH" type="array">
+      <obj_property name="ElementShortName">ADDR_WIDTH[31:0]</obj_property>
+      <obj_property name="ObjectShortName">ADDR_WIDTH[31:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/ddr_mem_addr" type="array">
+      <obj_property name="ElementShortName">ddr_mem_addr[15:0]</obj_property>
+      <obj_property name="ObjectShortName">ddr_mem_addr[15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/ddr_mem_clk" type="logic">
+      <obj_property name="ElementShortName">ddr_mem_clk</obj_property>
+      <obj_property name="ObjectShortName">ddr_mem_clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/ddr_mem_din" type="array">
+      <obj_property name="ElementShortName">ddr_mem_din[31:0]</obj_property>
+      <obj_property name="ObjectShortName">ddr_mem_din[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/ddr_mem_dout" type="array">
+      <obj_property name="ElementShortName">ddr_mem_dout[31:0]</obj_property>
+      <obj_property name="ObjectShortName">ddr_mem_dout[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/ddr_mem_en" type="logic">
+      <obj_property name="ElementShortName">ddr_mem_en</obj_property>
+      <obj_property name="ObjectShortName">ddr_mem_en</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/ddr_mem_rst" type="logic">
+      <obj_property name="ElementShortName">ddr_mem_rst</obj_property>
+      <obj_property name="ObjectShortName">ddr_mem_rst</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/ddr_mem_we" type="array">
+      <obj_property name="ElementShortName">ddr_mem_we[3:0]</obj_property>
+      <obj_property name="ObjectShortName">ddr_mem_we[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/data_buffer/clka" type="logic">
+      <obj_property name="ElementShortName">clka</obj_property>
+      <obj_property name="ObjectShortName">clka</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/data_buffer/ena" type="logic">
+      <obj_property name="ElementShortName">ena</obj_property>
+      <obj_property name="ObjectShortName">ena</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/data_buffer/wea" type="array">
+      <obj_property name="ElementShortName">wea[0:0]</obj_property>
+      <obj_property name="ObjectShortName">wea[0:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/data_buffer/addra" type="array">
+      <obj_property name="ElementShortName">addra[10:0]</obj_property>
+      <obj_property name="ObjectShortName">addra[10:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/data_buffer/dina" type="array">
+      <obj_property name="ElementShortName">dina[31:0]</obj_property>
+      <obj_property name="ObjectShortName">dina[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fetch_controller_tb/dut/data_buffer/douta" type="array">
+      <obj_property name="ElementShortName">douta[31:0]</obj_property>
+      <obj_property name="ObjectShortName">douta[31:0]</obj_property>
+   </wvobject>
+</wave_config>
