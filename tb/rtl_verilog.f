@@ -38,3 +38,7 @@
 ../hw/hw.ip_user_files/bd/accelerator/ip/accelerator_axi_smc_0/bd_0/ip/ip_9/sim/bd_9dc5_s00sic_0.sv
 ../hw/hw.ip_user_files/bd/accelerator/ip/accelerator_axi_smc_0/bd_0/ip/ip_23/sim/bd_9dc5_m01s2a_0.sv
 ../hw/hw.ip_user_files/bd/accelerator/ip/accelerator_axi_smc_0/bd_0/ip/ip_2/sim/bd_9dc5_arsw_0.sv
+
+../hw/hw.ip_user_files/bd/accelerator/ipshared/de22/hdl/axi_slave_v1_0_S00_AXI.v
+../hw/hw.ip_user_files/bd/accelerator/ipshared/de22/hdl/axi_slave_v1_0.v
+../hw/hw.ip_user_files/bd/accelerator/ip/accelerator_axi_slave_0_0/sim/accelerator_axi_slave_0_0.v
