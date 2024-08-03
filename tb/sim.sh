@@ -1,4 +1,5 @@
 XILINX_GLBL_PATH=/home/dakshina/Tools/Xilinx/Vivado/2023.2/data/verilog/src/glbl.v
+TESTNAME="vit_test"
 
 LIB_FILE="libraries.txt"
 
@@ -8,29 +9,32 @@ while IFS= read -r lib; do
 done < "$LIB_FILE"
 
 build_rtl_vhdl(){
-    vcom -f rtl_vhdl.f >> build.log
+    vcom -f rtl_vhdl.f > build.log
     if [ $? -eq 0 ]; then
         echo "RTL VHDL build successful"
     else
         echo "RTL VHDL build failed"
+        exit 1
     fi
 }
 
 build_rtl_verilog(){
-    vlog -incr $XILINX_GLBL_PATH -f rtl_verilog.f > build.log
+    vlog -incr $XILINX_GLBL_PATH -f rtl_verilog.f >> build.log
     if [ $? -eq 0 ]; then
         echo "RTL Verilog build successful"
     else
         echo "RTL Verilog build failed"
+        exit 1
     fi
 }
 
 build_sim(){
-    vlog -f sim.f >> build.log
+    vlog -incr -f sim.f >> build.log
     if [ $? -eq 0 ]; then
         echo "Simulation build successful"
     else
         echo "Simulation build failed"
+        exit 1
     fi
 }
 
@@ -45,7 +49,7 @@ if [ "$1" == "d" ]; then
 
     yes | cp ../hw/hw.ip_user_files/mem_init_files/accelerator_axi_bram_ctrl_1_bram_0.mif .
 
-    vsim -voptargs="+acc" -c $LIBS\
+    vsim -voptargs="+acc" -c +UVM_TESTNAME="$TESTNAME" $LIBS\
         -lib work work.top work.glbl\
         -do "view wave"\
         -do "view structure"\
