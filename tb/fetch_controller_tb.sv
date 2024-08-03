@@ -29,7 +29,7 @@ module fetch_controller_tb();
     ) ddr_memory (
         .byte_addr(ddr_mem_addr),
         .clk(ddr_mem_clk),
-        .rstn(ddr_mem_rst),
+        .rst(ddr_mem_rst),
         .en(ddr_mem_en),
         .we(ddr_mem_we[0]),
         .din(ddr_mem_din),

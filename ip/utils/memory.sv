@@ -5,7 +5,7 @@ module memory #(
 	parameter ADDR_WIDTH = $clog2(DEPTH * DATA_WIDTH / 8)    // Byte address
 )(
 	input logic [ADDR_WIDTH-1:0] byte_addr,
-	input logic clk, rstn,
+	input logic clk, rst,
 	input logic en, we, 
     input logic [DATA_WIDTH-1:0] din,
 	output logic [DATA_WIDTH-1:0] dout
@@ -18,7 +18,7 @@ module memory #(
     assign addr = byte_addr >> 2;
 	
 	always @(posedge clk) begin	
-		if (!rstn) begin
+		if (rst) begin
 			mem <= '{default:0};
 		end 
         else if (en) begin
