@@ -1,12 +1,40 @@
 `timescale 1ns / 1ps
 
 module fetch_controller_tb();
+
+    localparam MEM_WIDTH = 4;
+    localparam DATA_WIDTH = 8;
+    localparam MEM_DEPTH = 16384;
+    localparam MEM_DATA_WIDTH = MEM_WIDTH * DATA_WIDTH;
+    localparam MEM_ADDR_WIDTH = $clog2(MEM_DEPTH * MEM_WIDTH);
+
     logic clk_100MHz;
     logic reset_rtl_0;
     logic start, done;
     logic [31:0] mem_d_rd_start_addr, mem_d_wr_start_addr, mem_w_start_addr, mem_b_start_addr;
 
+    logic [MEM_ADDR_WIDTH-1:0] ddr_mem_addr;
+    logic ddr_mem_clk;
+    logic [MEM_DATA_WIDTH-1:0] ddr_mem_din;
+    logic [MEM_DATA_WIDTH-1:0] ddr_mem_dout;
+    logic ddr_mem_en;
+    logic ddr_mem_rst;
+    logic [3:0] ddr_mem_we;
+
     accelerator dut (.*);
+
+    memory #(
+        .DATA_WIDTH(MEM_DATA_WIDTH),
+        .DEPTH(MEM_DEPTH)
+    ) ddr_memory (
+        .byte_addr(ddr_mem_addr),
+        .clk(ddr_mem_clk),
+        .rstn(ddr_mem_rst),
+        .en(ddr_mem_en),
+        .we(ddr_mem_we[0]),
+        .din(ddr_mem_din),
+        .dout(ddr_mem_dout)
+    );
 
     initial begin
         clk_100MHz = 0;
@@ -15,9 +43,12 @@ module fetch_controller_tb();
         end
     end
 
+    // Loading memory
+    initial begin
+        $readmemh("mem_data.mem", ddr_memory.mem);
+    end
+
     // Variables needed for verification
-    localparam MEM_WIDTH = 4;
-    localparam DATA_WIDTH = 8;
     localparam LAST_LAYER_SIZE = 2;
     localparam int OUT_N_ROWS = (LAST_LAYER_SIZE < MEM_WIDTH) ? 1 : LAST_LAYER_SIZE/MEM_WIDTH;
     int fd;
@@ -50,7 +81,7 @@ module fetch_controller_tb();
         // Read result
         res_i = 0;
         for (int i=0; i<OUT_N_ROWS; i++) begin
-            result_data_line = dut.mem_bram.inst.native_mem_module.blk_mem_gen_v8_4_8_inst.memory[mem_d_wr_start_addr + i];
+            result_data_line = ddr_memory.mem[mem_d_wr_start_addr + i];
 
             read_out: for (int j = 0; j < MEM_WIDTH; j++) begin
                 result[res_i] = result_data_line[j];
