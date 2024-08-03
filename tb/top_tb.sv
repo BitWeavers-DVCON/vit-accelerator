@@ -63,7 +63,7 @@ module top_tb();
     logic signed [MEM_WIDTH-1:0][DATA_WIDTH-1:0] result_data_line;
 
     initial begin
-        master_agent = new("master vip agent", dut.axi_vip_0.inst.IF)
+        master_agent = new("master vip agent", dut.axi_vip_0.inst.IF);
         master_agent.start_master();
 
         reset_rtl_0 = 0;
@@ -72,7 +72,7 @@ module top_tb();
 
         #1000;
 
-        $readmemh("mem_data.mem", ddr_memory.mem);
+        $readmemh("../../../../../init_files/mem_data.mem", ddr_memory.mem);
         mem_d_rd_start_addr = 0;
         mem_d_wr_start_addr = 32'd4786;
         mem_b_start_addr = 32'd64;
@@ -135,7 +135,7 @@ module top_tb();
         end
 
         // Read expected result
-        fd = $fopen("results.txt", "r");
+        fd = $fopen("../../../../../init_files/results.txt", "r");
 
         read_file: while(!$feof(fd)) begin
             $fgets(txt, fd);
