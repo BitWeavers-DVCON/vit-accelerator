@@ -22,6 +22,7 @@ module axi_slave_v1_0 #
 	(
 		// Users to add ports here
 		output wire [15:0][C_S00_AXI_DATA_WIDTH-1:0] config_out,
+		input wire done,
 		// User ports ends
 		// Do not modify the ports beyond this line
 
@@ -86,6 +87,7 @@ module axi_slave_v1_0 #
 		.C_S_AXI_BUSER_WIDTH(C_S00_AXI_BUSER_WIDTH)
 	) axi_slave_v1_0_S00_AXI_inst (
 		.config_out(config_out),
+		.done(done),
 		.S_AXI_ACLK(s00_axi_aclk),
 		.S_AXI_ARESETN(s00_axi_aresetn),
 		.S_AXI_AWID(s00_axi_awid),

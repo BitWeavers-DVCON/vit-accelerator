@@ -63,6 +63,7 @@ module top();
         .S00_AXI_0_wuser              (u_vit_axi4_if.wuser),
         .S00_AXI_0_wvalid             (u_vit_axi4_if.wvalid),
         .clk_100MHz                   (clk),
+        .done_0                       (0),
         // .config_out_0                 (config_out_0),
         // .ready_valid_if_0_data        (ready_valid_if_0_data),
         // .ready_valid_if_0_master_valid(ready_valid_if_0_master_valid),
