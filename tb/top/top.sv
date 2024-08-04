@@ -107,7 +107,7 @@ module top();
 
     initial begin
         wait(u_accelerator.rst_clk_wiz_100M.peripheral_aresetn);
-        $readmemh("../init_files/mem_data.mem", ddr_memory.mem);
+        $readmemh("../init_files/vit_mem_data.mem", ddr_memory.mem);
     end
 
 endmodule
