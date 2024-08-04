@@ -21,7 +21,7 @@ module top();
     logic ddr_mem_rst;
     logic [3:0] ddr_mem_we;
 
-    memory #(
+    memory_sim #(
         .DATA_WIDTH(MEM_DATA_WIDTH),
         .DEPTH(MEM_DEPTH)
     ) ddr_memory (
@@ -103,11 +103,6 @@ module top();
     initial begin
         uvm_config_db#(virtual vit_axi4_if)::set(uvm_root::get(), "*", "m_vit_axi4_vif", u_vit_axi4_if);
         run_test("vit_test");
-    end
-
-    initial begin
-        wait(u_accelerator.rst_clk_wiz_100M.peripheral_aresetn);
-        $readmemh("../init_files/vit_full_mem_data.mem", ddr_memory.mem);
     end
 
 endmodule

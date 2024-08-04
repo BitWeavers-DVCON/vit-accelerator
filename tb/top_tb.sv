@@ -32,7 +32,7 @@ module top_tb();
 
     accelerator dut (.*);
 
-    memory #(
+    memory_sim #(
         .DATA_WIDTH(MEM_DATA_WIDTH),
         .DEPTH(MEM_DEPTH)
     ) ddr_memory (
@@ -72,7 +72,6 @@ module top_tb();
 
         #1000;
 
-        $readmemh("../../../../../init_files/vit_full_mem_data.mem", ddr_memory.mem);
         mem_d_rd_start_addr = 0;
         mem_d_wr_start_addr = 32'd8920578;
         mem_b_start_addr = 32'd4096;
