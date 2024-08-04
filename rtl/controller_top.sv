@@ -16,9 +16,9 @@ module controller_top #(
 
     // BRAM  base addresses for CDMA 
     parameter MEM_ADDR_WIDTH = 32,
-    parameter [MEM_ADDR_WIDTH-1:0] MEM_BASE_ADDR = 32'hC2000000,
+    parameter [MEM_ADDR_WIDTH-1:0] MEM_BASE_ADDR = 32'hC4000000,
     parameter [MEM_ADDR_WIDTH-1:0] DATA_BASE_ADDR = 32'hC0000000,
-    parameter [MEM_ADDR_WIDTH-1:0] WEIGHT_BASE_ADDR = 32'hC4000000
+    parameter [MEM_ADDR_WIDTH-1:0] WEIGHT_BASE_ADDR = 32'hC2000000
 
 )(
     input logic clk, rstn,
@@ -77,7 +77,19 @@ module controller_top #(
     localparam INTERM_WIDTH = 32; // of MV or MM multipliers
     localparam EXP_WIDTH = $clog2(INTERM_WIDTH);
 
-    localparam NUM_1D_DENSE_LAYERS = 2;   
+    localparam NUM_1D_DENSE_LAYERS = 3;   
+    
+    // Dimensions of vectors for the 1D dense layers from 1st to last
+    localparam [15:0] LAYER_SIZES[NUM_1D_DENSE_LAYERS+1] = {16384, 2048, 1024, 2};
+
+    // Quantization localparams for each layer
+    localparam [DATA_WIDTH-1:0]  QZ_DATA[NUM_1D_DENSE_LAYERS+1]  = {1, -111, -120, 58}; // q_z for vector data
+    localparam [DATA_WIDTH-1:0]  QZ_WEIGHTS[NUM_1D_DENSE_LAYERS] = {0, 0, 0};
+    localparam [31:0]            QM_OUT[NUM_1D_DENSE_LAYERS]     = {32'd1215853459, 32'd1350620978, 32'd1934030384};
+    localparam [EXP_WIDTH-1:0]   QN_OUT[NUM_1D_DENSE_LAYERS]     = {5'd10, 5'd9, 5'd9};
+    localparam [NUM_1D_DENSE_LAYERS-1:0]              RELU       = 3'b011; 
+
+    /*localparam NUM_1D_DENSE_LAYERS = 2;   
     
     // Dimensions of vectors for the 1D dense layers from 1st to last
     localparam [15:0] LAYER_SIZES[NUM_1D_DENSE_LAYERS+1] = {2048, 1024, 2};
@@ -87,7 +99,7 @@ module controller_top #(
     localparam [DATA_WIDTH-1:0]  QZ_WEIGHTS[NUM_1D_DENSE_LAYERS] = {0, 0};
     localparam [31:0]            QM_OUT[NUM_1D_DENSE_LAYERS]     = {32'd1350620978, 32'd1934030384};
     localparam [EXP_WIDTH-1:0]   QN_OUT[NUM_1D_DENSE_LAYERS]     = {5'd9, 5'd9};
-    localparam [NUM_1D_DENSE_LAYERS-1:0]              RELU       = 2'b01; 
+    localparam [NUM_1D_DENSE_LAYERS-1:0]              RELU       = 2'b01; */
 
     /*localparam NUM_1D_DENSE_LAYERS = 3;   
     
