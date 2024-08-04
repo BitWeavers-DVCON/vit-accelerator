@@ -37,7 +37,7 @@ module controller #(
     parameter [DATA_WIDTH-1:0]  QZ_WEIGHTS[NUM_1D_DENSE_LAYERS] = {10, 10, 10},
     parameter [31:0]            QM_OUT[NUM_1D_DENSE_LAYERS]     = {32'd1350620978, 32'd1350620978, 32'd1350620978},
     parameter [EXP_WIDTH-1:0]   QN_OUT[NUM_1D_DENSE_LAYERS]     = {5'd9, 5'd9, 5'd9},
-    parameter [0:NUM_1D_DENSE_LAYERS-1]               RELU      = {1'b1, 1'b1, 1'b1}
+    parameter [NUM_1D_DENSE_LAYERS-1:0]               RELU      = {1'b1, 1'b1, 1'b1}
 
 )(
     input logic clk, rstn,

@@ -87,7 +87,7 @@ module controller_top #(
     localparam [DATA_WIDTH-1:0]  QZ_WEIGHTS[NUM_1D_DENSE_LAYERS] = {0, 0};
     localparam [31:0]            QM_OUT[NUM_1D_DENSE_LAYERS]     = {32'd1350620978, 32'd1934030384};
     localparam [EXP_WIDTH-1:0]   QN_OUT[NUM_1D_DENSE_LAYERS]     = {5'd9, 5'd9};
-    localparam [NUM_1D_DENSE_LAYERS-1:0]              RELU       = 3'b01; 
+    localparam [NUM_1D_DENSE_LAYERS-1:0]              RELU       = 2'b01; 
 
     /*localparam NUM_1D_DENSE_LAYERS = 3;   
     
