@@ -1,9 +1,9 @@
 localparam      int         VIT_ACC_BASE_ADDR = 32'h0;
 
 localparam      int         CONFIG_01 = 32'h0;
-localparam      int         CONFIG_02 = 32'd4786;
-localparam      int         CONFIG_03 = 32'd64;
-localparam      int         CONFIG_04 = 32'd162;
+localparam      int         CONFIG_02 = 32'd8920578;
+localparam      int         CONFIG_03 = 32'd4096;
+localparam      int         CONFIG_04 = 32'd7170;
 localparam      int         CONFIG_05 = 32'h5;
 localparam      int         CONFIG_06 = 32'h6;
 localparam      int         CONFIG_07 = 32'h7;

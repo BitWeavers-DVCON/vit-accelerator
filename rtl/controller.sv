@@ -22,9 +22,9 @@ module controller #(
 
     // BRAM  base addresses for CDMA 
     parameter MEM_ADDR_WIDTH = 32,
-    parameter [MEM_ADDR_WIDTH-1:0] MEM_BASE_ADDR = 32'hC2000000,
+    parameter [MEM_ADDR_WIDTH-1:0] MEM_BASE_ADDR = 32'hC4000000,
     parameter [MEM_ADDR_WIDTH-1:0] DATA_BASE_ADDR = 32'hC0000000,
-    parameter [MEM_ADDR_WIDTH-1:0] WEIGHT_BASE_ADDR = 32'hC4000000,
+    parameter [MEM_ADDR_WIDTH-1:0] WEIGHT_BASE_ADDR = 32'hC2000000,
 
     parameter NUM_1D_DENSE_LAYERS = 3,   
     
