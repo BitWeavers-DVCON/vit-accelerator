@@ -7,7 +7,7 @@ module top_tb();
 
     localparam MEM_WIDTH = 4;
     localparam DATA_WIDTH = 8;
-    localparam MEM_DEPTH = 16384;
+    localparam MEM_DEPTH = 1048576;
     localparam MEM_DATA_WIDTH = MEM_WIDTH * DATA_WIDTH;
     localparam MEM_ADDR_WIDTH = $clog2(MEM_DEPTH * MEM_WIDTH);
 
@@ -72,11 +72,11 @@ module top_tb();
 
         #1000;
 
-        $readmemh("../../../../../init_files/mem_data.mem", ddr_memory.mem);
+        $readmemh("../../../../../init_files/vit_mem_data.mem", ddr_memory.mem);
         mem_d_rd_start_addr = 0;
-        mem_d_wr_start_addr = 32'd4786;
-        mem_b_start_addr = 32'd64;
-        mem_w_start_addr = 32'd162;
+        mem_d_wr_start_addr = 32'd526338;
+        mem_b_start_addr = 32'd512;
+        mem_w_start_addr = 32'd1538;
 
         data[0] = mem_d_rd_start_addr;
         data[1] = mem_d_wr_start_addr;
