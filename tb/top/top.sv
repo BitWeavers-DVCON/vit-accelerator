@@ -4,8 +4,35 @@ module top();
     import vit_test_pkg::*;
     import uvm_pkg::*;
 
+    localparam MEM_WIDTH = 4;
+    localparam DATA_WIDTH = 8;
+    localparam MEM_DEPTH = 16384;
+    localparam MEM_DATA_WIDTH = MEM_WIDTH * DATA_WIDTH;
+    localparam MEM_ADDR_WIDTH = $clog2(MEM_DEPTH * MEM_WIDTH);
+
     logic                   clk;
     logic                   reset;
+
+    logic [MEM_ADDR_WIDTH-1:0] ddr_mem_addr;
+    logic ddr_mem_clk;
+    logic [MEM_DATA_WIDTH-1:0] ddr_mem_din;
+    logic [MEM_DATA_WIDTH-1:0] ddr_mem_dout;
+    logic ddr_mem_en;
+    logic ddr_mem_rst;
+    logic [3:0] ddr_mem_we;
+
+    memory #(
+        .DATA_WIDTH(MEM_DATA_WIDTH),
+        .DEPTH(MEM_DEPTH)
+    ) ddr_memory (
+        .byte_addr(ddr_mem_addr),
+        .clk(ddr_mem_clk),
+        .rst(ddr_mem_rst),
+        .en(ddr_mem_en),
+        .we(ddr_mem_we[0]),
+        .din(ddr_mem_din),
+        .dout(ddr_mem_dout)
+    );
 
     clock_gen u_clock_gen (
         .clk(clk),
@@ -14,7 +41,7 @@ module top();
 
     vit_axi4_if u_vit_axi4_if (
         .clk  (clk),
-        .reset(reset)
+        .reset(!u_accelerator.rst_clk_wiz_100M.peripheral_aresetn)
     );
 
     accelerator u_accelerator (
@@ -63,12 +90,24 @@ module top();
         // .S00_AXI_0_wuser              (u_vit_axi4_if.wuser),
         .S00_AXI_0_wvalid             (u_vit_axi4_if.wvalid),
         .clk_100MHz                   (clk),
-        .reset_rtl_0                  (reset)
+        .reset_rtl_0                  (reset),
+        .ddr_mem_addr                 (ddr_mem_addr),
+        .ddr_mem_clk                  (ddr_mem_clk),
+        .ddr_mem_din                  (ddr_mem_din),
+        .ddr_mem_dout                 (ddr_mem_dout),
+        .ddr_mem_en                   (ddr_mem_en),
+        .ddr_mem_rst                  (ddr_mem_rst),
+        .ddr_mem_we                   (ddr_mem_we)
     );
 
     initial begin
         uvm_config_db#(virtual vit_axi4_if)::set(uvm_root::get(), "*", "m_vit_axi4_vif", u_vit_axi4_if);
         run_test("vit_test");
+    end
+
+    initial begin
+        wait(u_accelerator.rst_clk_wiz_100M.peripheral_aresetn);
+        $readmemh("../init_files/mem_data.mem", ddr_memory.mem);
     end
 
 endmodule
