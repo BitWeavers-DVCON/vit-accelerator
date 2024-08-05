@@ -19,6 +19,8 @@ package vit_test_pkg;
     `include "axi4_agent/vit_axi4_agent.svh"
     `include "axi4_agent/vit_axi4_sequence.svh"
     `include "vit_config_seq.svh"
+    `include "vit_scoreboard.svh"
+    `include "vit_predictor.svh"
     `include "vit_env.svh"
     `include "vit_base_test.svh"
     `include "vit_test.svh"

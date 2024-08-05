@@ -24,6 +24,17 @@ class vit_ddr_item extends uvm_sequence_item;
         result = rhs_.result;
     endfunction : do_copy
 
+    virtual function bit do_compare(uvm_object rhs, uvm_comparer comparer);
+        vit_ddr_item rhs_;
+        
+        if(!$cast(rhs_, rhs)) begin
+            uvm_report_error("do_compare:", "Cast failed");
+            return 0;
+        end
+
+        return (super.do_compare(rhs, comparer) && (result == rhs_.result));
+    endfunction : do_compare
+
     // HINT UVM field macros don't work with unions and structs, you may have to override vit_ddr_item.do_pack().
     virtual function void do_pack(uvm_packer packer);
         super.do_pack(packer);
