@@ -2,7 +2,7 @@ package vit_test_pkg;
     import uvm_pkg::*;
     `include "uvm_macros.svh"
 
-    `include "vit_config_param.sv"
+    `include "vit_global_configs.svh"
 
     typedef enum bit [1:0] {
         READ = 2'b00,
