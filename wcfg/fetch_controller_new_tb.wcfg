@@ -18,15 +18,15 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="6,279,493.500 ns"></ZoomStartTime>
-      <ZoomEndTime time="6,279,574.701 ns"></ZoomEndTime>
-      <Cursor1Time time="6,279,665.000 ns"></Cursor1Time>
+      <ZoomStartTime time="105,999,205.000 ns"></ZoomStartTime>
+      <ZoomEndTime time="106,001,293.001 ns"></ZoomEndTime>
+      <Cursor1Time time="106,000,945.000 ns"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
       <NameColumnWidth column_width="294"></NameColumnWidth>
-      <ValueColumnWidth column_width="213"></ValueColumnWidth>
+      <ValueColumnWidth column_width="198"></ValueColumnWidth>
    </column_width_setting>
-   <WVObjectSize size="304" />
+   <WVObjectSize size="317" />
    <wvobject fp_name="/top_tb/clk_100MHz" type="logic">
       <obj_property name="ElementShortName">clk_100MHz</obj_property>
       <obj_property name="ObjectShortName">clk_100MHz</obj_property>
@@ -36,8 +36,9 @@
       <obj_property name="ObjectShortName">reset_rtl_0</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/ddr_mem_addr" type="array">
-      <obj_property name="ElementShortName">ddr_mem_addr[21:0]</obj_property>
-      <obj_property name="ObjectShortName">ddr_mem_addr[21:0]</obj_property>
+      <obj_property name="ElementShortName">ddr_mem_addr[25:0]</obj_property>
+      <obj_property name="ObjectShortName">ddr_mem_addr[25:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/ddr_mem_clk" type="logic">
       <obj_property name="ElementShortName">ddr_mem_clk</obj_property>
@@ -70,6 +71,7 @@
    <wvobject fp_name="/top_tb/mem_d_wr_start_addr" type="array">
       <obj_property name="ElementShortName">mem_d_wr_start_addr[31:0]</obj_property>
       <obj_property name="ObjectShortName">mem_d_wr_start_addr[31:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/mem_w_start_addr" type="array">
       <obj_property name="ElementShortName">mem_w_start_addr[31:0]</obj_property>
@@ -148,8 +150,8 @@
       <obj_property name="ObjectShortName">OUT_N_ROWS[31:0]</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/ddr_memory/byte_addr" type="array">
-      <obj_property name="ElementShortName">byte_addr[21:0]</obj_property>
-      <obj_property name="ObjectShortName">byte_addr[21:0]</obj_property>
+      <obj_property name="ElementShortName">byte_addr[25:0]</obj_property>
+      <obj_property name="ObjectShortName">byte_addr[25:0]</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/ddr_memory/rst" type="logic">
       <obj_property name="ElementShortName">rst</obj_property>
@@ -234,6 +236,7 @@
    <wvobject fp_name="/top_tb/dut/main_controller_0/inst/main_controller/fetch_config" type="array">
       <obj_property name="ElementShortName">fetch_config[2:0][31:0]</obj_property>
       <obj_property name="ObjectShortName">fetch_config[2:0][31:0]</obj_property>
+      <obj_property name="isExpanded"></obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/main_controller_0/inst/main_controller/copy_done" type="logic">
       <obj_property name="ElementShortName">copy_done</obj_property>
@@ -335,13 +338,13 @@
       <obj_property name="ObjectShortName">mem_b_start_addr[31:0]</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/main_controller_0/inst/main_controller/postq_config_buffer" type="array">
-      <obj_property name="ElementShortName">postq_config_buffer[0:1][0:3][31:0]</obj_property>
-      <obj_property name="ObjectShortName">postq_config_buffer[0:1][0:3][31:0]</obj_property>
+      <obj_property name="ElementShortName">postq_config_buffer[0:2][0:3][31:0]</obj_property>
+      <obj_property name="ObjectShortName">postq_config_buffer[0:2][0:3][31:0]</obj_property>
       <obj_property name="isExpanded"></obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/main_controller_0/inst/main_controller/mv_config_buffer" type="array">
-      <obj_property name="ElementShortName">mv_config_buffer[0:1][0:2][31:0]</obj_property>
-      <obj_property name="ObjectShortName">mv_config_buffer[0:1][0:2][31:0]</obj_property>
+      <obj_property name="ElementShortName">mv_config_buffer[0:2][0:2][31:0]</obj_property>
+      <obj_property name="ObjectShortName">mv_config_buffer[0:2][0:2][31:0]</obj_property>
       <obj_property name="isExpanded"></obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/main_controller_0/inst/main_controller/in_counter" type="array">
@@ -355,10 +358,12 @@
    <wvobject fp_name="/top_tb/dut/main_controller_0/inst/main_controller/weight_left_counter" type="array">
       <obj_property name="ElementShortName">weight_left_counter[31:0]</obj_property>
       <obj_property name="ObjectShortName">weight_left_counter[31:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/main_controller_0/inst/main_controller/fetch_weight_bytes" type="array">
       <obj_property name="ElementShortName">fetch_weight_bytes[31:0]</obj_property>
       <obj_property name="ObjectShortName">fetch_weight_bytes[31:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/main_controller_0/inst/main_controller/fetch_weight_start" type="logic">
       <obj_property name="ElementShortName">fetch_weight_start</obj_property>
@@ -474,29 +479,29 @@
       <obj_property name="ObjectShortName">NUM_1D_DENSE_LAYERS[31:0]</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/main_controller_0/inst/main_controller/LAYER_SIZES" type="array">
-      <obj_property name="ElementShortName">LAYER_SIZES[0:2][15:0]</obj_property>
-      <obj_property name="ObjectShortName">LAYER_SIZES[0:2][15:0]</obj_property>
+      <obj_property name="ElementShortName">LAYER_SIZES[0:3][15:0]</obj_property>
+      <obj_property name="ObjectShortName">LAYER_SIZES[0:3][15:0]</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/main_controller_0/inst/main_controller/QZ_DATA" type="array">
-      <obj_property name="ElementShortName">QZ_DATA[0:2][7:0]</obj_property>
-      <obj_property name="ObjectShortName">QZ_DATA[0:2][7:0]</obj_property>
+      <obj_property name="ElementShortName">QZ_DATA[0:3][7:0]</obj_property>
+      <obj_property name="ObjectShortName">QZ_DATA[0:3][7:0]</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/main_controller_0/inst/main_controller/QZ_WEIGHTS" type="array">
-      <obj_property name="ElementShortName">QZ_WEIGHTS[0:1][7:0]</obj_property>
-      <obj_property name="ObjectShortName">QZ_WEIGHTS[0:1][7:0]</obj_property>
+      <obj_property name="ElementShortName">QZ_WEIGHTS[0:2][7:0]</obj_property>
+      <obj_property name="ObjectShortName">QZ_WEIGHTS[0:2][7:0]</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/main_controller_0/inst/main_controller/QM_OUT" type="array">
-      <obj_property name="ElementShortName">QM_OUT[0:1][31:0]</obj_property>
-      <obj_property name="ObjectShortName">QM_OUT[0:1][31:0]</obj_property>
+      <obj_property name="ElementShortName">QM_OUT[0:2][31:0]</obj_property>
+      <obj_property name="ObjectShortName">QM_OUT[0:2][31:0]</obj_property>
       <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/main_controller_0/inst/main_controller/QN_OUT" type="array">
-      <obj_property name="ElementShortName">QN_OUT[0:1][4:0]</obj_property>
-      <obj_property name="ObjectShortName">QN_OUT[0:1][4:0]</obj_property>
+      <obj_property name="ElementShortName">QN_OUT[0:2][4:0]</obj_property>
+      <obj_property name="ObjectShortName">QN_OUT[0:2][4:0]</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/main_controller_0/inst/main_controller/RELU" type="array">
-      <obj_property name="ElementShortName">RELU[1:0]</obj_property>
-      <obj_property name="ObjectShortName">RELU[1:0]</obj_property>
+      <obj_property name="ElementShortName">RELU[2:0]</obj_property>
+      <obj_property name="ObjectShortName">RELU[2:0]</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/main_controller_0/inst/main_controller/MV_NUM_CONFIGS" type="array">
       <obj_property name="ElementShortName">MV_NUM_CONFIGS[31:0]</obj_property>
@@ -519,12 +524,13 @@
       <obj_property name="ObjectShortName">P_BRAM_WIDTH_LOG[7:0]</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/main_controller_0/inst/main_controller/LOG_LAYER_SIZES" type="array">
-      <obj_property name="ElementShortName">LOG_LAYER_SIZES[0:2][7:0]</obj_property>
-      <obj_property name="ObjectShortName">LOG_LAYER_SIZES[0:2][7:0]</obj_property>
+      <obj_property name="ElementShortName">LOG_LAYER_SIZES[0:3][7:0]</obj_property>
+      <obj_property name="ObjectShortName">LOG_LAYER_SIZES[0:3][7:0]</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/main_controller_0/inst/main_controller/TOTAL_1D_WEIGHT_BYTES" type="array">
       <obj_property name="ElementShortName">TOTAL_1D_WEIGHT_BYTES[31:0]</obj_property>
       <obj_property name="ObjectShortName">TOTAL_1D_WEIGHT_BYTES[31:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/main_controller_0/inst/main_controller/TOTAL_1D_BIAS_BYTES" type="array">
       <obj_property name="ElementShortName">TOTAL_1D_BIAS_BYTES[31:0]</obj_property>
@@ -577,10 +583,543 @@
    <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_addra" type="array">
       <obj_property name="ElementShortName">o_output_bram_addra[9:0]</obj_property>
       <obj_property name="ObjectShortName">o_output_bram_addra[9:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina" type="array">
       <obj_property name="ElementShortName">o_output_bram_dina[127:0]</obj_property>
       <obj_property name="ObjectShortName">o_output_bram_dina[127:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="vbus3206" type="vbus">
+      <obj_property name="label">o_bram_dina_3</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[127]" type="logic">
+         <obj_property name="ElementShortName">[127]</obj_property>
+         <obj_property name="ObjectShortName">[127]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[126]" type="logic">
+         <obj_property name="ElementShortName">[126]</obj_property>
+         <obj_property name="ObjectShortName">[126]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[125]" type="logic">
+         <obj_property name="ElementShortName">[125]</obj_property>
+         <obj_property name="ObjectShortName">[125]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[124]" type="logic">
+         <obj_property name="ElementShortName">[124]</obj_property>
+         <obj_property name="ObjectShortName">[124]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[123]" type="logic">
+         <obj_property name="ElementShortName">[123]</obj_property>
+         <obj_property name="ObjectShortName">[123]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[122]" type="logic">
+         <obj_property name="ElementShortName">[122]</obj_property>
+         <obj_property name="ObjectShortName">[122]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[121]" type="logic">
+         <obj_property name="ElementShortName">[121]</obj_property>
+         <obj_property name="ObjectShortName">[121]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[120]" type="logic">
+         <obj_property name="ElementShortName">[120]</obj_property>
+         <obj_property name="ObjectShortName">[120]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[119]" type="logic">
+         <obj_property name="ElementShortName">[119]</obj_property>
+         <obj_property name="ObjectShortName">[119]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[118]" type="logic">
+         <obj_property name="ElementShortName">[118]</obj_property>
+         <obj_property name="ObjectShortName">[118]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[117]" type="logic">
+         <obj_property name="ElementShortName">[117]</obj_property>
+         <obj_property name="ObjectShortName">[117]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[116]" type="logic">
+         <obj_property name="ElementShortName">[116]</obj_property>
+         <obj_property name="ObjectShortName">[116]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[115]" type="logic">
+         <obj_property name="ElementShortName">[115]</obj_property>
+         <obj_property name="ObjectShortName">[115]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[114]" type="logic">
+         <obj_property name="ElementShortName">[114]</obj_property>
+         <obj_property name="ObjectShortName">[114]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[113]" type="logic">
+         <obj_property name="ElementShortName">[113]</obj_property>
+         <obj_property name="ObjectShortName">[113]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[112]" type="logic">
+         <obj_property name="ElementShortName">[112]</obj_property>
+         <obj_property name="ObjectShortName">[112]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[111]" type="logic">
+         <obj_property name="ElementShortName">[111]</obj_property>
+         <obj_property name="ObjectShortName">[111]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[110]" type="logic">
+         <obj_property name="ElementShortName">[110]</obj_property>
+         <obj_property name="ObjectShortName">[110]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[109]" type="logic">
+         <obj_property name="ElementShortName">[109]</obj_property>
+         <obj_property name="ObjectShortName">[109]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[108]" type="logic">
+         <obj_property name="ElementShortName">[108]</obj_property>
+         <obj_property name="ObjectShortName">[108]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[107]" type="logic">
+         <obj_property name="ElementShortName">[107]</obj_property>
+         <obj_property name="ObjectShortName">[107]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[106]" type="logic">
+         <obj_property name="ElementShortName">[106]</obj_property>
+         <obj_property name="ObjectShortName">[106]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[105]" type="logic">
+         <obj_property name="ElementShortName">[105]</obj_property>
+         <obj_property name="ObjectShortName">[105]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[104]" type="logic">
+         <obj_property name="ElementShortName">[104]</obj_property>
+         <obj_property name="ObjectShortName">[104]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[103]" type="logic">
+         <obj_property name="ElementShortName">[103]</obj_property>
+         <obj_property name="ObjectShortName">[103]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[102]" type="logic">
+         <obj_property name="ElementShortName">[102]</obj_property>
+         <obj_property name="ObjectShortName">[102]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[101]" type="logic">
+         <obj_property name="ElementShortName">[101]</obj_property>
+         <obj_property name="ObjectShortName">[101]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[100]" type="logic">
+         <obj_property name="ElementShortName">[100]</obj_property>
+         <obj_property name="ObjectShortName">[100]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[99]" type="logic">
+         <obj_property name="ElementShortName">[99]</obj_property>
+         <obj_property name="ObjectShortName">[99]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[98]" type="logic">
+         <obj_property name="ElementShortName">[98]</obj_property>
+         <obj_property name="ObjectShortName">[98]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[97]" type="logic">
+         <obj_property name="ElementShortName">[97]</obj_property>
+         <obj_property name="ObjectShortName">[97]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[96]" type="logic">
+         <obj_property name="ElementShortName">[96]</obj_property>
+         <obj_property name="ObjectShortName">[96]</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="vbus3173" type="vbus">
+      <obj_property name="label">o_bram_dina_2</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[95]" type="logic">
+         <obj_property name="ElementShortName">[95]</obj_property>
+         <obj_property name="ObjectShortName">[95]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[94]" type="logic">
+         <obj_property name="ElementShortName">[94]</obj_property>
+         <obj_property name="ObjectShortName">[94]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[93]" type="logic">
+         <obj_property name="ElementShortName">[93]</obj_property>
+         <obj_property name="ObjectShortName">[93]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[92]" type="logic">
+         <obj_property name="ElementShortName">[92]</obj_property>
+         <obj_property name="ObjectShortName">[92]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[91]" type="logic">
+         <obj_property name="ElementShortName">[91]</obj_property>
+         <obj_property name="ObjectShortName">[91]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[90]" type="logic">
+         <obj_property name="ElementShortName">[90]</obj_property>
+         <obj_property name="ObjectShortName">[90]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[89]" type="logic">
+         <obj_property name="ElementShortName">[89]</obj_property>
+         <obj_property name="ObjectShortName">[89]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[88]" type="logic">
+         <obj_property name="ElementShortName">[88]</obj_property>
+         <obj_property name="ObjectShortName">[88]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[87]" type="logic">
+         <obj_property name="ElementShortName">[87]</obj_property>
+         <obj_property name="ObjectShortName">[87]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[86]" type="logic">
+         <obj_property name="ElementShortName">[86]</obj_property>
+         <obj_property name="ObjectShortName">[86]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[85]" type="logic">
+         <obj_property name="ElementShortName">[85]</obj_property>
+         <obj_property name="ObjectShortName">[85]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[84]" type="logic">
+         <obj_property name="ElementShortName">[84]</obj_property>
+         <obj_property name="ObjectShortName">[84]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[83]" type="logic">
+         <obj_property name="ElementShortName">[83]</obj_property>
+         <obj_property name="ObjectShortName">[83]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[82]" type="logic">
+         <obj_property name="ElementShortName">[82]</obj_property>
+         <obj_property name="ObjectShortName">[82]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[81]" type="logic">
+         <obj_property name="ElementShortName">[81]</obj_property>
+         <obj_property name="ObjectShortName">[81]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[80]" type="logic">
+         <obj_property name="ElementShortName">[80]</obj_property>
+         <obj_property name="ObjectShortName">[80]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[79]" type="logic">
+         <obj_property name="ElementShortName">[79]</obj_property>
+         <obj_property name="ObjectShortName">[79]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[78]" type="logic">
+         <obj_property name="ElementShortName">[78]</obj_property>
+         <obj_property name="ObjectShortName">[78]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[77]" type="logic">
+         <obj_property name="ElementShortName">[77]</obj_property>
+         <obj_property name="ObjectShortName">[77]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[76]" type="logic">
+         <obj_property name="ElementShortName">[76]</obj_property>
+         <obj_property name="ObjectShortName">[76]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[75]" type="logic">
+         <obj_property name="ElementShortName">[75]</obj_property>
+         <obj_property name="ObjectShortName">[75]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[74]" type="logic">
+         <obj_property name="ElementShortName">[74]</obj_property>
+         <obj_property name="ObjectShortName">[74]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[73]" type="logic">
+         <obj_property name="ElementShortName">[73]</obj_property>
+         <obj_property name="ObjectShortName">[73]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[72]" type="logic">
+         <obj_property name="ElementShortName">[72]</obj_property>
+         <obj_property name="ObjectShortName">[72]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[71]" type="logic">
+         <obj_property name="ElementShortName">[71]</obj_property>
+         <obj_property name="ObjectShortName">[71]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[70]" type="logic">
+         <obj_property name="ElementShortName">[70]</obj_property>
+         <obj_property name="ObjectShortName">[70]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[69]" type="logic">
+         <obj_property name="ElementShortName">[69]</obj_property>
+         <obj_property name="ObjectShortName">[69]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[68]" type="logic">
+         <obj_property name="ElementShortName">[68]</obj_property>
+         <obj_property name="ObjectShortName">[68]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[67]" type="logic">
+         <obj_property name="ElementShortName">[67]</obj_property>
+         <obj_property name="ObjectShortName">[67]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[66]" type="logic">
+         <obj_property name="ElementShortName">[66]</obj_property>
+         <obj_property name="ObjectShortName">[66]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[65]" type="logic">
+         <obj_property name="ElementShortName">[65]</obj_property>
+         <obj_property name="ObjectShortName">[65]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[64]" type="logic">
+         <obj_property name="ElementShortName">[64]</obj_property>
+         <obj_property name="ObjectShortName">[64]</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="vbus3140" type="vbus">
+      <obj_property name="label">o_bram_dina_1</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[63]" type="logic">
+         <obj_property name="ElementShortName">[63]</obj_property>
+         <obj_property name="ObjectShortName">[63]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[62]" type="logic">
+         <obj_property name="ElementShortName">[62]</obj_property>
+         <obj_property name="ObjectShortName">[62]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[61]" type="logic">
+         <obj_property name="ElementShortName">[61]</obj_property>
+         <obj_property name="ObjectShortName">[61]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[60]" type="logic">
+         <obj_property name="ElementShortName">[60]</obj_property>
+         <obj_property name="ObjectShortName">[60]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[59]" type="logic">
+         <obj_property name="ElementShortName">[59]</obj_property>
+         <obj_property name="ObjectShortName">[59]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[58]" type="logic">
+         <obj_property name="ElementShortName">[58]</obj_property>
+         <obj_property name="ObjectShortName">[58]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[57]" type="logic">
+         <obj_property name="ElementShortName">[57]</obj_property>
+         <obj_property name="ObjectShortName">[57]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[56]" type="logic">
+         <obj_property name="ElementShortName">[56]</obj_property>
+         <obj_property name="ObjectShortName">[56]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[55]" type="logic">
+         <obj_property name="ElementShortName">[55]</obj_property>
+         <obj_property name="ObjectShortName">[55]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[54]" type="logic">
+         <obj_property name="ElementShortName">[54]</obj_property>
+         <obj_property name="ObjectShortName">[54]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[53]" type="logic">
+         <obj_property name="ElementShortName">[53]</obj_property>
+         <obj_property name="ObjectShortName">[53]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[52]" type="logic">
+         <obj_property name="ElementShortName">[52]</obj_property>
+         <obj_property name="ObjectShortName">[52]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[51]" type="logic">
+         <obj_property name="ElementShortName">[51]</obj_property>
+         <obj_property name="ObjectShortName">[51]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[50]" type="logic">
+         <obj_property name="ElementShortName">[50]</obj_property>
+         <obj_property name="ObjectShortName">[50]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[49]" type="logic">
+         <obj_property name="ElementShortName">[49]</obj_property>
+         <obj_property name="ObjectShortName">[49]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[48]" type="logic">
+         <obj_property name="ElementShortName">[48]</obj_property>
+         <obj_property name="ObjectShortName">[48]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[47]" type="logic">
+         <obj_property name="ElementShortName">[47]</obj_property>
+         <obj_property name="ObjectShortName">[47]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[46]" type="logic">
+         <obj_property name="ElementShortName">[46]</obj_property>
+         <obj_property name="ObjectShortName">[46]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[45]" type="logic">
+         <obj_property name="ElementShortName">[45]</obj_property>
+         <obj_property name="ObjectShortName">[45]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[44]" type="logic">
+         <obj_property name="ElementShortName">[44]</obj_property>
+         <obj_property name="ObjectShortName">[44]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[43]" type="logic">
+         <obj_property name="ElementShortName">[43]</obj_property>
+         <obj_property name="ObjectShortName">[43]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[42]" type="logic">
+         <obj_property name="ElementShortName">[42]</obj_property>
+         <obj_property name="ObjectShortName">[42]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[41]" type="logic">
+         <obj_property name="ElementShortName">[41]</obj_property>
+         <obj_property name="ObjectShortName">[41]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[40]" type="logic">
+         <obj_property name="ElementShortName">[40]</obj_property>
+         <obj_property name="ObjectShortName">[40]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[39]" type="logic">
+         <obj_property name="ElementShortName">[39]</obj_property>
+         <obj_property name="ObjectShortName">[39]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[38]" type="logic">
+         <obj_property name="ElementShortName">[38]</obj_property>
+         <obj_property name="ObjectShortName">[38]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[37]" type="logic">
+         <obj_property name="ElementShortName">[37]</obj_property>
+         <obj_property name="ObjectShortName">[37]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[36]" type="logic">
+         <obj_property name="ElementShortName">[36]</obj_property>
+         <obj_property name="ObjectShortName">[36]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[35]" type="logic">
+         <obj_property name="ElementShortName">[35]</obj_property>
+         <obj_property name="ObjectShortName">[35]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[34]" type="logic">
+         <obj_property name="ElementShortName">[34]</obj_property>
+         <obj_property name="ObjectShortName">[34]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[33]" type="logic">
+         <obj_property name="ElementShortName">[33]</obj_property>
+         <obj_property name="ObjectShortName">[33]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[32]" type="logic">
+         <obj_property name="ElementShortName">[32]</obj_property>
+         <obj_property name="ObjectShortName">[32]</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="vbus3107" type="vbus">
+      <obj_property name="label">o_bram_dina_0</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[31]" type="logic">
+         <obj_property name="ElementShortName">[31]</obj_property>
+         <obj_property name="ObjectShortName">[31]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[30]" type="logic">
+         <obj_property name="ElementShortName">[30]</obj_property>
+         <obj_property name="ObjectShortName">[30]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[29]" type="logic">
+         <obj_property name="ElementShortName">[29]</obj_property>
+         <obj_property name="ObjectShortName">[29]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[28]" type="logic">
+         <obj_property name="ElementShortName">[28]</obj_property>
+         <obj_property name="ObjectShortName">[28]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[27]" type="logic">
+         <obj_property name="ElementShortName">[27]</obj_property>
+         <obj_property name="ObjectShortName">[27]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[26]" type="logic">
+         <obj_property name="ElementShortName">[26]</obj_property>
+         <obj_property name="ObjectShortName">[26]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[25]" type="logic">
+         <obj_property name="ElementShortName">[25]</obj_property>
+         <obj_property name="ObjectShortName">[25]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[24]" type="logic">
+         <obj_property name="ElementShortName">[24]</obj_property>
+         <obj_property name="ObjectShortName">[24]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[23]" type="logic">
+         <obj_property name="ElementShortName">[23]</obj_property>
+         <obj_property name="ObjectShortName">[23]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[22]" type="logic">
+         <obj_property name="ElementShortName">[22]</obj_property>
+         <obj_property name="ObjectShortName">[22]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[21]" type="logic">
+         <obj_property name="ElementShortName">[21]</obj_property>
+         <obj_property name="ObjectShortName">[21]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[20]" type="logic">
+         <obj_property name="ElementShortName">[20]</obj_property>
+         <obj_property name="ObjectShortName">[20]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[19]" type="logic">
+         <obj_property name="ElementShortName">[19]</obj_property>
+         <obj_property name="ObjectShortName">[19]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[18]" type="logic">
+         <obj_property name="ElementShortName">[18]</obj_property>
+         <obj_property name="ObjectShortName">[18]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[17]" type="logic">
+         <obj_property name="ElementShortName">[17]</obj_property>
+         <obj_property name="ObjectShortName">[17]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[16]" type="logic">
+         <obj_property name="ElementShortName">[16]</obj_property>
+         <obj_property name="ObjectShortName">[16]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[15]" type="logic">
+         <obj_property name="ElementShortName">[15]</obj_property>
+         <obj_property name="ObjectShortName">[15]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[14]" type="logic">
+         <obj_property name="ElementShortName">[14]</obj_property>
+         <obj_property name="ObjectShortName">[14]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[13]" type="logic">
+         <obj_property name="ElementShortName">[13]</obj_property>
+         <obj_property name="ObjectShortName">[13]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[12]" type="logic">
+         <obj_property name="ElementShortName">[12]</obj_property>
+         <obj_property name="ObjectShortName">[12]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[11]" type="logic">
+         <obj_property name="ElementShortName">[11]</obj_property>
+         <obj_property name="ObjectShortName">[11]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[10]" type="logic">
+         <obj_property name="ElementShortName">[10]</obj_property>
+         <obj_property name="ObjectShortName">[10]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[9]" type="logic">
+         <obj_property name="ElementShortName">[9]</obj_property>
+         <obj_property name="ObjectShortName">[9]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[8]" type="logic">
+         <obj_property name="ElementShortName">[8]</obj_property>
+         <obj_property name="ObjectShortName">[8]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[7]" type="logic">
+         <obj_property name="ElementShortName">[7]</obj_property>
+         <obj_property name="ObjectShortName">[7]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[6]" type="logic">
+         <obj_property name="ElementShortName">[6]</obj_property>
+         <obj_property name="ObjectShortName">[6]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[5]" type="logic">
+         <obj_property name="ElementShortName">[5]</obj_property>
+         <obj_property name="ObjectShortName">[5]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[4]" type="logic">
+         <obj_property name="ElementShortName">[4]</obj_property>
+         <obj_property name="ObjectShortName">[4]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[3]" type="logic">
+         <obj_property name="ElementShortName">[3]</obj_property>
+         <obj_property name="ObjectShortName">[3]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[2]" type="logic">
+         <obj_property name="ElementShortName">[2]</obj_property>
+         <obj_property name="ObjectShortName">[2]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[1]" type="logic">
+         <obj_property name="ElementShortName">[1]</obj_property>
+         <obj_property name="ObjectShortName">[1]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_dina[0]" type="logic">
+         <obj_property name="ElementShortName">[0]</obj_property>
+         <obj_property name="ObjectShortName">[0]</obj_property>
+      </wvobject>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_ena" type="logic">
       <obj_property name="ElementShortName">o_output_bram_ena</obj_property>
@@ -593,6 +1132,7 @@
    <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/o_output_bram_addrb" type="array">
       <obj_property name="ElementShortName">o_output_bram_addrb[9:0]</obj_property>
       <obj_property name="ObjectShortName">o_output_bram_addrb[9:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/i_output_bram_doutb" type="array">
       <obj_property name="ElementShortName">i_output_bram_doutb[127:0]</obj_property>
@@ -652,8 +1192,8 @@
       <obj_property name="ObjectShortName">tmp_output_bram_addrb[9:0]</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/num_in_vector_blocks" type="array">
-      <obj_property name="ElementShortName">num_in_vector_blocks[7:0]</obj_property>
-      <obj_property name="ObjectShortName">num_in_vector_blocks[7:0]</obj_property>
+      <obj_property name="ElementShortName">num_in_vector_blocks[15:0]</obj_property>
+      <obj_property name="ObjectShortName">num_in_vector_blocks[15:0]</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/output_vector_len" type="array">
       <obj_property name="ElementShortName">output_vector_len[15:0]</obj_property>
@@ -679,6 +1219,7 @@
    <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/data_qout" type="array">
       <obj_property name="ElementShortName">data_qout[63:0][8:0]</obj_property>
       <obj_property name="ObjectShortName">data_qout[63:0][8:0]</obj_property>
+      <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/INPUT_WIDTH" type="array">
       <obj_property name="ElementShortName">INPUT_WIDTH[31:0]</obj_property>
@@ -939,12 +1480,13 @@
       <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/accumulator/i_num_in_vector_blocks" type="array">
-      <obj_property name="ElementShortName">i_num_in_vector_blocks[7:0]</obj_property>
-      <obj_property name="ObjectShortName">i_num_in_vector_blocks[7:0]</obj_property>
+      <obj_property name="ElementShortName">i_num_in_vector_blocks[15:0]</obj_property>
+      <obj_property name="ObjectShortName">i_num_in_vector_blocks[15:0]</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/accumulator/i_output_vector_len" type="array">
       <obj_property name="ElementShortName">i_output_vector_len[15:0]</obj_property>
       <obj_property name="ObjectShortName">i_output_vector_len[15:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/accumulator/o_data_valid" type="logic">
       <obj_property name="ElementShortName">o_data_valid</obj_property>
@@ -978,17 +1520,13 @@
       <obj_property name="ElementShortName">o_bram_enb</obj_property>
       <obj_property name="ObjectShortName">o_bram_enb</obj_property>
    </wvobject>
-   <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/accumulator/out_reg_pos_count" type="array">
-      <obj_property name="ElementShortName">out_reg_pos_count[15:0]</obj_property>
-      <obj_property name="ObjectShortName">out_reg_pos_count[15:0]</obj_property>
-   </wvobject>
    <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/accumulator/cycle_count" type="array">
-      <obj_property name="ElementShortName">cycle_count[7:0]</obj_property>
-      <obj_property name="ObjectShortName">cycle_count[7:0]</obj_property>
+      <obj_property name="ElementShortName">cycle_count[15:0]</obj_property>
+      <obj_property name="ObjectShortName">cycle_count[15:0]</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/accumulator/fetch_bram_addr" type="array">
-      <obj_property name="ElementShortName">fetch_bram_addr[9:0]</obj_property>
-      <obj_property name="ObjectShortName">fetch_bram_addr[9:0]</obj_property>
+      <obj_property name="ElementShortName">fetch_bram_addr[11:0]</obj_property>
+      <obj_property name="ObjectShortName">fetch_bram_addr[11:0]</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/accumulator/fetch_input_data" type="array">
       <obj_property name="ElementShortName">fetch_input_data[31:0]</obj_property>
@@ -999,12 +1537,12 @@
       <obj_property name="ObjectShortName">fetch_bram_en</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/accumulator/fetch_cycle_count" type="array">
-      <obj_property name="ElementShortName">fetch_cycle_count[7:0]</obj_property>
-      <obj_property name="ObjectShortName">fetch_cycle_count[7:0]</obj_property>
+      <obj_property name="ElementShortName">fetch_cycle_count[15:0]</obj_property>
+      <obj_property name="ObjectShortName">fetch_cycle_count[15:0]</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/accumulator/acc_bram_addr" type="array">
-      <obj_property name="ElementShortName">acc_bram_addr[9:0]</obj_property>
-      <obj_property name="ObjectShortName">acc_bram_addr[9:0]</obj_property>
+      <obj_property name="ElementShortName">acc_bram_addr[11:0]</obj_property>
+      <obj_property name="ObjectShortName">acc_bram_addr[11:0]</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/accumulator/acc_input_data" type="array">
       <obj_property name="ElementShortName">acc_input_data[31:0]</obj_property>
@@ -1015,12 +1553,12 @@
       <obj_property name="ObjectShortName">acc_bram_en</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/accumulator/acc_cycle_count" type="array">
-      <obj_property name="ElementShortName">acc_cycle_count[7:0]</obj_property>
-      <obj_property name="ObjectShortName">acc_cycle_count[7:0]</obj_property>
+      <obj_property name="ElementShortName">acc_cycle_count[15:0]</obj_property>
+      <obj_property name="ObjectShortName">acc_cycle_count[15:0]</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/accumulator/wait_bram_addr" type="array">
-      <obj_property name="ElementShortName">wait_bram_addr[9:0]</obj_property>
-      <obj_property name="ObjectShortName">wait_bram_addr[9:0]</obj_property>
+      <obj_property name="ElementShortName">wait_bram_addr[11:0]</obj_property>
+      <obj_property name="ObjectShortName">wait_bram_addr[11:0]</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/accumulator/wait_input_data" type="array">
       <obj_property name="ElementShortName">wait_input_data[31:0]</obj_property>
@@ -1031,12 +1569,13 @@
       <obj_property name="ObjectShortName">wait_bram_en</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/accumulator/wait_cycle_count" type="array">
-      <obj_property name="ElementShortName">wait_cycle_count[7:0]</obj_property>
-      <obj_property name="ObjectShortName">wait_cycle_count[7:0]</obj_property>
+      <obj_property name="ElementShortName">wait_cycle_count[15:0]</obj_property>
+      <obj_property name="ObjectShortName">wait_cycle_count[15:0]</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/accumulator/wb_bram_addr" type="array">
-      <obj_property name="ElementShortName">wb_bram_addr[9:0]</obj_property>
-      <obj_property name="ObjectShortName">wb_bram_addr[9:0]</obj_property>
+      <obj_property name="ElementShortName">wb_bram_addr[11:0]</obj_property>
+      <obj_property name="ObjectShortName">wb_bram_addr[11:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/accumulator/wb_input_data" type="array">
       <obj_property name="ElementShortName">wb_input_data[31:0]</obj_property>
@@ -1047,12 +1586,19 @@
       <obj_property name="ObjectShortName">wb_bram_en</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/accumulator/wb_cycle_count" type="array">
-      <obj_property name="ElementShortName">wb_cycle_count[7:0]</obj_property>
-      <obj_property name="ObjectShortName">wb_cycle_count[7:0]</obj_property>
+      <obj_property name="ElementShortName">wb_cycle_count[15:0]</obj_property>
+      <obj_property name="ObjectShortName">wb_cycle_count[15:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/accumulator/out_reg_pos_count" type="array">
+      <obj_property name="ElementShortName">out_reg_pos_count[15:0]</obj_property>
+      <obj_property name="ObjectShortName">out_reg_pos_count[15:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/accumulator/new_value" type="array">
       <obj_property name="ElementShortName">new_value[31:0]</obj_property>
       <obj_property name="ObjectShortName">new_value[31:0]</obj_property>
+      <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/accumulator/WIDTH" type="array">
       <obj_property name="ElementShortName">WIDTH[31:0]</obj_property>
@@ -1151,8 +1697,9 @@
       <obj_property name="ObjectShortName">o_tmp_bram_base_addr[9:0]</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/controller/o_num_in_vector_blocks" type="array">
-      <obj_property name="ElementShortName">o_num_in_vector_blocks[7:0]</obj_property>
-      <obj_property name="ObjectShortName">o_num_in_vector_blocks[7:0]</obj_property>
+      <obj_property name="ElementShortName">o_num_in_vector_blocks[15:0]</obj_property>
+      <obj_property name="ObjectShortName">o_num_in_vector_blocks[15:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/controller/o_output_vector_len" type="array">
       <obj_property name="ElementShortName">o_output_vector_len[15:0]</obj_property>
@@ -1187,6 +1734,7 @@
    <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/controller/input_vector_len" type="array">
       <obj_property name="ElementShortName">input_vector_len[15:0]</obj_property>
       <obj_property name="ObjectShortName">input_vector_len[15:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/controller/weight_data_addr" type="array">
       <obj_property name="ElementShortName">weight_data_addr[13:0]</obj_property>
@@ -1201,17 +1749,19 @@
       <obj_property name="ObjectShortName">config_count[1:0]</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/controller/out_pos_index" type="array">
-      <obj_property name="ElementShortName">out_pos_index[9:0]</obj_property>
-      <obj_property name="ObjectShortName">out_pos_index[9:0]</obj_property>
+      <obj_property name="ElementShortName">out_pos_index[15:0]</obj_property>
+      <obj_property name="ObjectShortName">out_pos_index[15:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/controller/in_vector_block_index" type="array">
-      <obj_property name="ElementShortName">in_vector_block_index[7:0]</obj_property>
-      <obj_property name="ObjectShortName">in_vector_block_index[7:0]</obj_property>
+      <obj_property name="ElementShortName">in_vector_block_index[15:0]</obj_property>
+      <obj_property name="ObjectShortName">in_vector_block_index[15:0]</obj_property>
       <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/controller/out_pos_cycles" type="array">
-      <obj_property name="ElementShortName">out_pos_cycles[7:0]</obj_property>
-      <obj_property name="ObjectShortName">out_pos_cycles[7:0]</obj_property>
+      <obj_property name="ElementShortName">out_pos_cycles[15:0]</obj_property>
+      <obj_property name="ObjectShortName">out_pos_cycles[15:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/controller/DATA_BRAM_ADDR_WIDTH" type="array">
       <obj_property name="ElementShortName">DATA_BRAM_ADDR_WIDTH[31:0]</obj_property>
@@ -1248,6 +1798,7 @@
    <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/controller/VECTOR_LEN" type="array">
       <obj_property name="ElementShortName">VECTOR_LEN[31:0]</obj_property>
       <obj_property name="ObjectShortName">VECTOR_LEN[31:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
    </wvobject>
    <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/controller/VECTOR_LEN_CNT_WIDTH" type="array">
       <obj_property name="ElementShortName">VECTOR_LEN_CNT_WIDTH[31:0]</obj_property>
@@ -1260,5 +1811,41 @@
    <wvobject fp_name="/top_tb/dut/mv_multiplier_0/inst/controller/CONFIG_COUNT_WIDTH" type="array">
       <obj_property name="ElementShortName">CONFIG_COUNT_WIDTH[31:0]</obj_property>
       <obj_property name="ObjectShortName">CONFIG_COUNT_WIDTH[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top_tb/dut/partial_output_buffer/clka" type="logic">
+      <obj_property name="ElementShortName">clka</obj_property>
+      <obj_property name="ObjectShortName">clka</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top_tb/dut/partial_output_buffer/ena" type="logic">
+      <obj_property name="ElementShortName">ena</obj_property>
+      <obj_property name="ObjectShortName">ena</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top_tb/dut/partial_output_buffer/wea" type="array">
+      <obj_property name="ElementShortName">wea[0:0]</obj_property>
+      <obj_property name="ObjectShortName">wea[0:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top_tb/dut/partial_output_buffer/addra" type="array">
+      <obj_property name="ElementShortName">addra[9:0]</obj_property>
+      <obj_property name="ObjectShortName">addra[9:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top_tb/dut/partial_output_buffer/dina" type="array">
+      <obj_property name="ElementShortName">dina[127:0]</obj_property>
+      <obj_property name="ObjectShortName">dina[127:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top_tb/dut/partial_output_buffer/clkb" type="logic">
+      <obj_property name="ElementShortName">clkb</obj_property>
+      <obj_property name="ObjectShortName">clkb</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top_tb/dut/partial_output_buffer/enb" type="logic">
+      <obj_property name="ElementShortName">enb</obj_property>
+      <obj_property name="ObjectShortName">enb</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top_tb/dut/partial_output_buffer/addrb" type="array">
+      <obj_property name="ElementShortName">addrb[9:0]</obj_property>
+      <obj_property name="ObjectShortName">addrb[9:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/top_tb/dut/partial_output_buffer/doutb" type="array">
+      <obj_property name="ElementShortName">doutb[127:0]</obj_property>
+      <obj_property name="ObjectShortName">doutb[127:0]</obj_property>
    </wvobject>
 </wave_config>
