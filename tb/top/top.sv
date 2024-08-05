@@ -4,34 +4,24 @@ module top();
     import vit_test_pkg::*;
     import uvm_pkg::*;
 
-    localparam MEM_WIDTH = 4;
-    localparam DATA_WIDTH = 8;
-    localparam MEM_DEPTH = 16777216;
-    localparam MEM_DATA_WIDTH = MEM_WIDTH * DATA_WIDTH;
-    localparam MEM_ADDR_WIDTH = $clog2(MEM_DEPTH * MEM_WIDTH);
+    `include "test/ddr_agent/vit_ddr_configs.sv"
 
     logic                   clk;
     logic                   reset;
 
-    logic [MEM_ADDR_WIDTH-1:0] ddr_mem_addr;
-    logic ddr_mem_clk;
-    logic [MEM_DATA_WIDTH-1:0] ddr_mem_din;
-    logic [MEM_DATA_WIDTH-1:0] ddr_mem_dout;
-    logic ddr_mem_en;
-    logic ddr_mem_rst;
-    logic [3:0] ddr_mem_we;
+    vit_ddr_if u_vit_ddr_if ();
 
     memory_sim #(
         .DATA_WIDTH(MEM_DATA_WIDTH),
         .DEPTH(MEM_DEPTH)
     ) ddr_memory (
-        .byte_addr(ddr_mem_addr),
-        .clk(ddr_mem_clk),
-        .rst(ddr_mem_rst),
-        .en(ddr_mem_en),
-        .we(ddr_mem_we[0]),
-        .din(ddr_mem_din),
-        .dout(ddr_mem_dout)
+        .byte_addr(u_vit_ddr_if.ddr_mem_addr),
+        .clk(u_vit_ddr_if.ddr_mem_clk),
+        .rst(u_vit_ddr_if.ddr_mem_rst),
+        .en(u_vit_ddr_if.ddr_mem_en),
+        .we(u_vit_ddr_if.ddr_mem_we[0]),
+        .din(u_vit_ddr_if.ddr_mem_din),
+        .dout(u_vit_ddr_if.ddr_mem_dout)
     );
 
     clock_gen u_clock_gen (
@@ -91,18 +81,19 @@ module top();
         .S00_AXI_0_wvalid             (u_vit_axi4_if.wvalid),
         .clk_100MHz                   (clk),
         .reset_rtl_0                  (reset),
-        .ddr_mem_addr                 (ddr_mem_addr),
-        .ddr_mem_clk                  (ddr_mem_clk),
-        .ddr_mem_din                  (ddr_mem_din),
-        .ddr_mem_dout                 (ddr_mem_dout),
-        .ddr_mem_en                   (ddr_mem_en),
-        .ddr_mem_rst                  (ddr_mem_rst),
-        .ddr_mem_we                   (ddr_mem_we)
+        .ddr_mem_addr                 (u_vit_ddr_if.ddr_mem_addr),
+        .ddr_mem_clk                  (u_vit_ddr_if.ddr_mem_clk),
+        .ddr_mem_din                  (u_vit_ddr_if.ddr_mem_din),
+        .ddr_mem_dout                 (u_vit_ddr_if.ddr_mem_dout),
+        .ddr_mem_en                   (u_vit_ddr_if.ddr_mem_en),
+        .ddr_mem_rst                  (u_vit_ddr_if.ddr_mem_rst),
+        .ddr_mem_we                   (u_vit_ddr_if.ddr_mem_we)
     );
     
 
     initial begin
         uvm_config_db#(virtual vit_axi4_if)::set(uvm_root::get(), "*", "m_vit_axi4_vif", u_vit_axi4_if);
+        uvm_config_db#(virtual vit_ddr_if)::set(uvm_root::get(), "*", "m_vit_ddr_vif", u_vit_ddr_if);
         run_test("vit_test");
     end
 

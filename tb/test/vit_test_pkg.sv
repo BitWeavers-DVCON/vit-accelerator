@@ -1,6 +1,7 @@
 package vit_test_pkg;
     import uvm_pkg::*;
     `include "uvm_macros.svh"
+    import vit_ddr_pkg::*;
 
     `include "vit_global_configs.svh"
 
