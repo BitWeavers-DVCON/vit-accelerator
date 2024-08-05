@@ -12,10 +12,12 @@ class vit_config_seq extends uvm_sequence#(vit_axi4_item);
 
     // Sequence body
     virtual task body();
-        vit_axi4_sequence seq = vit_axi4_sequence::type_id::create("seq");
+        vit_axi4_item req_item, rsp_item;
+        req_item = vit_axi4_item::type_id::create("req_item");
+        rsp_item = vit_axi4_item::type_id::create("rsp_item");
 
         // Set the configuration registers
-        seq.init(VIT_ACC_BASE_ADDR + 4, '{
+        req_item.init(VIT_ACC_BASE_ADDR + 4, WRITE, '{
                 CONFIG_01,
                 CONFIG_02,
                 CONFIG_03,
@@ -32,11 +34,21 @@ class vit_config_seq extends uvm_sequence#(vit_axi4_item);
                 CONFIG_14,
                 CONFIG_15
             });
-        seq.start(m_sequencer, this);
+        start_item(req_item);
+        finish_item(req_item);
 
         // Start the accelerator
-        seq.init(VIT_ACC_BASE_ADDR, '{32'h1});
-        seq.start(m_sequencer, this);
+        req_item.init(VIT_ACC_BASE_ADDR, WRITE, '{32'h1});
+        start_item(req_item);
+        finish_item(req_item);
+
+        // Wait for the accelerator to finish
+        do begin
+            req_item.init(VIT_ACC_BASE_ADDR, READ);
+            start_item(req_item);
+            finish_item(req_item);
+            get_response(rsp_item);
+        end while (rsp_item.m_data[0] != 0);
 
     endtask
 

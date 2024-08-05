@@ -99,6 +99,7 @@ module top();
         .ddr_mem_rst                  (ddr_mem_rst),
         .ddr_mem_we                   (ddr_mem_we)
     );
+    
 
     initial begin
         uvm_config_db#(virtual vit_axi4_if)::set(uvm_root::get(), "*", "m_vit_axi4_vif", u_vit_axi4_if);

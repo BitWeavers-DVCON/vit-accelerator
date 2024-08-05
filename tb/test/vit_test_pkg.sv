@@ -4,6 +4,13 @@ package vit_test_pkg;
 
     `include "vit_config_param.sv"
 
+    typedef enum bit [1:0] {
+        READ = 2'b00,
+        WRITE = 2'b01,
+        READ_INC = 2'b10,
+        WRITE_INC = 2'b11
+    } vit_axi4_type_e;
+
     `include "vit_config_obj.svh"
     `include "axi4_agent/vit_axi4_item.svh"
     `include "axi4_agent/vit_axi4_driver.svh"
