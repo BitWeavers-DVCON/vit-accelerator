@@ -34,11 +34,21 @@ class vit_axi4_driver extends uvm_driver #(vit_axi4_item);
 
             // Get the next item from the sequencer
             seq_item_port.get_next_item(req);
+            $cast(rsp, req);
+            rsp.set_id_info(req);
 
-            m_vit_axi4_vif.drive_axi4_signals(req);
+            if (req.m_type == READ) begin
+                // Drive the read request
+                m_vit_axi4_vif.read(rsp);
+            end
+            else begin
+                // Drive the write request
+                m_vit_axi4_vif.write(req);
+            end
 
             // Send item_done and a response to the sequencer
             seq_item_port.item_done();
+            seq_item_port.put_response(rsp);
         end
     endtask : get_and_drive
 

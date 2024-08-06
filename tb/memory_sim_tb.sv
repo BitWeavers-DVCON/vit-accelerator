@@ -65,6 +65,20 @@ module memory_sim_tb();
 
         #20
         $display("Memory [%d] = %h", ddr_mem_addr>>2, memory_sim.mem[ddr_mem_addr>>2]);
+
+
+        for (int i = 400; i < 1200; i += 4) begin
+            ddr_mem_addr = i;
+            @(posedge clk) #1
+            $display("Memory [%d] = %h", i>>2, ddr_mem_dout);
+        end
+
+
+        for (int i = 100; i < 400; i += 4) begin
+            ddr_mem_addr = i;
+            @(posedge clk) #1
+            $display("Memory [%d] = %h", i>>2, ddr_mem_dout);
+        end
         
         $finish();
     end

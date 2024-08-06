@@ -16,3 +16,6 @@ tb/modelsim.ini
 *.mif
 *.tmp
 
+*.bak
+*.jou
+*.vstf

@@ -5,6 +5,8 @@ class vit_config_seq extends uvm_sequence#(vit_axi4_item);
 
     `uvm_object_utils(vit_config_seq)
 
+    vit_global_configs m_configs = new();
+
     // new - constructor
     function new(string name = "vit_config_seq");
         super.new(name);
@@ -12,31 +14,32 @@ class vit_config_seq extends uvm_sequence#(vit_axi4_item);
 
     // Sequence body
     virtual task body();
-        vit_axi4_sequence seq = vit_axi4_sequence::type_id::create("seq");
+        vit_axi4_item req_item, rsp_item;
+        req_item = vit_axi4_item::type_id::create("req_item");
+        rsp_item = vit_axi4_item::type_id::create("rsp_item");
 
         // Set the configuration registers
-        seq.init(VIT_ACC_BASE_ADDR + 4, '{
-                CONFIG_01,
-                CONFIG_02,
-                CONFIG_03,
-                CONFIG_04,
-                CONFIG_05,
-                CONFIG_06,
-                CONFIG_07,
-                CONFIG_08,
-                CONFIG_09,
-                CONFIG_10,
-                CONFIG_11,
-                CONFIG_12,
-                CONFIG_13,
-                CONFIG_14,
-                CONFIG_15
+        req_item.init(m_configs.vit_acc_base_addr + 4, WRITE, '{
+                m_configs.mem_d_rd_start_addr,
+                m_configs.mem_d_wr_start_addr,
+                m_configs.mem_b_start_addr,
+                m_configs.mem_w_start_addr
             });
-        seq.start(m_sequencer, this);
+        start_item(req_item);
+        finish_item(req_item);
 
         // Start the accelerator
-        seq.init(VIT_ACC_BASE_ADDR, '{32'h1});
-        seq.start(m_sequencer, this);
+        req_item.init(m_configs.vit_acc_base_addr, WRITE, '{32'h1});
+        start_item(req_item);
+        finish_item(req_item);
+
+        // Wait for the accelerator to finish
+        do begin
+            req_item.init(m_configs.vit_acc_base_addr, READ);
+            start_item(req_item);
+            finish_item(req_item);
+            get_response(rsp_item);
+        end while (rsp_item.m_data[0] != 0);
 
     endtask
 

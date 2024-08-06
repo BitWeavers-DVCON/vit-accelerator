@@ -23,7 +23,6 @@ class vit_test extends vit_base_test;
             seq = vit_config_seq::type_id::create("seq");
             phase.raise_objection(this);
             seq.start(m_env.m_vit_agent.m_sequencer);
-            #8000000ns;
             phase.drop_objection(this);
         end
     endtask

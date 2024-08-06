@@ -120,4 +120,5 @@
 ../ip/quantization-modules/rtl/rounded_right_shift.sv
 ../ip/quantization-modules/rtl/single_post_quant_relu.sv
 ../ip/utils/memory.sv
+../tb/memory_sim.sv
 

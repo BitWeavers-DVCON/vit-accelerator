@@ -7,18 +7,17 @@ class vit_axi4_item extends uvm_sequence_item;
 
     bit             [31:0]                  m_addr;
     bit             [31:0]                  m_data[$];
+    vit_axi4_type_e                         m_type;
 
     function new (string name = "vit_axi4_item");
         super.new(name);
     endfunction : new
 
-    function void push_address(bit [31:0] addr = 32'h0);
-        m_addr = addr;
-    endfunction : push_address
-
-    function void push_data(bit [31:0] data);
-        m_data.push_back(data);
-    endfunction : push_data
+    function void init(bit [31:0] m_addr = 32'h0, vit_axi4_type_e m_type = READ, bit [31:0] m_data[] = '{});
+        this.m_addr = m_addr;
+        this.m_type = m_type;
+        this.m_data = m_data;
+    endfunction : init
 
     // HINT UVM field macros don't work with unions and structs, you may have to override vit_axi4_item.do_copy().
     virtual function void do_copy(uvm_object rhs);
@@ -32,6 +31,7 @@ class vit_axi4_item extends uvm_sequence_item;
         super.do_copy(rhs);
         m_addr = rhs_.m_addr;
         m_data = rhs_.m_data;
+        m_type = rhs_.m_type;
     endfunction : do_copy
 
     // HINT UVM field macros don't work with unions and structs, you may have to override vit_axi4_item.do_pack().
@@ -54,6 +54,7 @@ class vit_axi4_item extends uvm_sequence_item;
         s = super.convert2string();
 
         $sformat(s, "%s\n addr \t%0h\n", s, m_addr);
+        $sformat(s, "%s type \t%0s\n", s, m_type.name());
         // For an array we need to iterate through the values:
         foreach(m_data[i]) begin
             $sformat(s, "%s data[%0d] \t%0h\n", s, i, m_data[i]);
