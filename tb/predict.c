@@ -31,8 +31,6 @@ int32_t rounding_right_shift(int32_t x, int exponent) {
 void convert_fixed_point(double m, int bits, int32_t* m0, int* n) {
     int exp;
     double m0_double = frexp(m, &exp);
-    // printf("m0_double: %f\n", m0_double);
-    // printf("%f, %f\n", m0_double * (uint32_t)(1 << bits), round(m0_double * (uint32_t)(1 << bits)));
     *m0 = (int32_t)round(m0_double * (uint32_t)(1 << bits));
     *n = -exp;
 }
@@ -46,7 +44,6 @@ void quant_matmul(int8_t* inputs, int8_t* weights, int32_t* biases,
     int32_t m0;
     int n;
     convert_fixed_point(inp_q_scale * w_q_scale / out_q_scale, 31, &m0, &n);
-    printf("m0: %d, n: %d\n", m0, n);
 
     int16_t* z_inputs = (int16_t*)malloc(input_size * sizeof(int16_t));
     int16_t* z_weights = (int16_t*)malloc(input_size * output_size * sizeof(int16_t));
@@ -88,7 +85,7 @@ size_t load_npy(const char* filename, void* data, size_t size) {
         exit(1);
     }
     
-    // Skip the header (this is a simplified approach)
+    // Skip the header
     fseek(file, 128, SEEK_SET);
     
     // Read the data
@@ -103,18 +100,18 @@ size_t load_npy(const char* filename, void* data, size_t size) {
 }
 
 extern int calculate_layer(char idx) {
-    int input_size = 16384; // 256
+    int input_size = 16384; 
 
-    size_t w1_size = 33554432; // 16384
-    size_t b1_size = 2048; // 64
-    size_t l1_out_size = 2048; // 64
+    size_t w1_size = 33554432; 
+    size_t b1_size = 2048; 
+    size_t l1_out_size = 2048; 
 
-    size_t w2_size = 2097152; // 2048
-    size_t b2_size = 1024; // 32
-    size_t l2_out_size = 1024; // 32
+    size_t w2_size = 2097152; 
+    size_t b2_size = 1024; 
+    size_t l2_out_size = 1024; 
 
-    size_t w3_size = 2048; // 64 
-    size_t b3_size = 2; // 2
+    size_t w3_size = 2048; 
+    size_t b3_size = 2;
 
     int output_size = 2;
 
@@ -186,40 +183,11 @@ extern int calculate_layer(char idx) {
     load_npy(w1_path, w1, w1_size * sizeof(int8_t));
     load_npy(b1_path, b1, b1_size * sizeof(int32_t));
 
-    // load_npy("./testmodel_bias/l1_out.npy", l1_out, l1_out_size * sizeof(int8_t));
     load_npy(w2_path, w2, w2_size * sizeof(int8_t));
     load_npy(b2_path, b2, b2_size * sizeof(int32_t));
 
-    // load_npy("./testmodel_bias/l2_out.npy", l2_out, l2_out_size * sizeof(int8_t));
     load_npy(w3_path, w3, w3_size * sizeof(int8_t));
     load_npy(b3_path, b3, b3_size * sizeof(int32_t));
-
-    // printf("Read %zu bytes for w3 (expected %zu)\n", w3_read, w3_size * sizeof(int8_t));
-    // printf("Read %zu bytes for b3 (expected %zu)\n", b3_read, b3_size * sizeof(int32_t));
-
-    // // Print l2_out values
-    // printf("l2_out values:\n");
-    // for (int i = 0; i < l2_out_size; i++) {
-    //     printf("%d ", l2_out[i]);
-    //     if ((i + 1) % 16 == 0) printf("\n");
-    // }
-    // printf("\n\n");
-
-    // // Print w3 values
-    // printf("w3 values:\n");
-    // for (int i = 0; i < w3_size; i++) {
-    //     printf("%d ", w3[i]);
-    //     if ((i + 1) % 16 == 0) printf("\n");
-    // }
-    // printf("\n...\n");
-
-    // // Print b3 values
-    // printf("b3 values:\n");
-    // for (int i = 0; i < b3_size; i++) {
-    //     printf("%d ", b3[i]);
-    //     if ((i + 1) % 8 == 0) printf("\n");
-    // }
-    // printf("\n\n");
 
     double inp_q_scale = 0.012684423476457596;
     int8_t inp_q_zero_point = 1;
@@ -270,16 +238,10 @@ extern int calculate_layer(char idx) {
     }
     fclose(fptr);
 
-    // // Print l3_res
-    // printf("l3_res values:\n");
-    // for (int i = 0; i < output_size; i++) {
-    //     printf("%d ", l3_res[i]);
-    //     if ((i + 1) % 16 == 0) printf("\n");
-    // }
-    // printf("\n");
+    // provide result as an aggregated 32 bit value
+    int res = (int)(l3_res[0] | (l3_res[1] << 8));
 
     // Free allocated memory
-    int res = (int)(l3_res[0] | (l3_res[1] << 8));
     free(l2_out);
     free(w3);
     free(b3);
