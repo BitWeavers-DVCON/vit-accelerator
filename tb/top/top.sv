@@ -14,6 +14,10 @@ module top();
     memory_sim #(
         .DATA_WIDTH(MEM_DATA_WIDTH),
         .DEPTH(MEM_DEPTH)
+        .WB_MEM_DEPTH(WB_MEM_DEPTH),
+        .DATA_MEM_DEPTH(DATA_MEM_DEPTH),
+        .WB_FILE(WB_FILE),
+        .DATA_FILE(DATA_FILE)
     ) ddr_memory (
         .byte_addr(u_vit_ddr_if.ddr_mem_addr),
         .clk(u_vit_ddr_if.ddr_mem_clk),

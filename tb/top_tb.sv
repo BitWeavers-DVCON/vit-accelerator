@@ -10,6 +10,10 @@ module top_tb();
     localparam MEM_DEPTH = 16777216;
     localparam MEM_DATA_WIDTH = MEM_WIDTH * DATA_WIDTH;
     localparam MEM_ADDR_WIDTH = $clog2(MEM_DEPTH * MEM_WIDTH);
+    localparam WB_MEM_DEPTH = 8916482;
+    localparam DATA_MEM_DEPTH = 4096000;
+    localparam string WB_FILE = "../../../../../init_files/vit_full_weight_data.mem";
+    localparam string DATA_FILE = "../../../../../init_files/vit_full_vector_data.mem";
 
     logic clk_100MHz;
     logic reset_rtl_0;
@@ -34,7 +38,11 @@ module top_tb();
 
     memory_sim #(
         .DATA_WIDTH(MEM_DATA_WIDTH),
-        .DEPTH(MEM_DEPTH)
+        .DEPTH(MEM_DEPTH),
+        .WB_MEM_DEPTH(WB_MEM_DEPTH),
+        .DATA_MEM_DEPTH(DATA_MEM_DEPTH),
+        .WB_FILE(WB_FILE),
+        .DATA_FILE(DATA_FILE)
     ) ddr_memory (
         .byte_addr(ddr_mem_addr),
         .clk(ddr_mem_clk),
@@ -72,10 +80,10 @@ module top_tb();
 
         #1000;
 
-        mem_d_rd_start_addr = 0;
-        mem_d_wr_start_addr = 32'd8920578;
-        mem_b_start_addr = 32'd4096;
-        mem_w_start_addr = 32'd7170;
+        mem_d_rd_start_addr = WB_MEM_DEPTH;
+        mem_d_wr_start_addr = WB_MEM_DEPTH + DATA_MEM_DEPTH;
+        mem_b_start_addr = 32'd0;
+        mem_w_start_addr = 32'd3074;
 
         data[0] = mem_d_rd_start_addr;
         data[1] = mem_d_wr_start_addr;

@@ -3,3 +3,7 @@ localparam DATA_WIDTH   = 8;
 localparam MEM_DEPTH    = 16777216;
 localparam MEM_DATA_WIDTH = MEM_WIDTH * DATA_WIDTH;
 localparam MEM_ADDR_WIDTH = $clog2(MEM_DEPTH * MEM_WIDTH);
+localparam WB_MEM_DEPTH = 8916482;
+localparam DATA_MEM_DEPTH = 4096000;
+localparam string WB_FILE = "../../../../../init_files/vit_full_weight_data.mem";
+localparam string DATA_FILE = "../../../../../init_files/vit_full_vector_data.mem";
