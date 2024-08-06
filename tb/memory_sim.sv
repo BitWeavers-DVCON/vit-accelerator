@@ -33,10 +33,8 @@ module memory_sim #(
     logic [ADDR_WIDTH-2-1:0] data_cur_addr = 0;
 
     initial begin
-        fd = $fopen("../../../../../init_files/vit_full_mem_data.mem", "r");
-        
-        fd_wb = $fopen("../../../../../tb/mem_files/weight_bias.mem", "r");
-        fd_data = $fopen("../../../../../tb/mem_files/data.mem", "r");
+        fd_wb = $fopen("../../../../../init_files/vit_full_weight_data.mem", "r");
+        fd_data = $fopen("../../../../../init_files/vit_full_vector_data.mem", "r");
     end
 	
 	always @(posedge clk) begin	
