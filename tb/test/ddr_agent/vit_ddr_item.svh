@@ -54,7 +54,7 @@ class vit_ddr_item extends uvm_sequence_item;
         string s;
         s = super.convert2string();
 
-        $sformat(s, "%s\n result \t%0h\n", s, result);
+        $sformat(s, "%s\n result \t%0h\n", s, result[15:0]);
         return s;
     endfunction: convert2string
 

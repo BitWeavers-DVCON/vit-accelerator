@@ -37,7 +37,7 @@ class vit_scoreboard extends uvm_scoreboard;
             m_dut_fifo.get(dut_item);
             m_pred_fifo.get(pred_item);
 
-            if(dut_item.result != pred_item.result) begin
+            if(!dut_item.compare(pred_item)) begin
                 `uvm_error(get_full_name(), $sformatf("Mismatch: DUT: %s, Pred: %s", dut_item.convert2string(), pred_item.convert2string()));
             end else begin
                 `uvm_info(get_full_name(), $sformatf("Match: DUT: %s, Pred: %s", dut_item.convert2string(), pred_item.convert2string()), UVM_MEDIUM);
