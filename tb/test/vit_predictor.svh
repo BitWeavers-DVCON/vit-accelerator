@@ -26,14 +26,14 @@ class vit_predictor extends uvm_subscriber #(vit_ddr_item);
     endfunction: build_phase
 
     virtual function void write(vit_ddr_item t);
-        $cast(req_item, t.clone());
+        $cast(req_item, t.clone()); // Clone the input item
 
         rsp_item.result = calculate_layer(idx);
 
-        $cast(rsp_clone, rsp_item.clone());
-        m_pred_item_port.write(rsp_clone);
+        $cast(rsp_clone, rsp_item.clone()); // Clone the response item
+        m_pred_item_port.write(rsp_clone); // Write the response item to the analysis port
 
-        idx = idx + 1;
+        idx = idx + 1; // Increment the index
     endfunction: write
 
 endclass: vit_predictor

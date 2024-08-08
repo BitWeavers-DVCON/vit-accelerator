@@ -5,7 +5,7 @@ module clock_gen(
         reset
     );
 
-    localparam      CLK_PERIOD          = 5;
+    localparam      CLK_PERIOD          = 10;
 
     output logic    clk;
     output logic    reset;

@@ -22,7 +22,7 @@ class vit_test extends vit_base_test;
             vit_config_seq seq;
             seq = vit_config_seq::type_id::create("seq");
             phase.raise_objection(this);
-            for (int i = 0; i < 2; i++) begin
+            for (int i = 0; i < 3; i++) begin
                 seq.start(m_env.m_vit_agent.m_sequencer);
                 seq.m_configs.mem_d_rd_start_addr = seq.m_configs.mem_d_rd_start_addr + seq.m_configs.mem_d_rd_start_addr_offset;
             end
