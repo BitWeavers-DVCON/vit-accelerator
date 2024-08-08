@@ -77,6 +77,8 @@ module controller_top #(
     localparam INTERM_WIDTH = 32; // of MV or MM multipliers
     localparam EXP_WIDTH = $clog2(INTERM_WIDTH);
 
+    /* Layer configurations - fixed for the accelerator */
+
     localparam NUM_1D_DENSE_LAYERS = 3;   
     
     // Dimensions of vectors for the 1D dense layers from 1st to last

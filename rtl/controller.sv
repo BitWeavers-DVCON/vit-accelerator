@@ -221,19 +221,18 @@ module controller #(
     // States
     enum logic [3:0] {
         IDLE,
-        FETCH_D,
-        FETCH_B,
-        FETCH_W,
-        FETCH_WAIT_DONE,
-        SET_ADDR,
-        MV_WAIT_READY,
-        MV_CONFIG,
-        MV_WAIT_DONE,
-        POSTQ_WAIT_READY,
-        POSTQ_CONFIG,
-        POSTQ_WAIT_DONE,
-        WRITE_D,
-        WRITE_WAIT_DONE
+        FETCH_D,    // Start fetching data
+        FETCH_B,    // Start fetching biases
+        FETCH_W,    // Wait until bias fetching is done
+        SET_ADDR,   // Set BRAM base addresses
+        MV_WAIT_READY,  // Wait until MV multiplier is ready
+        MV_CONFIG,      // Give configs to MV multiplier
+        MV_WAIT_DONE,   // Wait until multiplication is done
+        POSTQ_WAIT_READY,   // Wait until post quantization module is ready
+        POSTQ_CONFIG,       // Give configs to post quantization
+        POSTQ_WAIT_DONE,    // Wait until post quantization is done
+        WRITE_D,            // Write final output to memory
+        WRITE_WAIT_DONE     // Wait until write is done
     } state, next_state;
 
     // Start signal
@@ -459,6 +458,7 @@ module controller #(
                     weight_left_counter <= TOTAL_1D_WEIGHT_BYTES;
                     fetch_weight_start <= 0;
                     
+                    // Save external configurations (memory base addresses)
                     if (start) begin
                         mem_d_rd_start_addr <= ext_config[1];
                         mem_d_wr_start_addr <= ext_config[2];
