@@ -239,7 +239,7 @@ extern int calculate_layer(char idx) {
     fclose(fptr);
 
     // provide result as an aggregated 32 bit value
-    int res = (int)(l3_res[0] | (l3_res[1] << 8));
+    int res = (0xffff)&(unsigned int)((l3_res[0] & 0xff) | (l3_res[1] & 0xff) << 8);
 
     // Free allocated memory
     free(l2_out);
