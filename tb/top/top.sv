@@ -13,7 +13,7 @@ module top();
 
     memory_sim #(
         .DATA_WIDTH(MEM_DATA_WIDTH),
-        .DEPTH(MEM_DEPTH)
+        .DEPTH(MEM_DEPTH),
         .WB_MEM_DEPTH(WB_MEM_DEPTH),
         .DATA_MEM_DEPTH(DATA_MEM_DEPTH),
         .WB_FILE(WB_FILE),

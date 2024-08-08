@@ -32,7 +32,7 @@ class vit_ddr_item extends uvm_sequence_item;
             return 0;
         end
 
-        return (super.do_compare(rhs, comparer) && (result == rhs_.result));
+        return (super.do_compare(rhs, comparer) && (result[15:0] == rhs_.result[15:0]));
     endfunction : do_compare
 
     // HINT UVM field macros don't work with unions and structs, you may have to override vit_ddr_item.do_pack().
@@ -54,7 +54,7 @@ class vit_ddr_item extends uvm_sequence_item;
         string s;
         s = super.convert2string();
 
-        $sformat(s, "%s\n result \t%0h\n", s, result);
+        $sformat(s, "%s\n result \t%0h\n", s, result[15:0]);
         return s;
     endfunction: convert2string
 

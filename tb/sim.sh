@@ -19,7 +19,7 @@ build_rtl_vhdl(){
 }
 
 build_rtl_verilog(){
-    vlog -incr $XILINX_GLBL_PATH -f rtl_verilog.f >> build.log
+    vlog -incr $XILINX_GLBL_PATH +cover -fsmdebug -f rtl_verilog.f >> build.log
     if [ $? -eq 0 ]; then
         echo "RTL Verilog build successful"
     else
@@ -29,7 +29,7 @@ build_rtl_verilog(){
 }
 
 build_sim(){
-    vlog -incr -f sim.f >> build.log
+    vlog -incr +cover -fsmdebug -f sim.f >> build.log
     if [ $? -eq 0 ]; then
         echo "Simulation build successful"
     else
@@ -47,7 +47,7 @@ if [ "$1" == "d" ]; then
     build_rtl_verilog
     build_sim
 
-    vsim -voptargs="+acc" -c +UVM_TESTNAME="$TESTNAME" $LIBS\
+    vsim -voptargs="+acc" -c -fsmdebug -coverage +UVM_TESTNAME="$TESTNAME" $LIBS\
         -lib work work.top work.glbl\
         -do "view wave"\
         -do "view structure"\
@@ -61,6 +61,8 @@ elif [ "$1" == "c" ]; then
     echo "Cleaning"
     rm -rf work
     rm -rf *.mif
+    rm -rf *.log
+    rm -rf log.txt
 else
     echo "Invalid option"
     exit 1

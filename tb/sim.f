@@ -6,5 +6,6 @@ test/ddr_agent/vit_ddr_if.sv
 test/vit_test_pkg.sv
 test/axi4_agent/vit_axi4_if.sv
 
+predict.c
 
 top/top.sv
