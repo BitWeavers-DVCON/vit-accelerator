@@ -25,3 +25,4 @@ tb/vitmodel/nppy2txt.py
 python_test_data/nppy2txt.py
 tb/verilator_test.sv
 tb/vitmodel/txt/
+hw_2018/
