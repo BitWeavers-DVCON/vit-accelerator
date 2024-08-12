@@ -19,3 +19,9 @@ tb/modelsim.ini
 *.bak
 *.jou
 *.vstf
+python_test_data/outputs/
+tb/vitmodel/get_len.py
+tb/vitmodel/nppy2txt.py
+python_test_data/nppy2txt.py
+tb/verilator_test.sv
+tb/vitmodel/txt/
