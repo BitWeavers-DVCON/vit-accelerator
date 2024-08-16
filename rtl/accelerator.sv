@@ -81,17 +81,30 @@ module accelerator(
     //////////////////////////////////////////////////////////////////////////////////
     // Local parameters
     //////////////////////////////////////////////////////////////////////////////////
-    localparam  D_BRAM_WIDTH        = 64;
-    localparam  D_BRAM_DEPTH        = 512;
-    localparam  W_BRAM_WIDTH        = 64;
-    localparam  W_BRAM_DEPTH        = 16384;
-    localparam  P_BRAM_WIDTH        = 4;
-    localparam  P_BRAM_DEPTH        = 1024;
-    localparam  CONFIG_WIDTH        = 32;
-    localparam  MEM_ADDR_WIDTH      = 32;
-    localparam  MEM_BASE_ADDR       = 32'hC4000000;
-    localparam  DATA_BASE_ADDR      = 32'hC0000000;
-    localparam  WEIGHT_BASE_ADDR    = 32'hC2000000;
+    localparam  D_BRAM_WIDTH            = 64;
+    localparam  D_BRAM_DEPTH            = 512;
+    localparam  W_BRAM_WIDTH            = 64;
+    localparam  W_BRAM_DEPTH            = 16384;
+    localparam  P_BRAM_WIDTH            = 4;
+    localparam  P_BRAM_DEPTH            = 1024;
+    localparam  CONFIG_WIDTH            = 32;
+    localparam  MEM_ADDR_WIDTH          = 32;
+    localparam  MEM_BASE_ADDR           = 32'hC4000000;
+    localparam  DATA_BASE_ADDR          = 32'hC0000000;
+    localparam  WEIGHT_BASE_ADDR        = 32'hC2000000;
+
+    localparam  INPUT_WIDTH             = 8;
+    localparam  VECTOR_LEN              = 64;
+    localparam  VECTOR_LEN_CNT_WIDTH    = 16;
+    localparam  VECTOR_BLK_CNT_WIDTH    = 16;
+    localparam  OUTPUT_WIDTH            = 32;
+    localparam  TMP_BRAM_ADDR_WIDTH     = 10;
+    localparam  TMP_BRAM_DATA_WIDTH     = 128;
+    localparam  DATA_BRAM_ADDR_WIDTH    = 9;
+    localparam  WEIGHT_BRAM_ADDR_WIDTH  = 14;
+
+    localparam  PQ_INPUT_WIDTH          = 32;
+    localparam  PQ_OUTPUT_WIDTH         = 8;
 
     //////////////////////////////////////////////////////////////////////////////////
     // I/O Ports
@@ -205,7 +218,7 @@ module accelerator(
     logic                                           p_bram_wr_sel_mv;
     logic                                           w_bram_rd_sel_mv;
     logic                                           d_bram_sel_mv;
-    logic   [$clog2(W_BRAM_WIDTH * W_BRAM_DEPTH) - 1:0]   w_byte_addra;
+    logic   [$clog2(W_BRAM_WIDTH*W_BRAM_DEPTH)-1:0] w_byte_addra;
     logic                                           w_byte_ena;
 
     logic                                           cdma_introut;
@@ -236,6 +249,7 @@ module accelerator(
     logic   [1:0]                                   m_axi_cdma_arburst;
     logic   [2:0]                                   m_axi_cdma_arprot;
     logic   [3:0]                                   m_axi_cdma_arcache;
+    logic                                           m_axi_cdma_arready;
     logic                                           m_axi_cdma_rready;
     logic                                           m_axi_cdma_rvalid;
     logic   [31:0]                                  m_axi_cdma_rdata;
@@ -257,6 +271,113 @@ module accelerator(
     logic                                           m_axi_cdma_bready;
     logic                                           m_axi_cdma_bvalid;
     logic   [1:0]                                   m_axi_cdma_bresp;
+
+    logic   [191:0]                                 m_axi_awaddr;
+    logic   [23:0]                                  m_axi_awlen;
+    logic   [8:0]                                   m_axi_awsize;
+    logic   [5:0]                                   m_axi_awburst;
+    logic   [2:0]                                   m_axi_awlock;
+    logic   [11:0]                                  m_axi_awcache;
+    logic   [8:0]                                   m_axi_awprot;
+    logic   [11:0]                                  m_axi_awregion;
+    logic   [11:0]                                  m_axi_awqos;
+    logic   [2:0]                                   m_axi_awvalid;
+    logic   [2:0]                                   m_axi_awready;
+    logic   [95:0]                                  m_axi_wdata;
+    logic   [11:0]                                  m_axi_wstrb;
+    logic   [2:0]                                   m_axi_wlast;
+    logic   [2:0]                                   m_axi_wvalid;
+    logic   [2:0]                                   m_axi_wready;
+    logic   [5:0]                                   m_axi_bresp;
+    logic   [2:0]                                   m_axi_bvalid;
+    logic   [2:0]                                   m_axi_bready;
+    logic   [191:0]                                 m_axi_araddr;
+    logic   [23:0]                                  m_axi_arlen;
+    logic   [8:0]                                   m_axi_arsize;
+    logic   [5:0]                                   m_axi_arburst;
+    logic   [2:0]                                   m_axi_arlock;
+    logic   [11:0]                                  m_axi_arcache;
+    logic   [8:0]                                   m_axi_arprot;
+    logic   [11:0]                                  m_axi_arregion;
+    logic   [11:0]                                  m_axi_arqos;
+    logic   [2:0]                                   m_axi_arvalid;
+    logic   [2:0]                                   m_axi_arready;
+    logic   [95:0]                                  m_axi_rdata;
+    logic   [5:0]                                   m_axi_rresp;
+    logic   [2:0]                                   m_axi_rlast;
+    logic   [2:0]                                   m_axi_rvalid;
+    logic   [2:0]                                   m_axi_rready;
+
+    logic   [VECTOR_LEN-1:0][INPUT_WIDTH-1:0]       i_input_data;
+    logic   [VECTOR_LEN-1:0][INPUT_WIDTH-1:0]       i_weights_data;
+    logic   [TMP_BRAM_ADDR_WIDTH-1:0]               o_output_bram_addra;
+    logic   [TMP_BRAM_DATA_WIDTH-1:0]               o_output_bram_dina;
+    logic                                           o_output_bram_ena;
+    logic                                           o_output_bram_wea;
+    logic   [TMP_BRAM_ADDR_WIDTH-1:0]               o_output_bram_addrb;
+    logic   [TMP_BRAM_DATA_WIDTH-1:0]               i_output_bram_doutb;
+    logic                                           o_output_bram_enb;
+    logic   [DATA_BRAM_ADDR_WIDTH-1:0]              o_data_bram_rd_addr;
+    logic                                           o_data_bram_en;
+    logic   [WEIGHT_BRAM_ADDR_WIDTH-1:0]            o_weights_bram_rd_addr;
+    logic                                           o_weights_bram_en;
+
+    logic   [$clog2(P_BRAM_DEPTH) - 1:0]            pq_d_addr;
+    logic   [P_BRAM_WIDTH-1:0][PQ_INPUT_WIDTH-1:0]  pq_d_din;
+    logic                                           pq_d_en;
+    logic   [$clog2(D_BRAM_DEPTH) - 1:0]            pq_o_addr;
+    logic   [D_BRAM_WIDTH-1:0][PQ_OUTPUT_WIDTH-1:0] pq_o_dout;
+    logic                                           pq_o_we;
+    logic                                           pq_o_en;
+
+    //////////////////////////////////////////////////////////////////////////////////
+    // Assignments
+    //////////////////////////////////////////////////////////////////////////////////
+    assign m_axi_gmem_AWVALID           = m_axi_awvalid[2];
+    assign m_axi_awready[2]             = m_axi_gmem_AWREADY;
+    assign m_axi_gmem_AWADDR            = m_axi_awaddr[191:128];
+    assign m_axi_gmem_AWID              = 0;
+    assign m_axi_gmem_AWLEN             = m_axi_awlen[23:16];
+    assign m_axi_gmem_AWSIZE            = m_axi_awsize[8:6];
+    assign m_axi_gmem_AWBURST           = m_axi_awburst[5:4];
+    assign m_axi_gmem_AWLOCK            = m_axi_awlock[2];
+    assign m_axi_gmem_AWCACHE           = m_axi_awcache[11:8];
+    assign m_axi_gmem_AWPROT            = m_axi_awprot[8:6];
+    assign m_axi_gmem_AWQOS             = m_axi_awqos[11:8];
+    assign m_axi_gmem_AWREGION          = m_axi_awregion[11:8];
+    assign m_axi_gmem_AWUSER            = 0;
+
+    assign m_axi_gmem_WVALID            = m_axi_wvalid[2];
+    assign m_axi_wready[2]              = m_axi_gmem_WREADY;
+    assign m_axi_gmem_WDATA             = m_axi_wdata[95:64];
+    assign m_axi_gmem_WSTRB             = m_axi_wstrb[11:8];
+    assign m_axi_gmem_WLAST             = m_axi_wlast[2];
+    assign m_axi_gmem_WID               = 0;
+    assign m_axi_gmem_WUSER             = 0;
+
+    assign m_axi_gmem_ARVALID           = m_axi_arvalid[2];
+    assign m_axi_arready[2]             = m_axi_gmem_ARREADY;
+    assign m_axi_gmem_ARADDR            = m_axi_araddr[191:128];
+    assign m_axi_gmem_ARID              = 0;
+    assign m_axi_gmem_ARLEN             = m_axi_arlen[23:16];
+    assign m_axi_gmem_ARSIZE            = m_axi_arsize[8:6];
+    assign m_axi_gmem_ARBURST           = m_axi_arburst[5:4];
+    assign m_axi_gmem_ARLOCK            = m_axi_arlock[2];
+    assign m_axi_gmem_ARCACHE           = m_axi_arcache[11:8];
+    assign m_axi_gmem_ARPROT            = m_axi_arprot[8:6];
+    assign m_axi_gmem_ARQOS             = m_axi_arqos[11:8];
+    assign m_axi_gmem_ARREGION          = m_axi_arregion[11:8];
+    assign m_axi_gmem_ARUSER            = 0;
+
+    assign m_axi_rvalid[2]              = m_axi_gmem_RVALID;
+    assign m_axi_gmem_RREADY            = m_axi_rready[2];
+    assign m_axi_rdata[95:64]           = m_axi_gmem_RDATA;
+    assign m_axi_rlast[2]               = m_axi_gmem_RLAST;
+    assign m_axi_rresp[5:4]             = m_axi_gmem_RRESP;
+
+    assign m_axi_bvalid[2]              = m_axi_gmem_BVALID;
+    assign m_axi_gmem_BREADY            = m_axi_bready[2];
+    assign m_axi_bresp[5:4]             = m_axi_gmem_BRESP;
 
     //////////////////////////////////////////////////////////////////////////////////
     // Modules
@@ -455,5 +576,149 @@ module accelerator(
         .s_axi_lite_wready (m_axi_lite_wready),
         .s_axi_lite_wvalid (m_axi_lite_wvalid)
     );
+
+
+    // AXI Crossbar
+
+    axi_crossbar_0 u_axi_crossbar_0 (
+        .aclk          (aclk),
+        .aresetn       (aresetn),
+        .m_axi_araddr  (m_axi_araddr),
+        .m_axi_arburst (m_axi_arburst),
+        .m_axi_arcache (m_axi_arcache),
+        .m_axi_arlen   (m_axi_arlen),
+        .m_axi_arlock  (m_axi_arlock),
+        .m_axi_arprot  (m_axi_arprot),
+        .m_axi_arqos   (m_axi_arqos),
+        .m_axi_arready (m_axi_arready),
+        .m_axi_arregion(m_axi_arregion),
+        .m_axi_arsize  (m_axi_arsize),
+        .m_axi_arvalid (m_axi_arvalid),
+        .m_axi_awaddr  (m_axi_awaddr),
+        .m_axi_awburst (m_axi_awburst),
+        .m_axi_awcache (m_axi_awcache),
+        .m_axi_awlen   (m_axi_awlen),
+        .m_axi_awlock  (m_axi_awlock),
+        .m_axi_awprot  (m_axi_awprot),
+        .m_axi_awqos   (m_axi_awqos),
+        .m_axi_awready (m_axi_awready),
+        .m_axi_awregion(m_axi_awregion),
+        .m_axi_awsize  (m_axi_awsize),
+        .m_axi_awvalid (m_axi_awvalid),
+        .m_axi_bready  (m_axi_bready),
+        .m_axi_bresp   (m_axi_bresp),
+        .m_axi_bvalid  (m_axi_bvalid),
+        .m_axi_rdata   (m_axi_rdata),
+        .m_axi_rlast   (m_axi_rlast),
+        .m_axi_rready  (m_axi_rready),
+        .m_axi_rresp   (m_axi_rresp),
+        .m_axi_rvalid  (m_axi_rvalid),
+        .m_axi_wdata   (m_axi_wdata),
+        .m_axi_wlast   (m_axi_wlast),
+        .m_axi_wready  (m_axi_wready),
+        .m_axi_wstrb   (m_axi_wstrb),
+        .m_axi_wvalid  (m_axi_wvalid),
+        .s_axi_araddr  (m_axi_cdma_araddr),
+        .s_axi_arburst (m_axi_cdma_arburst),
+        .s_axi_arcache (m_axi_cdma_arcache),
+        .s_axi_arlen   (m_axi_cdma_arlen),
+        .s_axi_arlock  (),
+        .s_axi_arprot  (m_axi_cdma_arprot),
+        .s_axi_arqos   (),
+        .s_axi_arready (m_axi_cdma_arready),
+        .s_axi_arsize  (m_axi_cdma_arsize),
+        .s_axi_arvalid (m_axi_cdma_arvalid),
+        .s_axi_awaddr  (m_axi_cdma_awaddr),
+        .s_axi_awburst (m_axi_cdma_awburst),
+        .s_axi_awcache (m_axi_cdma_awcache),
+        .s_axi_awlen   (m_axi_cdma_awlen),
+        .s_axi_awlock  (),
+        .s_axi_awprot  (m_axi_cdma_awprot),
+        .s_axi_awqos   (),
+        .s_axi_awready (m_axi_cdma_awready),
+        .s_axi_awsize  (m_axi_cdma_awsize),
+        .s_axi_awvalid (m_axi_cdma_awvalid),
+        .s_axi_bready  (m_axi_cdma_bready),
+        .s_axi_bresp   (m_axi_cdma_bresp),
+        .s_axi_bvalid  (m_axi_cdma_bvalid),
+        .s_axi_rdata   (m_axi_cdma_rdata),
+        .s_axi_rlast   (m_axi_cdma_rlast),
+        .s_axi_rready  (m_axi_cdma_rready),
+        .s_axi_rresp   (m_axi_cdma_rresp),
+        .s_axi_rvalid  (m_axi_cdma_rvalid),
+        .s_axi_wdata   (m_axi_cdma_wdata),
+        .s_axi_wlast   (m_axi_cdma_wlast),
+        .s_axi_wready  (m_axi_cdma_wready),
+        .s_axi_wstrb   (m_axi_cdma_wstrb),
+        .s_axi_wvalid  (m_axi_cdma_wvalid)
+    );
+
+
+    // MV Multiplier
+
+    
+
+    Mv_Multiplier #(
+        .INPUT_WIDTH           (INPUT_WIDTH),
+        .VECTOR_LEN            (VECTOR_LEN),
+        .VECTOR_LEN_CNT_WIDTH  (VECTOR_LEN_CNT_WIDTH),
+        .VECTOR_BLK_CNT_WIDTH  (VECTOR_BLK_CNT_WIDTH),
+        .OUTPUT_WIDTH          (OUTPUT_WIDTH),
+        .TMP_BRAM_ADDR_WIDTH   (TMP_BRAM_ADDR_WIDTH),
+        .TMP_BRAM_DATA_WIDTH   (TMP_BRAM_DATA_WIDTH),
+        .DATA_BRAM_ADDR_WIDTH  (DATA_BRAM_ADDR_WIDTH),
+        .WEIGHT_BRAM_ADDR_WIDTH(WEIGHT_BRAM_ADDR_WIDTH),
+        .CONFIG_LEN            (CONFIG_WIDTH)
+    )
+    u_Mv_Multiplier (
+        .i_clk                 (ap_clk),
+        .i_config              (mv_config),
+        .i_config_valid        (mv_c_valid),
+        .i_input_data          (i_input_data),
+        .i_output_bram_doutb   (i_output_bram_doutb),
+        .i_rstn                (ap_rst_n),
+        .i_stall               (mv_stall),
+        .i_weights_data        (i_weights_data),
+        .o_data_bram_en        (o_data_bram_en),
+        .o_data_bram_rd_addr   (o_data_bram_rd_addr),
+        .o_data_valid          (mv_comp_done),
+        .o_new_in_vector       (mv_vector_done),
+        .o_output_bram_addra   (o_output_bram_addra),
+        .o_output_bram_addrb   (o_output_bram_addrb),
+        .o_output_bram_dina    (o_output_bram_dina),
+        .o_output_bram_ena     (o_output_bram_ena),
+        .o_output_bram_enb     (o_output_bram_enb),
+        .o_output_bram_wea     (o_output_bram_wea),
+        .o_ready               (mv_c_ready),
+        .o_weights_bram_en     (o_weights_bram_en),
+        .o_weights_bram_rd_addr(o_weights_bram_rd_addr)
+    );
+
+
+    // Post Quantizer
+    
+    // multiplier_post_quant_top #(
+    //     .D_BRAM_WIDTH(P_BRAM_WIDTH),
+    //     .D_BRAM_DEPTH(P_BRAM_DEPTH),
+    //     .O_BRAM_WIDTH(D_BRAM_WIDTH),
+    //     .O_BRAM_DEPTH(D_BRAM_DEPTH),
+    //     .CONFIG_WIDTH(CONFIG_WIDTH),
+    //     .INPUT_WIDTH (PQ_INPUT_WIDTH),
+    //     .OUTPUT_WIDTH(PQ_OUTPUT_WIDTH)
+    // )
+    // u_multiplier_post_quant_top (
+    //     .clk      (ap_clk),
+    //     .config_in(postq_config),
+    //     .d_addr   (pq_d_addr),
+    //     .d_din    (pq_d_din),
+    //     .d_en     (pq_d_en),
+    //     .o_addr   (pq_o_addr),
+    //     .o_dout   (pq_o_dout),
+    //     .o_en     (pq_o_en),
+    //     .o_we     (pq_o_we),
+    //     .ready_out(postq_c_ready),
+    //     .rstn     (ap_rst_n),
+    //     .valid_in (postq_c_valid)
+    // );
 
 endmodule
