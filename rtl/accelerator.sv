@@ -106,6 +106,9 @@ module accelerator(
     localparam  PQ_INPUT_WIDTH          = 32;
     localparam  PQ_OUTPUT_WIDTH         = 8;
 
+    localparam  DATA_BRAM_WIDTH         = D_BRAM_WIDTH * 8;
+    localparam  WEIGHT_BRAM_WIDTH       = W_BRAM_WIDTH * 8;
+
     //////////////////////////////////////////////////////////////////////////////////
     // I/O Ports
     //////////////////////////////////////////////////////////////////////////////////
@@ -218,8 +221,6 @@ module accelerator(
     logic                                           p_bram_wr_sel_mv;
     logic                                           w_bram_rd_sel_mv;
     logic                                           d_bram_sel_mv;
-    logic   [$clog2(W_BRAM_WIDTH*W_BRAM_DEPTH)-1:0] w_byte_addra;
-    logic                                           w_byte_ena;
 
     logic                                           cdma_introut;
     logic   [5 : 0]                                 m_axi_lite_awaddr;
@@ -309,13 +310,11 @@ module accelerator(
     logic   [2:0]                                   m_axi_rready;
 
     logic   [VECTOR_LEN-1:0][INPUT_WIDTH-1:0]       i_input_data;
-    logic   [VECTOR_LEN-1:0][INPUT_WIDTH-1:0]       i_weights_data;
     logic   [TMP_BRAM_ADDR_WIDTH-1:0]               o_output_bram_addra;
     logic   [TMP_BRAM_DATA_WIDTH-1:0]               o_output_bram_dina;
     logic                                           o_output_bram_ena;
     logic                                           o_output_bram_wea;
     logic   [TMP_BRAM_ADDR_WIDTH-1:0]               o_output_bram_addrb;
-    logic   [TMP_BRAM_DATA_WIDTH-1:0]               i_output_bram_doutb;
     logic                                           o_output_bram_enb;
     logic   [DATA_BRAM_ADDR_WIDTH-1:0]              o_data_bram_rd_addr;
     logic                                           o_data_bram_en;
@@ -323,12 +322,51 @@ module accelerator(
     logic                                           o_weights_bram_en;
 
     logic   [$clog2(P_BRAM_DEPTH) - 1:0]            pq_d_addr;
-    logic   [P_BRAM_WIDTH-1:0][PQ_INPUT_WIDTH-1:0]  pq_d_din;
     logic                                           pq_d_en;
     logic   [$clog2(D_BRAM_DEPTH) - 1:0]            pq_o_addr;
     logic   [D_BRAM_WIDTH-1:0][PQ_OUTPUT_WIDTH-1:0] pq_o_dout;
     logic                                           pq_o_we;
     logic                                           pq_o_en;
+
+    logic                                           data_bram_rst_a;
+    logic                                           data_bram_clk_a;
+    logic                                           data_bram_en_a;
+    logic   [3:0]                                   data_bram_we_a;
+    logic   [14:0]                                  data_bram_addr_a;
+    logic   [31:0]                                  data_bram_wrdata_a;
+    logic   [31:0]                                  data_bram_rddata_a;
+    logic                                           data_bram_enb;
+    logic   [0:0]                                   data_bram_web;
+    logic   [8:0]                                   data_bram_addrb;
+    logic   [511:0]                                 data_bram_dinb;
+
+    logic                                           weight_bram_rst_a;
+    logic                                           weight_bram_clk_a;
+    logic                                           weight_bram_en_a;
+    logic   [3:0]                                   weight_bram_we_a;
+    logic   [19:0]                                  weight_bram_addr_a;
+    logic   [31:0]                                  weight_bram_wrdata_a;
+    logic   [31:0]                                  weight_bram_rddata_a;
+    logic                                           weight_bram_enb;
+    logic   [0:0]                                   weight_bram_web;
+    logic   [13:0]                                  weight_bram_addrb;
+    logic   [511:0]                                 weight_bram_dinb;
+    logic   [511:0]                                 weight_bram_doutb;
+
+    logic                                           partial_output_bram_ena;
+    logic   [0:0]                                   partial_output_bram_wea;
+    logic   [9:0]                                   partial_output_bram_addra;
+    logic   [127:0]                                 partial_output_bram_dina;
+    logic                                           partial_output_bram_enb;
+    logic   [9:0]                                   partial_output_bram_addrb;
+    logic   [127:0]                                 partial_output_bram_doutb;
+
+    logic   [$clog2(W_BRAM_DEPTH)-1:0]              w2t_o_waddr;
+    logic                                           w2t_o_wen;
+    logic   [$clog2(P_BRAM_DEPTH)-1:0]              w2t_o_taddr;
+    logic   [TMP_BRAM_DATA_WIDTH-1:0]               w2t_o_tdata;
+    logic                                           w2t_o_ten;
+    logic                                           w2t_o_twea;
 
     //////////////////////////////////////////////////////////////////////////////////
     // Assignments
@@ -391,7 +429,7 @@ module accelerator(
         .s00_axi_aclk    (ap_clk),
         .s00_axi_aresetn (ap_rst_n),
 
-        .s00_axi_araddr  (s_axi_control_ARADDR),
+        .s00_axi_araddr  (s_axi_control_ARADDR[5:0]),
         .s00_axi_arburst (2'b01),
         .s00_axi_arcache (4'd3),
         .s00_axi_arid    (),
@@ -405,7 +443,7 @@ module accelerator(
         .s00_axi_aruser  (),
         .s00_axi_arvalid (s_axi_control_ARVALID),
 
-        .s00_axi_awaddr  (s_axi_control_AWADDR),
+        .s00_axi_awaddr  (s_axi_control_AWADDR[5:0]),
         .s00_axi_awburst (2'b01),
         .s00_axi_awcache (4'd3),
         .s00_axi_awid    (),
@@ -483,8 +521,8 @@ module accelerator(
         .postq_config     (postq_config),
         .rstn             (ap_rst_n),
         .w_bram_rd_sel_mv (w_bram_rd_sel_mv),
-        .w_byte_addra     (w_byte_addra),
-        .w_byte_ena       (w_byte_ena)
+        .w_byte_addra     (weight_bram_addr_a),
+        .w_byte_ena       (weight_bram_en_a)
     );
 
 
@@ -581,8 +619,8 @@ module accelerator(
     // AXI Crossbar
 
     axi_crossbar_0 u_axi_crossbar_0 (
-        .aclk          (aclk),
-        .aresetn       (aresetn),
+        .aclk          (ap_clk),
+        .aresetn       (ap_rst_n),
         .m_axi_araddr  (m_axi_araddr),
         .m_axi_arburst (m_axi_arburst),
         .m_axi_arcache (m_axi_arcache),
@@ -653,11 +691,246 @@ module accelerator(
         .s_axi_wvalid  (m_axi_cdma_wvalid)
     );
 
+    
+    // Data BRAM Controller
+    data_bram_ctrl u_data_bram_ctrl (
+        .bram_addr_a  (data_bram_addr_a),
+        .bram_clk_a   (data_bram_clk_a),
+        .bram_en_a    (data_bram_en_a),
+        .bram_rddata_a(data_bram_rddata_a),
+        .bram_rst_a   (data_bram_rst_a),
+        .bram_we_a    (data_bram_we_a),
+        .bram_wrdata_a(data_bram_wrdata_a),
+        .s_axi_aclk   (ap_clk),
+        .s_axi_araddr (m_axi_araddr[63:0]),
+        .s_axi_arburst(m_axi_arburst[1:0]),
+        .s_axi_arcache(m_axi_arcache[3:0]),
+        .s_axi_aresetn(ap_rst_n),
+        .s_axi_arlen  (m_axi_arlen[7:0]),
+        .s_axi_arlock (m_axi_arlock[0]),
+        .s_axi_arprot (m_axi_arprot[2:0]),
+        .s_axi_arready(m_axi_arready[0]),
+        .s_axi_arsize (m_axi_arsize[2:0]),
+        .s_axi_arvalid(m_axi_arvalid[0]),
+        .s_axi_awaddr (m_axi_awaddr[63:0]),
+        .s_axi_awburst(m_axi_awburst[1:0]),
+        .s_axi_awcache(m_axi_awcache[3:0]),
+        .s_axi_awlen  (m_axi_awlen[7:0]),
+        .s_axi_awlock (m_axi_awlock[0]),
+        .s_axi_awprot (m_axi_awprot[2:0]),
+        .s_axi_awready(m_axi_awready[0]),
+        .s_axi_awsize (m_axi_awsize[2:0]),
+        .s_axi_awvalid(m_axi_awvalid[0]),
+        .s_axi_bready (m_axi_bready[0]),
+        .s_axi_bresp  (m_axi_bresp[1:0]),
+        .s_axi_bvalid (m_axi_bvalid[0]),
+        .s_axi_rdata  (m_axi_rdata[31:0]),
+        .s_axi_rlast  (m_axi_rlast[0]),
+        .s_axi_rready (m_axi_rready[0]),
+        .s_axi_rresp  (m_axi_rresp[1:0]),
+        .s_axi_rvalid (m_axi_rvalid[0]),
+        .s_axi_wdata  (m_axi_wdata[31:0]),
+        .s_axi_wlast  (m_axi_wlast[0]),
+        .s_axi_wready (m_axi_wready[0]),
+        .s_axi_wstrb  (m_axi_wstrb[3:0]),
+        .s_axi_wvalid (m_axi_wvalid[0])
+    );
 
-    // MV Multiplier
 
+    // Weight BRAM Controller
     
 
+    weight_bram_ctrl u_weight_bram_ctrl (
+        .bram_addr_a  (weight_bram_addr_a),
+        .bram_clk_a   (weight_bram_clk_a),
+        .bram_en_a    (weight_bram_en_a),
+        .bram_rddata_a(weight_bram_rddata_a),
+        .bram_rst_a   (weight_bram_rst_a),
+        .bram_we_a    (weight_bram_we_a),
+        .bram_wrdata_a(weight_bram_wrdata_a),
+        .s_axi_aclk   (ap_clk),
+        .s_axi_araddr (m_axi_araddr[127:64]),
+        .s_axi_arburst(m_axi_arburst[3:2]),
+        .s_axi_arcache(m_axi_arcache[7:4]),
+        .s_axi_aresetn(ap_rst_n),
+        .s_axi_arlen  (m_axi_arlen[15:8]),
+        .s_axi_arlock (m_axi_arlock[1]),
+        .s_axi_arprot (m_axi_arprot[5:3]),
+        .s_axi_arready(m_axi_arready[1]),
+        .s_axi_arsize (m_axi_arsize[5:3]),
+        .s_axi_arvalid(m_axi_arvalid[1]),
+        .s_axi_awaddr (m_axi_awaddr[127:64]),
+        .s_axi_awburst(m_axi_awburst[3:2]),
+        .s_axi_awcache(m_axi_awcache[7:4]),
+        .s_axi_awlen  (m_axi_awlen[15:8]),
+        .s_axi_awlock (m_axi_awlock[1]),
+        .s_axi_awprot (m_axi_awprot[5:3]),
+        .s_axi_awready(m_axi_awready[1]),
+        .s_axi_awsize (m_axi_awsize[5:3]),
+        .s_axi_awvalid(m_axi_awvalid[1]),
+        .s_axi_bready (m_axi_bready[1]),
+        .s_axi_bresp  (m_axi_bresp[3:2]),
+        .s_axi_bvalid (m_axi_bvalid[1]),
+        .s_axi_rdata  (m_axi_rdata[63:32]),
+        .s_axi_rlast  (m_axi_rlast[1]),
+        .s_axi_rready (m_axi_rready[1]),
+        .s_axi_rresp  (m_axi_rresp[3:2]),
+        .s_axi_rvalid (m_axi_rvalid[1]),
+        .s_axi_wdata  (m_axi_wdata[63:32]),
+        .s_axi_wlast  (m_axi_wlast[1]),
+        .s_axi_wready (m_axi_wready[1]),
+        .s_axi_wstrb  (m_axi_wstrb[7:4]),
+        .s_axi_wvalid (m_axi_wvalid[1])
+    );
+
+
+    // Data BRAM
+    data_buffer u_data_buffer (
+        .addra(data_bram_addr_a[14:2]),
+        .addrb(data_bram_addrb),
+        .clka (data_bram_clk_a),
+        .clkb (ap_clk),
+        .dina (data_bram_wrdata_a),
+        .dinb (data_bram_dinb),
+        .douta(data_bram_rddata_a),
+        .doutb(i_input_data),
+        .ena  (data_bram_en_a),
+        .enb  (data_bram_enb),
+        .wea  (data_bram_we_a[0]),
+        .web  (data_bram_web)
+    );
+
+
+    // Weight BRAM
+    weight_buffer u_weight_buffer (
+        .addra(weight_bram_addr_a[19:2]),
+        .addrb(weight_bram_addrb),
+        .clka (weight_bram_clk_a),
+        .clkb (ap_clk),
+        .dina (weight_bram_wrdata_a),
+        .dinb (weight_bram_dinb),
+        .douta(weight_bram_rddata_a),
+        .doutb(weight_bram_doutb),
+        .ena  (weight_bram_en_a),
+        .enb  (weight_bram_enb),
+        .wea  (weight_bram_we_a[0]),
+        .web  (weight_bram_web)
+    );
+
+
+    // Partial Output BRAM
+    partial_output_buffer u_partial_output_buffer (
+        .addra(partial_output_bram_addra),
+        .addrb(partial_output_bram_addrb),
+        .clka (ap_clk),
+        .clkb (ap_clk),
+        .dina (partial_output_bram_dina),
+        .doutb(partial_output_bram_doutb),
+        .ena  (partial_output_bram_ena),
+        .enb  (partial_output_bram_enb),
+        .wea  (partial_output_bram_wea)
+    );
+
+
+    // Data BRAM Mux
+    bram_write_port_mux #(
+        .ADDR_WIDTH(DATA_BRAM_ADDR_WIDTH),
+        .DATA_WIDTH(DATA_BRAM_WIDTH)
+    )
+    u_bram_read_write_port_mux (
+        .addr0   (pq_o_addr),
+        .addr1   (o_data_bram_rd_addr),
+        .addr_out(data_bram_addrb),
+        .din0    (pq_o_dout),
+        .din1    (),
+        .din_out (data_bram_dinb),
+        .en0     (pq_o_en),
+        .en1     (o_data_bram_en),
+        .en_out  (data_bram_enb),
+        .sel     (d_bram_sel_mv),
+        .we0     (pq_o_we),
+        .we1     (),
+        .we_out  (data_bram_web)
+    );
+
+
+    // Weight to Temp Buffer
+    Weight_to_Temp_Buffer #(
+        .WEIGHT_BUF_WIDTH(WEIGHT_BRAM_WIDTH),
+        .WEIGHT_BUF_DEPTH(W_BRAM_DEPTH),
+        .TMP_BUF_WIDTH   (TMP_BRAM_DATA_WIDTH),
+        .TMP_BUF_DEPTH   (P_BRAM_DEPTH)
+    )
+    u_Weight_to_Temp_Buffer (
+        .i_clk            (ap_clk),
+        .i_num_transfers  (copy_num_rows),
+        .i_rstn           (ap_rst_n),
+        .i_start_signal   (copy_start),
+        .i_tbuf_start_addr(copy_p_start_addr),
+        .i_wbuf_start_addr(copy_w_start_addr),
+        .i_wdata          (weight_bram_doutb),
+        .o_finish_signal  (copy_done),
+        .o_taddr          (w2t_o_taddr),
+        .o_tdata          (w2t_o_tdata),
+        .o_ten            (w2t_o_ten),
+        .o_twea           (w2t_o_twea),
+        .o_waddr          (w2t_o_waddr),
+        .o_wen            (w2t_o_wen)
+    );
+
+
+    // Weight BRAM Mux
+    bram_read_port_mux #(
+        .ADDR_WIDTH(WEIGHT_BRAM_ADDR_WIDTH)
+    )
+    w_bram_read_port_mux (
+        .addr0   (w2t_o_waddr),
+        .addr1   (o_weights_bram_rd_addr),
+        .addr_out(weight_bram_addrb),
+        .en0     (w2t_o_wen),
+        .en1     (o_weights_bram_en),
+        .en_out  (weight_bram_enb),
+        .sel     (w_bram_rd_sel_mv)
+    );
+
+
+    // Partial Output BRAM Read Mux
+    bram_read_port_mux #(
+        .ADDR_WIDTH(TMP_BRAM_ADDR_WIDTH)
+    )
+    p_bram_read_port_mux (
+        .addr0   (pq_d_addr),
+        .addr1   (o_output_bram_addrb),
+        .addr_out(partial_output_bram_addrb),
+        .en0     (pq_d_en),
+        .en1     (o_output_bram_enb),
+        .en_out  (partial_output_bram_enb),
+        .sel     (p_bram_rd_sel_mv)
+    );
+
+
+    // Partial Output BRAM Write Mux
+    bram_write_port_mux #(
+        .ADDR_WIDTH(TMP_BRAM_ADDR_WIDTH),
+        .DATA_WIDTH(TMP_BRAM_DATA_WIDTH)
+    )
+    u_bram_write_port_mux (
+        .addr0   (w2t_o_taddr),
+        .addr1   (o_output_bram_addra),
+        .addr_out(partial_output_bram_addra),
+        .din0    (w2t_o_tdata),
+        .din1    (o_output_bram_dina),
+        .din_out (partial_output_bram_dina),
+        .en0     (w2t_o_ten),
+        .en1     (o_output_bram_ena),
+        .en_out  (partial_output_bram_ena),
+        .sel     (p_bram_wr_sel_mv),
+        .we0     (w2t_o_twea),
+        .we1     (o_output_bram_wea),
+        .we_out  (partial_output_bram_wea)
+    );
+
+    // MV Multiplier
     Mv_Multiplier #(
         .INPUT_WIDTH           (INPUT_WIDTH),
         .VECTOR_LEN            (VECTOR_LEN),
@@ -675,10 +948,10 @@ module accelerator(
         .i_config              (mv_config),
         .i_config_valid        (mv_c_valid),
         .i_input_data          (i_input_data),
-        .i_output_bram_doutb   (i_output_bram_doutb),
+        .i_output_bram_doutb   (partial_output_bram_doutb),
         .i_rstn                (ap_rst_n),
         .i_stall               (mv_stall),
-        .i_weights_data        (i_weights_data),
+        .i_weights_data        (weight_bram_doutb),
         .o_data_bram_en        (o_data_bram_en),
         .o_data_bram_rd_addr   (o_data_bram_rd_addr),
         .o_data_valid          (mv_comp_done),
@@ -710,7 +983,7 @@ module accelerator(
     //     .clk      (ap_clk),
     //     .config_in(postq_config),
     //     .d_addr   (pq_d_addr),
-    //     .d_din    (pq_d_din),
+    //     .d_din    (partial_output_bram_doutb),
     //     .d_en     (pq_d_en),
     //     .o_addr   (pq_o_addr),
     //     .o_dout   (pq_o_dout),
