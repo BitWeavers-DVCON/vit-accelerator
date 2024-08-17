@@ -9,3 +9,4 @@ test/axi4_agent/vit_axi4_if.sv
 predict.c
 
 top/top.sv
+top/top_2018.sv

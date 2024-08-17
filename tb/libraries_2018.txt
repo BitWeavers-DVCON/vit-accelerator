@@ -1,0 +1,10 @@
+unisims_ver
+unimacro_ver
+xpm
+secureip
+blk_mem_gen_v8_4_1
+axi_crossbar_v2_1_17
+axi_data_fifo_v2_1_15
+axi_register_slice_v2_1_16
+axi_infrastructure_v1_1_0
+generic_baseblocks_v2_1_0
