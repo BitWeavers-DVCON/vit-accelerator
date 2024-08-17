@@ -472,7 +472,7 @@ module accelerator(
         .s00_axi_rvalid  (s_axi_control_RVALID),
 
         .s00_axi_wdata   (s_axi_control_WDATA),
-        .s00_axi_wlast   (1'b0),
+        .s00_axi_wlast   (1'b1),
         .s00_axi_wready  (s_axi_control_WREADY),
         .s00_axi_wstrb   (s_axi_control_WSTRB),
         .s00_axi_wuser   (),
@@ -691,7 +691,7 @@ module accelerator(
         .s_axi_wvalid  (m_axi_cdma_wvalid)
     );
 
-    
+
     // Data BRAM Controller
     data_bram_ctrl u_data_bram_ctrl (
         .bram_addr_a  (data_bram_addr_a),
@@ -702,7 +702,7 @@ module accelerator(
         .bram_we_a    (data_bram_we_a),
         .bram_wrdata_a(data_bram_wrdata_a),
         .s_axi_aclk   (ap_clk),
-        .s_axi_araddr (m_axi_araddr[63:0]),
+        .s_axi_araddr (m_axi_araddr[14:0]),
         .s_axi_arburst(m_axi_arburst[1:0]),
         .s_axi_arcache(m_axi_arcache[3:0]),
         .s_axi_aresetn(ap_rst_n),
@@ -712,7 +712,7 @@ module accelerator(
         .s_axi_arready(m_axi_arready[0]),
         .s_axi_arsize (m_axi_arsize[2:0]),
         .s_axi_arvalid(m_axi_arvalid[0]),
-        .s_axi_awaddr (m_axi_awaddr[63:0]),
+        .s_axi_awaddr (m_axi_awaddr[14:0]),
         .s_axi_awburst(m_axi_awburst[1:0]),
         .s_axi_awcache(m_axi_awcache[3:0]),
         .s_axi_awlen  (m_axi_awlen[7:0]),
@@ -738,7 +738,7 @@ module accelerator(
 
 
     // Weight BRAM Controller
-    
+
 
     weight_bram_ctrl u_weight_bram_ctrl (
         .bram_addr_a  (weight_bram_addr_a),
@@ -749,7 +749,7 @@ module accelerator(
         .bram_we_a    (weight_bram_we_a),
         .bram_wrdata_a(weight_bram_wrdata_a),
         .s_axi_aclk   (ap_clk),
-        .s_axi_araddr (m_axi_araddr[127:64]),
+        .s_axi_araddr (m_axi_araddr[83:64]),
         .s_axi_arburst(m_axi_arburst[3:2]),
         .s_axi_arcache(m_axi_arcache[7:4]),
         .s_axi_aresetn(ap_rst_n),
@@ -759,7 +759,7 @@ module accelerator(
         .s_axi_arready(m_axi_arready[1]),
         .s_axi_arsize (m_axi_arsize[5:3]),
         .s_axi_arvalid(m_axi_arvalid[1]),
-        .s_axi_awaddr (m_axi_awaddr[127:64]),
+        .s_axi_awaddr (m_axi_awaddr[83:64]),
         .s_axi_awburst(m_axi_awburst[3:2]),
         .s_axi_awcache(m_axi_awcache[7:4]),
         .s_axi_awlen  (m_axi_awlen[15:8]),
@@ -969,29 +969,29 @@ module accelerator(
 
 
     // Post Quantizer
-    
-    // multiplier_post_quant_top #(
-    //     .D_BRAM_WIDTH(P_BRAM_WIDTH),
-    //     .D_BRAM_DEPTH(P_BRAM_DEPTH),
-    //     .O_BRAM_WIDTH(D_BRAM_WIDTH),
-    //     .O_BRAM_DEPTH(D_BRAM_DEPTH),
-    //     .CONFIG_WIDTH(CONFIG_WIDTH),
-    //     .INPUT_WIDTH (PQ_INPUT_WIDTH),
-    //     .OUTPUT_WIDTH(PQ_OUTPUT_WIDTH)
-    // )
-    // u_multiplier_post_quant_top (
-    //     .clk      (ap_clk),
-    //     .config_in(postq_config),
-    //     .d_addr   (pq_d_addr),
-    //     .d_din    (partial_output_bram_doutb),
-    //     .d_en     (pq_d_en),
-    //     .o_addr   (pq_o_addr),
-    //     .o_dout   (pq_o_dout),
-    //     .o_en     (pq_o_en),
-    //     .o_we     (pq_o_we),
-    //     .ready_out(postq_c_ready),
-    //     .rstn     (ap_rst_n),
-    //     .valid_in (postq_c_valid)
-    // );
+
+    multiplier_post_quant_top #(
+        .D_BRAM_WIDTH(P_BRAM_WIDTH),
+        .D_BRAM_DEPTH(P_BRAM_DEPTH),
+        .O_BRAM_WIDTH(D_BRAM_WIDTH),
+        .O_BRAM_DEPTH(D_BRAM_DEPTH),
+        .CONFIG_WIDTH(CONFIG_WIDTH),
+        .INPUT_WIDTH (PQ_INPUT_WIDTH),
+        .OUTPUT_WIDTH(PQ_OUTPUT_WIDTH)
+    )
+    u_multiplier_post_quant_top (
+        .clk      (ap_clk),
+        .config_in(postq_config),
+        .d_addr   (pq_d_addr),
+        .d_din    (partial_output_bram_doutb),
+        .d_en     (pq_d_en),
+        .o_addr   (pq_o_addr),
+        .o_dout   (pq_o_dout),
+        .o_en     (pq_o_en),
+        .o_we     (pq_o_we),
+        .ready_out(postq_c_ready),
+        .rstn     (ap_rst_n),
+        .valid_in (postq_c_valid)
+    );
 
 endmodule
