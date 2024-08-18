@@ -69,7 +69,8 @@ interface vit_axi4_if(
         awburst         = 1;
         awcache         = 3;
         awprot          = 0;
-        bready          = 1;
+        bready          = 0;
+        rready          = 0;
 
         // Wait for the ready signal
         wait(awready);

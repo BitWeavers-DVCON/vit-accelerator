@@ -84,7 +84,7 @@ module accelerator(
     localparam  D_BRAM_WIDTH            = 64;
     localparam  D_BRAM_DEPTH            = 512;
     localparam  W_BRAM_WIDTH            = 64;
-    localparam  W_BRAM_DEPTH            = 16384;
+    localparam  W_BRAM_DEPTH            = 8192;
     localparam  P_BRAM_WIDTH            = 4;
     localparam  P_BRAM_DEPTH            = 1024;
     localparam  CONFIG_WIDTH            = 32;
@@ -94,20 +94,22 @@ module accelerator(
     localparam  WEIGHT_BASE_ADDR        = 32'hC2000000;
 
     localparam  INPUT_WIDTH             = 8;
-    localparam  VECTOR_LEN              = 64;
+    localparam  VECTOR_LEN              = D_BRAM_WIDTH;
     localparam  VECTOR_LEN_CNT_WIDTH    = 16;
     localparam  VECTOR_BLK_CNT_WIDTH    = 16;
     localparam  OUTPUT_WIDTH            = 32;
-    localparam  TMP_BRAM_ADDR_WIDTH     = 10;
-    localparam  TMP_BRAM_DATA_WIDTH     = 128;
-    localparam  DATA_BRAM_ADDR_WIDTH    = 9;
-    localparam  WEIGHT_BRAM_ADDR_WIDTH  = 14;
+    localparam  TMP_BRAM_ADDR_WIDTH     = $clog2(P_BRAM_DEPTH);
+    localparam  TMP_BRAM_DATA_WIDTH     = P_BRAM_WIDTH * OUTPUT_WIDTH;
+    localparam  DATA_BRAM_ADDR_WIDTH    = $clog2(D_BRAM_DEPTH);
+    localparam  WEIGHT_BRAM_ADDR_WIDTH  = $clog2(W_BRAM_DEPTH);
 
-    localparam  PQ_INPUT_WIDTH          = 32;
-    localparam  PQ_OUTPUT_WIDTH         = 8;
+    localparam  PQ_INPUT_WIDTH          = OUTPUT_WIDTH;
+    localparam  PQ_OUTPUT_WIDTH         = INPUT_WIDTH;
 
     localparam  DATA_BRAM_WIDTH         = D_BRAM_WIDTH * 8;
     localparam  WEIGHT_BRAM_WIDTH       = W_BRAM_WIDTH * 8;
+
+    localparam W_BYTE_ADDR_WIDTH        = $clog2(W_BRAM_WIDTH*W_BRAM_DEPTH);
 
     //////////////////////////////////////////////////////////////////////////////////
     // I/O Ports
@@ -344,12 +346,12 @@ module accelerator(
     logic                                           weight_bram_clk_a;
     logic                                           weight_bram_en_a;
     logic   [3:0]                                   weight_bram_we_a;
-    logic   [19:0]                                  weight_bram_addr_a;
+    logic   [W_BYTE_ADDR_WIDTH-1:0]                 weight_bram_addr_a;
     logic   [31:0]                                  weight_bram_wrdata_a;
     logic   [31:0]                                  weight_bram_rddata_a;
     logic                                           weight_bram_enb;
     logic   [0:0]                                   weight_bram_web;
-    logic   [13:0]                                  weight_bram_addrb;
+    logic   [WEIGHT_BRAM_ADDR_WIDTH-1:0]            weight_bram_addrb;
     logic   [511:0]                                 weight_bram_dinb;
     logic   [511:0]                                 weight_bram_doutb;
 
@@ -749,7 +751,7 @@ module accelerator(
         .bram_we_a    (weight_bram_we_a),
         .bram_wrdata_a(weight_bram_wrdata_a),
         .s_axi_aclk   (ap_clk),
-        .s_axi_araddr (m_axi_araddr[83:64]),
+        .s_axi_araddr (m_axi_araddr[64+:W_BYTE_ADDR_WIDTH]),
         .s_axi_arburst(m_axi_arburst[3:2]),
         .s_axi_arcache(m_axi_arcache[7:4]),
         .s_axi_aresetn(ap_rst_n),
@@ -759,7 +761,7 @@ module accelerator(
         .s_axi_arready(m_axi_arready[1]),
         .s_axi_arsize (m_axi_arsize[5:3]),
         .s_axi_arvalid(m_axi_arvalid[1]),
-        .s_axi_awaddr (m_axi_awaddr[83:64]),
+        .s_axi_awaddr (m_axi_awaddr[64+:W_BYTE_ADDR_WIDTH]),
         .s_axi_awburst(m_axi_awburst[3:2]),
         .s_axi_awcache(m_axi_awcache[7:4]),
         .s_axi_awlen  (m_axi_awlen[15:8]),
@@ -803,7 +805,7 @@ module accelerator(
 
     // Weight BRAM
     weight_buffer u_weight_buffer (
-        .addra(weight_bram_addr_a[19:2]),
+        .addra(weight_bram_addr_a[W_BYTE_ADDR_WIDTH-1:2]),
         .addrb(weight_bram_addrb),
         .clka (weight_bram_clk_a),
         .clkb (ap_clk),

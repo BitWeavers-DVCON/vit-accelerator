@@ -26,7 +26,7 @@ module controller #(
     parameter [MEM_ADDR_WIDTH-1:0] DATA_BASE_ADDR = 32'hC0000000,
     parameter [MEM_ADDR_WIDTH-1:0] WEIGHT_BASE_ADDR = 32'hC2000000,
 
-    parameter NUM_1D_DENSE_LAYERS = 3,   
+    parameter int NUM_1D_DENSE_LAYERS = 3,   
     
     // Dimensions of vectors for the 1D dense layers from 1st to last
     parameter [15:0] LAYER_SIZES[NUM_1D_DENSE_LAYERS+1] = {16384, 2048, 1024, 2},
@@ -97,14 +97,14 @@ module controller #(
     localparam [7:0] P_BRAM_WIDTH_LOG = $clog2(P_BRAM_WIDTH);
 
     // Log of layer sizes, used for finding number of weights later
-    typedef logic [7:0] _layer_sizes_type [NUM_1D_DENSE_LAYERS+1];
+    typedef bit [7:0] _layer_sizes_type [NUM_1D_DENSE_LAYERS+1];
     function _layer_sizes_type LOG_SIZE();
         for (int i = 0; i < NUM_1D_DENSE_LAYERS+1; i++) begin
-            LOG_SIZE[i] = $clog2(LAYER_SIZES[i]);
+            LOG_SIZE[i] = int'($clog2(LAYER_SIZES[i]));
         end
     endfunction
 
-    localparam [7:0] LOG_LAYER_SIZES[NUM_1D_DENSE_LAYERS+1] = LOG_SIZE();
+    localparam bit [7:0] LOG_LAYER_SIZES[NUM_1D_DENSE_LAYERS+1] = LOG_SIZE();
 
     // Total number of weights in bytes
     function automatic int TOTAL_1D_WEIGHT_SIZE();

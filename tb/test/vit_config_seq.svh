@@ -31,12 +31,12 @@ class vit_config_seq extends uvm_sequence#(vit_axi4_item);
         finish_item(req_item);
 
         // Wait for the accelerator to finish
-        // do begin
-        //     req_item.init(m_configs.vit_acc_base_addr, READ);
-        //     start_item(req_item);
-        //     finish_item(req_item);
-        //     get_response(rsp_item);
-        // end while (rsp_item.m_data[0] != 0);
+        do begin
+            req_item.init(m_configs.vit_acc_base_addr, READ);
+            start_item(req_item);
+            finish_item(req_item);
+            get_response(rsp_item);
+        end while (rsp_item.m_data[0] != 0);
 
     endtask
 

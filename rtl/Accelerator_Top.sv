@@ -194,7 +194,7 @@ accelerator u_accelerator (
     .m_axi_gmem_ARCACHE       (s_acc_axi_arcache),
     .m_axi_gmem_ARPROT        (s_acc_axi_arprot),
     .m_axi_gmem_ARQOS         (s_acc_axi_arqos),
-    .m_axi_gmem_ARREGION      (s_acc_axi_awregion),
+    .m_axi_gmem_ARREGION      (s_acc_axi_arregion),
     .m_axi_gmem_ARUSER        (),
     
     .m_axi_gmem_RVALID        (s_acc_axi_rvalid),
