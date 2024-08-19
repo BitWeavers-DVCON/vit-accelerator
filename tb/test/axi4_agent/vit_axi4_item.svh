@@ -5,15 +5,15 @@ class vit_axi4_item extends uvm_sequence_item;
 
     `uvm_object_utils(vit_axi4_item)
 
-    bit             [31:0]                  m_addr;
-    bit             [31:0]                  m_data[$];
+    bit             [63:0]                  m_addr;
+    bit             [63:0]                  m_data;
     vit_axi4_type_e                         m_type;
 
     function new (string name = "vit_axi4_item");
         super.new(name);
     endfunction : new
 
-    function void init(bit [31:0] m_addr = 32'h0, vit_axi4_type_e m_type = READ, bit [31:0] m_data[] = '{});
+    function void init(bit [31:0] m_addr = 63'h0, vit_axi4_type_e m_type = READ, bit [63:0] m_data = 64'h0);
         this.m_addr = m_addr;
         this.m_type = m_type;
         this.m_data = m_data;
@@ -56,9 +56,8 @@ class vit_axi4_item extends uvm_sequence_item;
         $sformat(s, "%s\n addr \t%0h\n", s, m_addr);
         $sformat(s, "%s type \t%0s\n", s, m_type.name());
         // For an array we need to iterate through the values:
-        foreach(m_data[i]) begin
-            $sformat(s, "%s data[%0d] \t%0h\n", s, i, m_data[i]);
-        end
+        $sformat(s, "%s data \t%0h\n", s, m_data);
+
         return s;
     endfunction: convert2string
 

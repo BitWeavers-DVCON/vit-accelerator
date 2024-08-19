@@ -11,10 +11,10 @@ interface vit_axi4_if(
     input                                   clk;
     input                                   reset;
 
-    logic           [5:0]                   araddr;
+    logic           [63:0]                  araddr;
     logic           [1:0]                   arburst;
     logic           [3:0]                   arcache;
-    logic           [0:0]                   arid;
+    logic           [11:0]                  arid;
     logic           [7:0]                   arlen;
     logic                                   arlock;
     logic           [2:0]                   arprot;
@@ -24,10 +24,10 @@ interface vit_axi4_if(
     logic           [2:0]                   arsize;
     logic           [0:0]                   aruser;
     logic                                   arvalid;
-    logic           [5:0]                   awaddr;
+    logic           [63:0]                  awaddr;
     logic           [1:0]                   awburst;
     logic           [3:0]                   awcache;
-    logic           [0:0]                   awid;
+    logic           [11:0]                  awid;
     logic           [7:0]                   awlen;
     logic                                   awlock;
     logic           [2:0]                   awprot;
@@ -37,22 +37,22 @@ interface vit_axi4_if(
     logic           [2:0]                   awsize;
     logic           [0:0]                   awuser;
     logic                                   awvalid;
-    logic           [0:0]                   bid;
+    logic           [11:0]                  bid;
     logic                                   bready;
     logic           [1:0]                   bresp;
     logic           [0:0]                   buser;
     logic                                   bvalid;
-    logic           [31:0]                  rdata;
-    logic           [0:0]                   rid;
+    logic           [63:0]                  rdata;
+    logic           [11:0]                  rid;
     logic                                   rlast;
     logic                                   rready;
     logic           [1:0]                   rresp;
     logic           [0:0]                   ruser;
     logic                                   rvalid;
-    logic           [31:0]                  wdata;
+    logic           [63:0]                  wdata;
     logic                                   wlast;
     logic                                   wready;
-    logic           [3:0]                   wstrb;
+    logic           [7:0]                   wstrb;
     logic           [0:0]                   wuser;
     logic                                   wvalid;
 
@@ -64,7 +64,7 @@ interface vit_axi4_if(
         #1;
         awvalid         = 1;
         awaddr          = item.m_addr;
-        awlen           = item.m_data.size() - 1;
+        awlen           = 0;
         awsize          = 2;
         awburst         = 1;
         awcache         = 3;
@@ -79,15 +79,14 @@ interface vit_axi4_if(
 
         // Send the data
         @(posedge clk);
-        while (item.m_data.size()) begin
-            #1;
-            wvalid          = 1;
-            wdata           = item.m_data.pop_front();
-            wstrb           = 15;
-            wlast           = item.m_data.size() == 0;
-            @(posedge clk);
-            wait(wready);
-        end
+        #1;
+        wvalid          = 1;
+        wdata           = item.m_data;
+        wstrb           = 8'hFF;
+        wlast           = 1;
+        @(posedge clk);
+        wait(wready);
+
         @(posedge clk);
         wvalid          = 0;
         wlast           = 0;
@@ -131,7 +130,7 @@ interface vit_axi4_if(
         if(rresp != 0) begin
             `uvm_error("AXI4", "Error response from slave")
         end
-        item.m_data.push_back(rdata);
+        item.m_data = rdata;
         @(posedge clk);
         #1;
         rready          = 0;

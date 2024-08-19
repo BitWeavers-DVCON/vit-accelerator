@@ -29,8 +29,10 @@
 ../ip/axi_slave/axi_slave_1_0/hdl/axi_slave_v1_0.v
 
 ../rtl/accelerator.sv
+../rtl/Accelerator_Top.sv
 
 ../hw_2018/hw_2018.srcs/sources_1/ip/axi_crossbar_0/sim/axi_crossbar_0.v
 ../hw_2018/hw_2018.srcs/sources_1/ip/data_buffer/sim/data_buffer.v
 ../hw_2018/hw_2018.srcs/sources_1/ip/partial_output_buffer/sim/partial_output_buffer.v
 ../hw_2018/hw_2018.srcs/sources_1/ip/weight_buffer/sim/weight_buffer.v
+../ip/axi_acc_dwidth_converter_0/sim/axi_acc_dwidth_converter_0.v

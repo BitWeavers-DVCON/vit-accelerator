@@ -26,7 +26,7 @@ class vit_config_seq extends uvm_sequence#(vit_axi4_item);
         single_write(m_configs.vit_acc_base_addr + 16, m_configs.mem_w_start_addr);
 
         // Start the accelerator
-        req_item.init(m_configs.vit_acc_base_addr, WRITE, '{32'h1});
+        req_item.init(m_configs.vit_acc_base_addr, WRITE, {32'h1});
         start_item(req_item);
         finish_item(req_item);
 
@@ -40,11 +40,14 @@ class vit_config_seq extends uvm_sequence#(vit_axi4_item);
 
     endtask
 
-    task single_write(bit [31:0] addr, bit [31:0] data);
+    task single_write(bit [63:0] addr, bit [31:0] data);
         vit_axi4_item req_item;
         req_item = vit_axi4_item::type_id::create("req_item");
-
-        req_item.init(addr, WRITE, '{data});
+        if (addr[2] == 0) begin
+            req_item.init(addr, WRITE, {32'h0, data});
+        end else begin
+            req_item.init(addr, WRITE, {data, 32'h0});
+        end
         start_item(req_item);
         finish_item(req_item);
     endtask

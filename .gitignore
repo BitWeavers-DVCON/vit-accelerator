@@ -26,3 +26,5 @@ python_test_data/nppy2txt.py
 tb/verilator_test.sv
 tb/vitmodel/txt/
 hw_2018/
+tb/log.txt
+ip/axi_acc_dwidth_converter_0/
