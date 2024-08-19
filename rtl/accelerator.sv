@@ -419,6 +419,9 @@ module accelerator(
     assign m_axi_gmem_BREADY            = m_axi_bready[2];
     assign m_axi_bresp[5:4]             = m_axi_gmem_BRESP;
 
+    assign weight_bram_web              = 1'b0;
+    assign weight_bram_dinb             = '0;
+
     //////////////////////////////////////////////////////////////////////////////////
     // Modules
     //////////////////////////////////////////////////////////////////////////////////
