@@ -2,6 +2,7 @@
 
 module memory_sim #(
 	parameter DATA_WIDTH = 32,
+    parameter BUS_DATA_WIDTH = 64,
     parameter DEPTH = 16384,
 	parameter ADDR_WIDTH = $clog2(DEPTH * DATA_WIDTH / 8),    // Byte address
     parameter WB_MEM_DEPTH = 100,
@@ -12,8 +13,8 @@ module memory_sim #(
 	input logic [ADDR_WIDTH-1:0] byte_addr,
 	input logic clk, rst,
 	input logic en, we, 
-    input logic [DATA_WIDTH-1:0] din,
-	output logic [DATA_WIDTH-1:0] dout
+    input logic [BUS_DATA_WIDTH-1:0] din,
+	output logic [BUS_DATA_WIDTH-1:0] dout
 );
     localparam WB_MEM_SADDR = 0;
     localparam DATA_MEM_SADDR = WB_MEM_DEPTH;
@@ -22,12 +23,11 @@ module memory_sim #(
 	logic [DATA_WIDTH-1:0] mem[*]; 
     
     logic [ADDR_WIDTH-2-1:0] addr;
-    logic [DATA_WIDTH-1:0] cur_data;
 
     assign addr = byte_addr >> 2;
 
     int fd_wb, fd_data;
-    string txt;
+    string txt0, txt1;
     logic [ADDR_WIDTH-2-1:0] wb_cur_addr = 0;
     logic [ADDR_WIDTH-2-1:0] data_cur_addr = 0;
 
@@ -44,8 +44,10 @@ module memory_sim #(
             if (addr < WB_MEM_DEPTH) begin
                 // address is in the WB memory
                 if (addr == wb_cur_addr) begin
-                    $fgets(txt, fd_wb);
-                    dout <= txt.atohex();
+                    $fgets(txt0, fd_wb);
+                    $fgets(txt1, fd_wb);
+                    dout[0+:DATA_WIDTH] <= txt0.atohex();
+                    dout[DATA_WIDTH+:DATA_WIDTH] <= txt1.atohex();
 
                     if (addr == WB_MEM_DEPTH-1) begin
                         // the last memory address has been read
@@ -54,15 +56,17 @@ module memory_sim #(
                         wb_cur_addr <= 0;
                     end
                     else begin
-                        wb_cur_addr <= wb_cur_addr + 1;
+                        wb_cur_addr <= wb_cur_addr + 2;
                     end
                 end
             end
             else begin
                 // address is in the DATA memory
                 if (addr-WB_MEM_DEPTH == data_cur_addr) begin
-                    $fgets(txt, fd_data);
-                    dout <= txt.atohex();
+                    $fgets(txt0, fd_data);
+                    $fgets(txt1, fd_data);
+                    dout[0+:DATA_WIDTH] <= txt0.atohex();
+                    dout[DATA_WIDTH+:DATA_WIDTH] <= txt1.atohex();
 
                     if (addr-WB_MEM_DEPTH == DATA_MEM_DEPTH) begin
                         // the last memory address has been read
@@ -71,7 +75,7 @@ module memory_sim #(
                         data_cur_addr <= 0;
                     end
                     else begin
-                        data_cur_addr <= data_cur_addr + 1;
+                        data_cur_addr <= data_cur_addr + 2;
                     end
                 end
             end
@@ -86,7 +90,8 @@ module memory_sim #(
             // end
 
             if (we) begin
-                mem[addr] = din;
+                mem[addr] = din[0+:DATA_WIDTH];
+                mem[addr+1] = din[DATA_WIDTH+:DATA_WIDTH];
             end
 		end 
         // else begin
