@@ -69,6 +69,8 @@ interface vit_axi4_if(
         awburst         = 1;
         awcache         = 3;
         awprot          = 0;
+        bready          = 0;
+        rready          = 0;
 
         // Wait for the ready signal
         wait(awready);
@@ -83,15 +85,14 @@ interface vit_axi4_if(
             wdata           = item.m_data.pop_front();
             wstrb           = 15;
             wlast           = item.m_data.size() == 0;
-            wait(wready);
             @(posedge clk);
+            wait(wready);
         end
         @(posedge clk);
         wvalid          = 0;
         wlast           = 0;
 
         // Wait for the response
-        @(posedge clk);
         #1;
         bready          = 1;
         wait(bvalid);
